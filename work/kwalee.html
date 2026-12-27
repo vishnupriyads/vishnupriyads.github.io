@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scaling Creative Operations — Kwalee DAM Platform · Vishnupriya Dhamotharan</title>
+  <meta name="description" content="Case study: redesigning Kwalee's internal asset-management platform for game publishing teams — cutting manual operational effort by 27% and accelerating campaign delivery by 18%." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">Vishnupriya<span>.</span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links" id="menu">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html#experience">Experience</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <section class="cs-hero">
+        <div class="container">
+          <p class="eyebrow"><a href="../index.html#work" style="color:inherit;text-decoration:none">← Back to Selected Work</a></p>
+          <p class="eyebrow" style="margin-top:0.75rem">Kwalee · B2B SaaS &amp; Internal Tools · ~1 Year</p>
+          <h1>Scaling Creative Operations: Redesigning Kwalee's Internal Asset Management Platform</h1>
+          <p class="lede">Transforming a fragmented file repository into a high-throughput operational workspace for game publishing, creative, and user acquisition teams.</p>
+          <div class="cs-facts">
+            <div><div class="k">Role</div><div class="v">Senior UI/UX Designer — End-to-End Product Design, IA &amp; UX Audit</div></div>
+            <div><div class="k">Product</div><div class="v">Internal B2B Creative Asset Management (DAM) Platform</div></div>
+            <div><div class="k">Users</div><div class="v">Publishing Teams, Performance Marketers, Creative Artists &amp; Campaign Managers</div></div>
+            <div><div class="k">Timeline</div><div class="v">~1 Year</div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="result-banner reveal">
+          <p class="eyebrow" style="color:#E7A892">Highlighted impact</p>
+          <h2>Less manual drag, faster launches.</h2>
+          <div class="stats">
+            <div class="stat"><div class="num">27%</div><div class="label">Reduction in manual operational effort across tagging and campaign prep</div></div>
+            <div class="stat"><div class="num">18%</div><div class="label">Improvement in campaign delivery speed from approval to launch</div></div>
+          </div>
+        </div>
+
+        <div class="cs-body">
+          <h2>The context &amp; operational bottleneck</h2>
+          <p>Kwalee's publishing teams manage thousands of creative assets — videos, playable ads, static banners, and localized store visuals — across multiple mobile game titles simultaneously. As campaign volume scaled, the existing asset storage and handoff workflow became a major operational bottleneck.</p>
+          <p>Through a full UX/UI audit of existing workflows and direct shadowing of publishing operations, three critical friction points emerged:</p>
+          <ul>
+            <li><strong>Fragmented discoverability:</strong> Artists and performance marketers spent significant time hunting across nested folders and Slack threads to locate approved creatives or verify which version was live.</li>
+            <li><strong>Repetitive manual tagging:</strong> Uploading campaign creatives required tedious single-file metadata entry, leading to inconsistent naming conventions and missing campaign attributes.</li>
+            <li><strong>Ambiguous approval states:</strong> Without clear visual status indicators, teams risked launching outdated or unapproved creative variants — triggering costly rework right before campaign launches.</li>
+          </ul>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">kwalee-workflow-audit.png — Before vs. After workflow friction map</span></div>
+          <!-- Drop in the real image:
+          <img src="../assets/img/kwalee-workflow-audit.png" alt="Before vs. after workflow friction map showing eliminated manual folder hunting and single-file tagging" /> -->
+          <figcaption>Before vs. After Workflow Friction Map — Eliminating manual folder hunting and single-file tagging bottlenecks.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h2>Design strategy &amp; core principles</h2>
+        </div>
+        <div class="principle-grid reveal">
+          <div class="principle">
+            <div class="idx">01</div>
+            <h3>Speed to Retrieval</h3>
+            <p>Any user should locate a specific game creative by format, territory, or approval status in under 10 seconds.</p>
+          </div>
+          <div class="principle">
+            <div class="idx">02</div>
+            <h3>Zero-Friction Standardization</h3>
+            <p>Enforce structured metadata during upload without slowing down creative artists.</p>
+          </div>
+          <div class="principle">
+            <div class="idx">03</div>
+            <h3>Unambiguous State Visibility</h3>
+            <p>Make asset lifecycle status immediately scannable across grid and list views.</p>
+          </div>
+        </div>
+
+        <div class="cs-body">
+          <h2>Key architectural &amp; UX decisions</h2>
+
+          <h3>Decision 1 — Multi-faceted taxonomy &amp; predictive filtering</h3>
+          <p><strong>The problem:</strong> Keyword search alone failed when artists used inconsistent file names across regions and ad networks.</p>
+          <p><strong>The solution:</strong> I restructured the platform's information architecture around a standardized metadata taxonomy — grouping assets by <strong>Game Title, Campaign Objective, Creative Format, Aspect Ratio, Localization, and Approval Status</strong>.</p>
+          <ul>
+            <li>Designed a persistent, collapsible filter rail paired with active filter chips so marketers could combine parameters (e.g. <em>Game X + Video + 9:16 + Approved</em>) in two clicks.</li>
+            <li>Introduced a dual <strong>Grid / Dense Table view toggle</strong> so artists could visually scan thumbnails while operations managers inspected technical specs and dimensions at scale.</li>
+          </ul>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame media-pair">
+            <div class="ph">kwalee-library-filter-ui.png</div>
+            <div class="ph">kwalee-filter-recording.mp4</div>
+          </div>
+          <!-- Drop in the real media:
+          <div class="frame media-pair">
+            <img src="../assets/img/kwalee-library-filter-ui.png" alt="Multi-faceted filter rail with attribute chips" />
+            <video src="../assets/img/kwalee-filter-recording.mp4" autoplay loop muted playsinline></video>
+          </div> -->
+          <figcaption>Multi-faceted filter rail with instant attribute chips and Grid/List view switching.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>Decision 2 — Batch upload &amp; bulk metadata assignment</h3>
+          <p><strong>The problem:</strong> Uploading 20–50 localized ad variants per campaign forced creators to repeat identical tagging steps file by file — contributing directly to manual operational drag.</p>
+          <p><strong>The solution:</strong> I redesigned the ingestion flow around <strong>bulk-first interactions</strong>:</p>
+          <ul>
+            <li>Built a drag-and-drop batch uploader that automatically extracts technical file properties (dimensions, file size, duration, format) upon drop.</li>
+            <li>Added a <strong>Shared Attribute Bar</strong> allowing users to apply common tags (Game, Campaign, Territory) across an entire batch at once, while flagging only the individual files missing unique identifiers.</li>
+          </ul>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">kwalee-batch-upload-flow.mp4 / kwalee-batch-upload.png</span></div>
+          <!-- Drop in the real media (video preferred):
+          <video src="../assets/img/kwalee-batch-upload-flow.mp4" autoplay loop muted playsinline></video>
+          or image:
+          <img src="../assets/img/kwalee-batch-upload.png" alt="Batch ingestion drawer with automated property extraction" /> -->
+          <figcaption>Batch ingestion drawer with automated technical property extraction and shared metadata inheritance.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>Decision 3 — Visual lifecycle states &amp; streamlined review handoff</h3>
+          <p><strong>The problem:</strong> Handoffs between creative production, QA review, and user acquisition (UA) teams lacked a single source of truth.</p>
+          <p><strong>The solution:</strong> I introduced a color-coded, accessible <strong>Asset Status System</strong> (<em>Draft → In Review → Needs Revision → Approved → Archived</em>) embedded directly into every asset card and detail drawer:</p>
+          <ul>
+            <li>Designed a unified <strong>Asset Preview &amp; Review Drawer</strong> where stakeholders inspect media playback, verify technical specs, leave contextual feedback, and trigger one-click status transitions without leaving the library context.</li>
+            <li>Added role-based guardrails so only approved assets could be exported into live ad-network campaign packages.</li>
+          </ul>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">kwalee-review-drawer.png — Unified asset preview &amp; approval drawer</span></div>
+          <!-- Drop in the real image:
+          <img src="../assets/img/kwalee-review-drawer.png" alt="Unified asset preview and approval drawer with playback, spec verification, and status controls" /> -->
+          <figcaption>Unified Asset Preview &amp; Approval Drawer with embedded playback, spec verification, and status controls.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h2>Handling edge cases &amp; system rigor</h2>
+        </div>
+        <div class="callouts reveal">
+          <div class="callout"><strong>Duplicate &amp; version conflict detection</strong><span>Automatically flags matching filenames/hashes on upload, offering a clean "Save as New Version" vs. "Replace" prompt while preserving version history.</span></div>
+          <div class="callout"><strong>Partial batch failure recovery</strong><span>If 2 files in a 30-file upload fail format validation, the remaining 28 proceed uninterrupted while the failed items surface actionable error messages for single-click retry.</span></div>
+          <div class="callout"><strong>Empty &amp; zero-result states</strong><span>Replaced blank screens with smart filter-reset prompts and contextual upload CTAs tailored to the user's role permissions.</span></div>
+        </div>
+
+        <div class="result-banner reveal">
+          <p class="eyebrow" style="color:#E7A892">Impact &amp; outcomes</p>
+          <h2>A single, searchable source of truth.</h2>
+          <div class="stats">
+            <div class="stat"><div class="num">27%</div><div class="label">Reduction in manual operational effort across organization, tagging &amp; campaign prep</div></div>
+            <div class="stat"><div class="num">18%</div><div class="label">Faster campaign delivery, from final approval to live deployment</div></div>
+            <div class="stat"><div class="num">1 hub</div><div class="label">Higher cross-team alignment between creative artists &amp; UA managers</div></div>
+          </div>
+        </div>
+
+        <div class="cs-body">
+          <h2>What I would evolve next</h2>
+          <p>If continuing into the next product phase, I would introduce <strong>AI-assisted auto-tagging</strong> — using computer vision to detect visual hooks, characters, and text overlays automatically on upload — and <strong>campaign performance feedback loops</strong>, surfacing live ROAS/CTR metrics directly on asset cards so creators can see which visual patterns perform best in the wild.</p>
+        </div>
+
+        <nav class="pager" aria-label="More work" style="margin-top:3rem">
+          <a href="../index.html#work">← Back to All Projects</a>
+          <a href="skillgigs.html">Next Case Study: SkillGigs Two-Sided Marketplace →</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span class="copy">© <span data-year>2026</span> Vishnupriya Dhamotharan</span>
+      <ul class="footer-links">
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

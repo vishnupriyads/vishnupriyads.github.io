@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Consistent Experiences Across Enterprise Banking Products — Case Study · Vishnupriya Dhamotharan</title>
+  <meta name="description" content="Enterprise banking UX case study: collaborating with a design lead to define reusable interface patterns on the SALT Design System across ~10 JPMorgan Chase Trade Processing products, at Photon Technologies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">Vishnupriya<span>.</span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links" id="menu">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html#experience">Experience</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <!-- Hero -->
+      <section class="cs-hero">
+        <div class="container">
+          <p class="eyebrow"><a href="../index.html#work" style="color:inherit;text-decoration:none">Work</a> &nbsp;/&nbsp; Enterprise Banking · Trade Processing System</p>
+          <h1>Designing consistent experiences across enterprise banking products</h1>
+          <p class="lede">At Photon Technologies, working closely with my design lead, I helped define reusable interface patterns on the SALT Design System — and applied them across a suite of JPMorgan Chase operations products, so different banking workflows felt like one coherent system.</p>
+          <div class="cs-facts">
+            <div><div class="k">Role</div><div class="v">Senior UX/UI Designer</div></div>
+            <div><div class="k">Company</div><div class="v">Photon Technologies</div></div>
+            <div><div class="k">Client</div><div class="v">JPMorgan Chase (subject to confidentiality)</div></div>
+            <div><div class="k">Duration</div><div class="v">1 year</div></div>
+            <div><div class="k">Domain</div><div class="v">Enterprise Banking / Financial Services</div></div>
+            <div><div class="k">Platform</div><div class="v">Web-based enterprise applications</div></div>
+            <div><div class="k">Design System</div><div class="v">SALT (existing components, reused)</div></div>
+            <div><div class="k">Users</div><div class="v">Internal banking operations teams</div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="problem-callout reveal">
+          <span class="tag">Confidentiality &amp; evidence note</span>
+          <p>This is proprietary banking work, shown subject to confidentiality. No confidential data, logos, or figures appear. Screenshots are <strong>implemented product interfaces</strong>, not my original design files — I no longer have the Figma deliverables available for presentation, so any purely illustrative visual is labelled as a reconstruction. The diagrams are my own anonymized representations of structure and collaboration.</p>
+        </div>
+
+        <!-- Quick nav -->
+        <nav class="cs-body reveal" aria-label="In this case study" style="margin-top:2.5rem">
+          <p class="eyebrow">In this case study</p>
+          <p style="color:var(--ink-soft)">
+            <a href="#background">Background</a> · <a href="#products">Products</a> ·
+            <a href="#challenge">Design challenge</a> · <a href="#approach">Approach</a> ·
+            <a href="#contributions">My contributions</a> · <a href="#handoff">Developer collaboration</a> ·
+            <a href="#outcome">Outcome &amp; learnings</a>
+          </p>
+        </nav>
+
+        <!-- Background -->
+        <div class="cs-body" id="background">
+          <h2>Project background</h2>
+          <p>During my tenure at Photon, I worked on multiple enterprise banking products used by internal operations teams — supporting activities such as loan management, collections, customer information, transaction processing, and pricing.</p>
+          <p>The products had different functional requirements but shared common interface needs: forms, tables, secondary windows, navigation, validation, and interaction patterns. Working closely with my design lead, we defined reusable interface patterns using existing SALT Design System components, and applied them while designing individual product screens. The objective was consistency across the applications without compromising each product's specific workflow.</p>
+        </div>
+
+        <!-- Products / ecosystem -->
+        <div class="cs-body" id="products">
+          <h2>One ecosystem, many operational modules</h2>
+          <p>The project spanned ~10 products and operational areas — one enterprise banking ecosystem connected through a shared design approach, not ten separate projects.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 380" width="100%" height="100%" role="img" aria-label="Product ecosystem: ten banking modules connected through a shared design approach on SALT.">
+              <defs><style>
+                .ec-bar{fill:#141414;}
+                .ec-bart{font:600 13px Inter,sans-serif;fill:#FAF9F6;}
+                .ec-pill{fill:#FFFFFF;stroke:#E3DFD6;}
+                .ec-ptext{font:500 12px Inter,sans-serif;fill:#4A4742;}
+                .ec-link{stroke:#C9B6AE;stroke-width:1.5;}
+              </style></defs>
+              <!-- links top -->
+              <g class="ec-link">
+                <line x1="116" y1="96" x2="150" y2="176"/><line x1="228" y1="96" x2="240" y2="176"/>
+                <line x1="340" y1="96" x2="330" y2="176"/><line x1="452" y1="96" x2="420" y2="176"/>
+                <line x1="552" y1="96" x2="500" y2="176"/>
+              </g>
+              <!-- links bottom -->
+              <g class="ec-link">
+                <line x1="116" y1="284" x2="150" y2="204"/><line x1="228" y1="284" x2="240" y2="204"/>
+                <line x1="340" y1="284" x2="330" y2="204"/><line x1="452" y1="284" x2="420" y2="204"/>
+                <line x1="552" y1="284" x2="500" y2="204"/>
+              </g>
+              <!-- central bar -->
+              <rect class="ec-bar" x="60" y="176" width="520" height="40" rx="20"/>
+              <text class="ec-bart" x="320" y="201" text-anchor="middle">Shared design approach · SALT components</text>
+              <!-- top pills -->
+              <g>
+                <rect class="ec-pill" x="70" y="56" width="92" height="40" rx="10"/><text class="ec-ptext" x="116" y="80" text-anchor="middle">Loans</text>
+                <rect class="ec-pill" x="182" y="56" width="92" height="40" rx="10"/><text class="ec-ptext" x="228" y="80" text-anchor="middle">Collections</text>
+                <rect class="ec-pill" x="294" y="56" width="92" height="40" rx="10"/><text class="ec-ptext" x="340" y="80" text-anchor="middle">CIF</text>
+                <rect class="ec-pill" x="406" y="56" width="92" height="40" rx="10"/><text class="ec-ptext" x="452" y="80" text-anchor="middle">ELC</text>
+                <rect class="ec-pill" x="506" y="56" width="92" height="40" rx="10"/><text class="ec-ptext" x="552" y="80" text-anchor="middle">ILC</text>
+              </g>
+              <!-- bottom pills -->
+              <g>
+                <rect class="ec-pill" x="70" y="284" width="92" height="40" rx="10"/><text class="ec-ptext" x="116" y="308" text-anchor="middle">SBLC</text>
+                <rect class="ec-pill" x="182" y="284" width="92" height="40" rx="10"/><text class="ec-ptext" x="228" y="308" text-anchor="middle">RDM Models</text>
+                <rect class="ec-pill" x="294" y="284" width="92" height="40" rx="10"/><text class="ec-ptext" x="340" y="302" text-anchor="middle">Branch</text><text class="ec-ptext" x="340" y="316" text-anchor="middle">Pricing</text>
+                <rect class="ec-pill" x="406" y="284" width="92" height="40" rx="10"/><text class="ec-ptext" x="452" y="308" text-anchor="middle">Queues</text>
+                <rect class="ec-pill" x="506" y="284" width="92" height="40" rx="10"/><text class="ec-ptext" x="552" y="302" text-anchor="middle">New</text><text class="ec-ptext" x="552" y="316" text-anchor="middle">Transaction</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>The banking product ecosystem — ten operational modules connected through a shared, SALT-based design approach.</figcaption>
+        </figure>
+
+        <!-- Challenge -->
+        <div class="cs-body" id="challenge">
+          <h2>The design challenge</h2>
+          <p>Multiple banking applications supported different operational activities and workflows, yet they all needed the same building blocks — forms, tables, secondary windows, and interaction patterns. The challenge was an <strong>enterprise UX consistency problem</strong>: how to make these experiences feel coherent and predictable across products without compromising each one's specific requirements.</p>
+        </div>
+
+        <!-- Approach -->
+        <div class="cs-body" id="approach">
+          <h2>Design approach</h2>
+
+          <h3>Stage 1 — Understanding product requirements</h3>
+          <p>Each product needed different information, fields, actions, and interactions. The first step was understanding those requirements per product, so the shared patterns we defined would genuinely fit the real workflows rather than force them.</p>
+
+          <h3>Stage 2 — Collaboratively defining reusable patterns</h3>
+          <p>Working with my design lead, we established reusable interface patterns from existing SALT components — covering page structure and hierarchy, form layouts, field organisation, secondary windows, tables and data layouts, navigation, and buttons and interactions.</p>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 300" width="100%" height="100%" role="img" aria-label="Collaborative design approach: the design lead and I together defined reusable patterns; my individual focus areas are listed.">
+              <defs><style>
+                .co-box{fill:#FFFFFF;stroke:#E3DFD6;}
+                .co-mid{fill:#141414;}
+                .co-h{font:600 13px Inter,sans-serif;fill:#141414;}
+                .co-hw{font:600 13px Inter,sans-serif;fill:#FAF9F6;}
+                .co-t{font:500 11px Inter,sans-serif;fill:#4A4742;}
+                .co-arrow{stroke:#C9B6AE;stroke-width:1.5;fill:none;}
+              </style></defs>
+              <!-- lead -->
+              <rect class="co-box" x="30" y="90" width="150" height="70" rx="12"/>
+              <text class="co-h" x="105" y="122" text-anchor="middle">Design Lead</text>
+              <text class="co-t" x="105" y="140" text-anchor="middle">Direction &amp; pattern</text>
+              <text class="co-t" x="105" y="153" text-anchor="middle">definition</text>
+              <!-- me -->
+              <rect class="co-box" x="460" y="90" width="150" height="70" rx="12"/>
+              <text class="co-h" x="535" y="122" text-anchor="middle">Me — Vishnupriya</text>
+              <text class="co-t" x="535" y="140" text-anchor="middle">Pattern definition +</text>
+              <text class="co-t" x="535" y="153" text-anchor="middle">product screens</text>
+              <!-- middle shared -->
+              <rect class="co-mid" x="230" y="80" width="180" height="90" rx="12"/>
+              <text class="co-hw" x="320" y="112" text-anchor="middle">Reusable interface</text>
+              <text class="co-hw" x="320" y="130" text-anchor="middle">patterns (SALT)</text>
+              <text class="co-t" x="320" y="150" text-anchor="middle" style="fill:#E7A892">defined together</text>
+              <path class="co-arrow" d="M180 125 H228" marker-end="url(#coar)"/>
+              <path class="co-arrow" d="M460 125 H412" marker-end="url(#coar)"/>
+              <defs><marker id="coar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#C9B6AE"/></marker></defs>
+              <!-- my contributions strip -->
+              <rect x="30" y="210" width="580" height="60" rx="12" fill="#F2F0EA"/>
+              <text class="co-h" x="50" y="235">My individual focus</text>
+              <text class="co-t" x="50" y="256">Forms &amp; fields · Secondary windows · Tables &amp; data · Navigation · Validation &amp; error states · Buttons · Figma specs &amp; dev handoff</text>
+            </svg>
+          </div>
+          <figcaption>How we collaborated — reusable patterns defined together with my design lead, with my individual focus areas shown.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>Stage 3 — Designing individual product experiences</h3>
+          <p>We applied the shared patterns to assigned product screens — retaining the common structure while accommodating each product's specific fields, actions, and data.</p>
+
+          <h3>Stage 4 — Interaction &amp; state design</h3>
+          <p>I designed the details that make dense screens usable: form validation and error states, modal and secondary-window behaviour, button and action patterns, and how information is presented in data-heavy layouts.</p>
+
+          <h3>Stage 5 — Developer collaboration</h3>
+          <p>I prepared Figma designs and specifications, communicated interaction behaviour, and collaborated with developers through handoff and implementation (covered in more detail below).</p>
+        </div>
+
+        <!-- Reusable interface structure visual -->
+        <div class="cs-body"><h3>Reusable interface structure</h3>
+          <ul class="legend">
+            <li><span class="dot salt"></span> Composed from existing SALT components</li>
+          </ul>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Reusable interface structure: navigation, header, form, table, secondary window, and action bar composed from SALT components.">
+              <defs><style>
+                .rs-bg{fill:#FFFFFF;stroke:#E3DFD6;}
+                .rs-soft{fill:#F2F0EA;}
+                .rs-line{stroke:#141414;stroke-width:1.5;fill:none;stroke-dasharray:3 3;}
+                .rs-lbl{font:600 10px Inter,sans-serif;fill:#141414;}
+                .rs-accent{fill:#8A3D2E;}
+                .rs-dim{fill:#141414;opacity:0.05;}
+              </style></defs>
+              <rect class="rs-bg" x="24" y="16" width="592" height="328" rx="12"/>
+              <!-- top nav/header -->
+              <rect class="rs-soft" x="24" y="16" width="592" height="46" rx="12"/>
+              <rect class="rs-soft" x="24" y="40" width="592" height="22"/>
+              <rect class="rs-accent" x="44" y="32" width="12" height="12" rx="6"/>
+              <rect x="420" y="30" width="170" height="16" rx="8" fill="#E3DFD6"/>
+              <rect class="rs-line" x="20" y="12" width="600" height="54" rx="14"/>
+              <text class="rs-lbl" x="28" y="80">Navigation &amp; header</text>
+              <!-- form -->
+              <rect class="rs-line" x="40" y="96" width="300" height="130" rx="8"/>
+              <rect class="rs-soft" x="56" y="112" width="124" height="16" rx="4"/>
+              <rect class="rs-soft" x="196" y="112" width="124" height="16" rx="4"/>
+              <rect class="rs-soft" x="56" y="138" width="124" height="16" rx="4"/>
+              <rect class="rs-soft" x="196" y="138" width="124" height="16" rx="4"/>
+              <rect class="rs-soft" x="56" y="178" width="264" height="32" rx="4"/>
+              <text class="rs-lbl" x="40" y="246">Forms &amp; fields</text>
+              <!-- table -->
+              <rect class="rs-line" x="356" y="96" width="248" height="130" rx="8"/>
+              <rect class="rs-soft" x="372" y="112" width="216" height="18" rx="3"/>
+              <rect x="372" y="138" width="216" height="1" fill="#E3DFD6"/>
+              <rect class="rs-soft" x="372" y="146" width="216" height="14" rx="3" opacity="0.6"/>
+              <rect class="rs-soft" x="372" y="166" width="216" height="14" rx="3" opacity="0.6"/>
+              <rect class="rs-soft" x="372" y="186" width="216" height="14" rx="3" opacity="0.6"/>
+              <text class="rs-lbl" x="356" y="246">Tables &amp; data</text>
+              <!-- secondary window overlay -->
+              <rect class="rs-dim" x="24" y="16" width="592" height="266" rx="12"/>
+              <rect class="rs-bg" x="430" y="70" width="174" height="196" rx="10"/>
+              <rect class="rs-soft" x="430" y="70" width="174" height="30" rx="10"/>
+              <rect class="rs-soft" x="446" y="118" width="142" height="14" rx="4"/>
+              <rect class="rs-soft" x="446" y="140" width="142" height="14" rx="4"/>
+              <rect class="rs-accent" x="446" y="226" width="142" height="22" rx="11"/>
+              <text class="rs-lbl" x="430" y="284" style="fill:#8A3D2E">Secondary window</text>
+              <!-- action bar -->
+              <rect class="rs-soft" x="24" y="300" width="592" height="44"/>
+              <rect x="430" y="312" width="78" height="22" rx="11" fill="#FFFFFF" stroke="#E3DFD6"/>
+              <rect class="rs-accent" x="520" y="312" width="84" height="22" rx="11"/>
+              <text class="rs-lbl" x="40" y="327" style="fill:#807B72">Buttons &amp; action bar</text>
+            </svg>
+          </div>
+          <figcaption>The reusable interface structure — navigation, forms, tables, secondary windows, and action patterns, all composed from existing SALT components.</figcaption>
+        </figure>
+
+        <!-- 6. Individual contributions -->
+        <div class="cs-body" id="contributions">
+          <h2>My individual design contributions</h2>
+          <p>Within the collaborative approach, these were the areas I personally designed. Each screenshot slot is for an <em>implemented product interface</em> — add your screenshots and the suggested annotations later.</p>
+
+          <h3>1 — Forms &amp; field layouts</h3>
+          <p>Designed how dense banking forms are organised — grouping, field order, and label/field alignment — so long records stay readable and quick to complete.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">Implemented product interface — form / field layout</span></div>
+          <figcaption>Implemented product interface. Suggested annotations: field grouping, two-column rhythm, required-field handling.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>2 — Secondary windows &amp; modals</h3>
+          <p>Designed secondary-window and modal interactions so operators can complete sub-tasks without losing the context of the main workflow.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">Implemented product interface — secondary window / modal</span></div>
+          <figcaption>Implemented product interface. Suggested annotations: overlay behaviour, context retention, primary action placement.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>3 — Tables &amp; data layouts</h3>
+          <p>Structured data-heavy tables for scanning and comparison — column hierarchy, density, and alignment tuned for operational review.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">Implemented product interface — table / data layout</span></div>
+          <figcaption>Implemented product interface. Suggested annotations: column priority, row density, status indicators.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>4 — Navigation &amp; page structure</h3>
+          <p>Designed consistent navigation and page structures so moving between products and screens feels predictable.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">Implemented product interface — navigation / page structure</span></div>
+          <figcaption>Implemented product interface. Suggested annotations: header/context bar, page hierarchy, consistent placement.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>5 — Validation &amp; error states</h3>
+          <p>Designed validation and error states to prevent and recover from mistakes in high-stakes banking workflows.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">Implemented product interface — validation / error state</span></div>
+          <figcaption>Implemented product interface. Suggested annotations: inline validation, error messaging, correction path.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>6 — Buttons &amp; interaction patterns</h3>
+          <p>Defined consistent button and interaction patterns — primary/secondary hierarchy and action placement — reused across products.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">Implemented product interface — buttons / interaction patterns</span></div>
+          <figcaption>Implemented product interface. Suggested annotations: action hierarchy, consistent placement, states.</figcaption>
+        </figure>
+
+        <!-- Developer collaboration -->
+        <div class="cs-body" id="handoff">
+          <h2>Developer collaboration</h2>
+          <p>I prepared Figma designs and specifications, communicated interaction behaviour clearly, and collaborated with developers through handoff and implementation — supporting consistent delivery of the patterns across products.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 220" width="100%" height="100%" role="img" aria-label="Developer collaboration flow: Figma designs and specs, handoff of interaction behaviour, implementation support.">
+              <defs><style>
+                .dv-box{fill:#FFFFFF;stroke:#E3DFD6;}
+                .dv-h{font:600 13px Inter,sans-serif;fill:#141414;}
+                .dv-t{font:500 11px Inter,sans-serif;fill:#4A4742;}
+                .dv-arrow{stroke:#8A3D2E;stroke-width:1.5;fill:none;}
+              </style></defs>
+              <rect class="dv-box" x="24" y="70" width="170" height="80" rx="12"/>
+              <text class="dv-h" x="109" y="104" text-anchor="middle">Figma designs</text>
+              <text class="dv-t" x="109" y="124" text-anchor="middle">&amp; specifications</text>
+              <rect class="dv-box" x="235" y="70" width="170" height="80" rx="12"/>
+              <text class="dv-h" x="320" y="104" text-anchor="middle">Handoff</text>
+              <text class="dv-t" x="320" y="124" text-anchor="middle">interaction behaviour</text>
+              <rect class="dv-box" x="446" y="70" width="170" height="80" rx="12"/>
+              <text class="dv-h" x="531" y="104" text-anchor="middle">Implementation</text>
+              <text class="dv-t" x="531" y="124" text-anchor="middle">support with devs</text>
+              <path class="dv-arrow" d="M194 110 H233" marker-end="url(#dvar)"/>
+              <path class="dv-arrow" d="M405 110 H444" marker-end="url(#dvar)"/>
+              <defs><marker id="dvar" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8A3D2E"/></marker></defs>
+            </svg>
+          </div>
+          <figcaption>Design-to-development collaboration — from Figma specs through handoff to implementation support.</figcaption>
+        </figure>
+
+        <!-- Outcome -->
+        <div class="cs-body" id="outcome">
+          <h2>Outcome</h2>
+          <ul>
+            <li>Established a consistent interface approach across multiple banking products.</li>
+            <li>Applied reusable patterns using existing SALT components.</li>
+            <li>Designed common structures for forms, tables, and secondary windows.</li>
+            <li>Supported consistent product interfaces across the suite.</li>
+            <li>Collaborated with developers to communicate design requirements and support implementation.</li>
+          </ul>
+
+          <h2>Key learnings</h2>
+          <p>Across a suite this size, consistency is a design problem in its own right. The value came from defining shared, reusable patterns on an existing design system and applying them with discipline — collaborating closely with my design lead and with developers so the experience stayed coherent across very different banking workflows. It's the kind of enterprise, systems-minded design work I want to keep doing at a senior level.</p>
+        </div>
+
+        <nav class="pager" aria-label="More work" style="margin-top:3rem">
+          <a href="../index.html#work">← Back to All Projects</a>
+          <a href="skillgigs.html">Next Case Study: SkillGigs →</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span class="copy">© <span data-year>2026</span> Vishnupriya Dhamotharan</span>
+      <ul class="footer-links">
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

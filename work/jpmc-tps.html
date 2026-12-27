@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trade Processing System (TPS) — Case Study · Vishnupriya Dhamotharan</title>
+  <meta name="description" content="Case study: designing one reusable template on the SALT Design System and scaling it across ~10 trade-finance operations products for JPMorgan Chase (via Photon Interactive)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">Vishnupriya<span>.</span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links" id="menu">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html#experience">Experience</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <!-- 1. Header & Snapshot -->
+      <section class="cs-hero">
+        <div class="container">
+          <p class="eyebrow"><a href="../index.html#work" style="color:inherit;text-decoration:none">← Back to Selected Work</a></p>
+          <p class="eyebrow" style="margin-top:0.75rem">Enterprise Trade Finance · B2B / Fintech Ops · Design System</p>
+          <h1>One template, ten trade-finance products</h1>
+          <p class="lede">Designing a single reusable template on the SALT Design System — and scaling it across the operations products of a bank's Trade Processing System, so a dense suite feels like one coherent tool.</p>
+          <div class="cs-facts">
+            <div><div class="k">Role</div><div class="v">Senior UI/UX Designer (Operations side) — worked alongside a lead designer</div></div>
+            <div><div class="k">Scope</div><div class="v">Reusable template, form &amp; secondary-window patterns, SALT, engineering handoff</div></div>
+            <div><div class="k">Timeline</div><div class="v">~1 year · Photon Interactive</div></div>
+            <div><div class="k">Domain</div><div class="v">JPMorgan Chase — trade finance operations</div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <!-- Hero diagram: template anatomy -->
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Template anatomy: top bar, grouped form zones, action bar, and a secondary window drawer">
+              <defs>
+                <style>
+                  .d-bg{fill:#FFFFFF;stroke:#E3DFD6;}
+                  .d-soft{fill:#F2F0EA;stroke:#E3DFD6;}
+                  .d-line{stroke:#E3DFD6;}
+                  .d-accent{fill:#8A3D2E;}
+                  .d-ink{fill:#141414;}
+                  .d-mut{fill:#807B72;}
+                  .d-lbl{font:600 12px Inter,sans-serif;fill:#4A4742;}
+                  .d-cap{font:500 10px Inter,sans-serif;fill:#807B72;}
+                </style>
+              </defs>
+              <!-- main window -->
+              <rect class="d-bg" x="8" y="8" width="430" height="344" rx="12"/>
+              <!-- top bar -->
+              <rect class="d-soft" x="8" y="8" width="430" height="46" rx="12"/>
+              <rect class="d-soft" x="8" y="30" width="430" height="24"/>
+              <circle class="d-accent" cx="34" cy="31" r="7"/>
+              <rect class="d-mut" x="52" y="26" width="120" height="10" rx="5" opacity="0.5"/>
+              <text class="d-cap" x="372" y="35">Top bar</text>
+              <!-- form zone 1 -->
+              <rect class="d-line" x="28" y="74" width="390" height="92" rx="8" fill="none"/>
+              <text class="d-lbl" x="40" y="94">Primary details</text>
+              <rect class="d-soft" x="40" y="104" width="170" height="20" rx="5"/>
+              <rect class="d-soft" x="224" y="104" width="170" height="20" rx="5"/>
+              <rect class="d-soft" x="40" y="132" width="170" height="20" rx="5"/>
+              <rect class="d-soft" x="224" y="132" width="170" height="20" rx="5"/>
+              <!-- form zone 2 -->
+              <rect class="d-line" x="28" y="178" width="390" height="92" rx="8" fill="none"/>
+              <text class="d-lbl" x="40" y="198">Transaction &amp; parties</text>
+              <rect class="d-soft" x="40" y="208" width="110" height="20" rx="5"/>
+              <rect class="d-soft" x="160" y="208" width="110" height="20" rx="5"/>
+              <rect class="d-soft" x="280" y="208" width="114" height="20" rx="5"/>
+              <rect class="d-soft" x="40" y="236" width="354" height="20" rx="5"/>
+              <text class="d-cap" x="330" y="166">Grouped form zones</text>
+              <!-- action bar -->
+              <rect class="d-soft" x="8" y="298" width="430" height="54"/>
+              <rect class="d-bg" x="248" y="312" width="80" height="26" rx="13"/>
+              <rect class="d-accent" x="340" y="312" width="86" height="26" rx="13"/>
+              <text class="d-cap" x="40" y="329">Action bar</text>
+              <!-- secondary window / drawer -->
+              <rect class="d-bg" x="452" y="48" width="180" height="304" rx="12"/>
+              <rect class="d-soft" x="452" y="48" width="180" height="38" rx="12"/>
+              <rect class="d-soft" x="452" y="70" width="180" height="16"/>
+              <rect class="d-mut" x="470" y="60" width="90" height="9" rx="4" opacity="0.5"/>
+              <rect class="d-soft" x="470" y="104" width="144" height="16" rx="4"/>
+              <rect class="d-soft" x="470" y="128" width="144" height="16" rx="4"/>
+              <rect class="d-soft" x="470" y="152" width="100" height="16" rx="4"/>
+              <rect class="d-accent" x="470" y="312" width="144" height="26" rx="13"/>
+              <text class="d-cap" x="452" y="352" text-anchor="start">Secondary window</text>
+            </svg>
+          </div>
+          <figcaption>The template's anatomy — a consistent top bar, grouped form zones, a fixed action bar, and a standardized secondary window — defined once, reused everywhere.</figcaption>
+        </figure>
+
+        <!-- 2. Context & challenge -->
+        <div class="cs-body">
+          <h2>Context &amp; operations challenge</h2>
+          <p>A bank's Trade Processing System is not one product — it's a whole suite of dense, high-stakes tools the operations team uses every day: letters of credit, collections, loans, party records, pricing, queues, and more. Each handles different data, but they share the same reality: long structured forms, strict rules, and no room for error.</p>
+          <p>The risk in a suite this size is <strong>drift</strong> — every product solving the same layout and interaction problems slightly differently, until operators have to re-learn each screen and engineering rebuilds the same patterns over and over. The challenge wasn't a single interface. It was <strong>consistency, speed, and error-prevention across the whole suite</strong>.</p>
+          <p style="color:var(--ink-muted)"><em>Scope &amp; confidentiality: this covers design-system and interaction decisions only — no confidential data, no research or metrics, and screenshots (where shown) are honest product context, not original design files.</em></p>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 320" width="100%" height="100%" role="img" aria-label="Before: three products with inconsistent, drifting layouts. After: the same three products aligned to one template.">
+              <defs><style>
+                .dr-card{fill:#FFFFFF;stroke:#E3DFD6;}
+                .dr-bar{fill:#F2F0EA;}
+                .dr-accent{fill:#8A3D2E;}
+                .dr-h{font:600 13px Inter,sans-serif;fill:#141414;}
+                .dr-cap{font:500 11px Inter,sans-serif;fill:#807B72;}
+                .dr-div{stroke:#E3DFD6;stroke-dasharray:4 4;}
+              </style></defs>
+              <text class="dr-h" x="20" y="24">Before — every product drifts</text>
+              <!-- drift cards: misaligned internals -->
+              <g>
+                <rect class="dr-card" x="20" y="40" width="84" height="110" rx="8"/>
+                <rect class="dr-bar" x="30" y="52" width="50" height="8" rx="4"/>
+                <rect class="dr-bar" x="30" y="70" width="64" height="24" rx="4"/>
+                <rect class="dr-bar" x="30" y="104" width="40" height="8" rx="4"/>
+                <rect class="dr-accent" x="30" y="128" width="30" height="12" rx="6"/>
+
+                <rect class="dr-card" x="114" y="40" width="84" height="110" rx="8"/>
+                <rect class="dr-bar" x="124" y="52" width="30" height="8" rx="4"/>
+                <rect class="dr-bar" x="124" y="68" width="64" height="14" rx="4"/>
+                <rect class="dr-bar" x="124" y="90" width="64" height="14" rx="4"/>
+                <rect class="dr-accent" x="150" y="128" width="38" height="12" rx="6"/>
+
+                <rect class="dr-card" x="208" y="40" width="84" height="110" rx="8"/>
+                <rect class="dr-bar" x="218" y="52" width="64" height="20" rx="4"/>
+                <rect class="dr-bar" x="218" y="80" width="44" height="8" rx="4"/>
+                <rect class="dr-bar" x="218" y="96" width="54" height="8" rx="4"/>
+                <rect class="dr-accent" x="218" y="128" width="46" height="12" rx="6"/>
+              </g>
+              <text class="dr-cap" x="20" y="172">Different layouts, actions, and spacing per product.</text>
+
+              <line class="dr-div" x1="320" y1="30" x2="320" y2="190"/>
+
+              <text class="dr-h" x="348" y="24">After — one template</text>
+              <!-- aligned cards: identical internals -->
+              <g>
+                <rect class="dr-card" x="348" y="40" width="84" height="110" rx="8"/>
+                <rect class="dr-bar" x="358" y="52" width="50" height="8" rx="4"/>
+                <rect class="dr-bar" x="358" y="68" width="64" height="16" rx="4"/>
+                <rect class="dr-bar" x="358" y="90" width="64" height="16" rx="4"/>
+                <rect class="dr-accent" x="384" y="128" width="38" height="12" rx="6"/>
+
+                <rect class="dr-card" x="442" y="40" width="84" height="110" rx="8"/>
+                <rect class="dr-bar" x="452" y="52" width="50" height="8" rx="4"/>
+                <rect class="dr-bar" x="452" y="68" width="64" height="16" rx="4"/>
+                <rect class="dr-bar" x="452" y="90" width="64" height="16" rx="4"/>
+                <rect class="dr-accent" x="478" y="128" width="38" height="12" rx="6"/>
+
+                <rect class="dr-card" x="536" y="40" width="84" height="110" rx="8"/>
+                <rect class="dr-bar" x="546" y="52" width="50" height="8" rx="4"/>
+                <rect class="dr-bar" x="546" y="68" width="64" height="16" rx="4"/>
+                <rect class="dr-bar" x="546" y="90" width="64" height="16" rx="4"/>
+                <rect class="dr-accent" x="572" y="128" width="38" height="12" rx="6"/>
+              </g>
+              <text class="dr-cap" x="348" y="172">Same structure, hierarchy, and actions everywhere.</text>
+            </svg>
+          </div>
+          <figcaption>Without a shared template, each product re-solves the same layout differently; the template removes that drift.</figcaption>
+        </figure>
+
+        <!-- 3. The approach: a reusable template -->
+        <div class="cs-body">
+          <h2>The approach — one reusable template</h2>
+          <p>Working alongside the lead designer, I focused on the leverage point: instead of designing each product screen in isolation, I designed <strong>one reusable template</strong> — built entirely from the <strong>SALT Design System</strong> — that every TPS operations product could adopt.</p>
+          <p>The template standardized the decisions that otherwise get re-made on every screen:</p>
+          <ul>
+            <li><strong>Page &amp; form structure</strong> — a predictable layout: top bar, grouped form zones, and a fixed action bar, so operators always know where they are and what to do next.</li>
+            <li><strong>Field grouping &amp; hierarchy</strong> — consistent rules for how dense data is chunked, labeled, and prioritized, keeping long records readable.</li>
+            <li><strong>Secondary-window behavior</strong> — a standardized pattern for how detail drawers and secondary windows open, sit, and return — so sub-tasks never break the operator's context.</li>
+            <li><strong>Actions &amp; states</strong> — consistent primary/secondary actions and error-prevention patterns across the suite.</li>
+          </ul>
+          <p>Because it was built only from SALT components, the template stayed faithful to the bank's design system and was straightforward for engineering to implement and reuse.</p>
+        </div>
+
+        <!-- Inside the template -->
+        <div class="cs-body">
+          <h2>Inside the template</h2>
+          <h3>Constraints it had to satisfy</h3>
+          <p>The template wasn't a style choice — it was designed against a specific set of operational constraints:</p>
+          <ul>
+            <li>Hold up across very different data — letters of credit, loans, collections, party records, pricing — without being re-laid-out each time.</li>
+            <li>Stay entirely within SALT, so engineering could reuse existing components rather than build new ones.</li>
+            <li>Keep dense, long forms scannable and resistant to operator error.</li>
+            <li>Support secondary windows and sub-tasks without pulling operators out of context.</li>
+            <li>Be simple enough that any new product could adopt it as a starting point.</li>
+          </ul>
+        </div>
+
+        <div class="cs-body"><h3>What the template defines</h3></div>
+        <div class="callouts reveal">
+          <div class="callout"><strong>Layout &amp; page structure</strong><span>A fixed skeleton — top bar, grouped form zones, and a persistent action bar — so every product opens to a familiar shape.</span></div>
+          <div class="callout"><strong>Field grouping &amp; density</strong><span>Consistent rules for how dense data is chunked, labeled, and prioritized, keeping long records readable.</span></div>
+          <div class="callout"><strong>Secondary-window behavior</strong><span>A standard pattern for how detail drawers and secondary windows open, overlay, and return — context preserved.</span></div>
+          <div class="callout"><strong>Actions &amp; hierarchy</strong><span>Consistent primary / secondary action placement, so the next step is always in the same place.</span></div>
+          <div class="callout"><strong>Field &amp; form states</strong><span>Default, focus, validation / error, disabled — plus empty and loading states — defined once and reused everywhere.</span></div>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 320" width="100%" height="100%" role="img" aria-label="Form and field states defined by the template: default, focus, validation error, success, plus empty and loading states.">
+              <defs><style>
+                .st-lbl{font:600 11px Inter,sans-serif;fill:#4A4742;}
+                .st-cap{font:500 11px Inter,sans-serif;fill:#807B72;}
+                .st-box{fill:#FFFFFF;stroke:#E3DFD6;}
+                .st-fill{fill:#F2F0EA;}
+                .st-focus{fill:#FFFFFF;stroke:#8A3D2E;stroke-width:2;}
+                .st-err{fill:#FFFFFF;stroke:#C0392B;stroke-width:2;}
+                .st-ok{fill:#FFFFFF;stroke:#2e9e5b;stroke-width:2;}
+                .st-errt{font:500 10px Inter,sans-serif;fill:#C0392B;}
+                .st-dis{fill:#F2F0EA;stroke:#E3DFD6;opacity:0.6;}
+              </style></defs>
+              <!-- column 1: field states -->
+              <text class="st-lbl" x="20" y="24">Field states</text>
+              <!-- default -->
+              <text class="st-cap" x="20" y="52">Default</text>
+              <rect class="st-box" x="20" y="60" width="260" height="30" rx="6"/>
+              <!-- focus -->
+              <text class="st-cap" x="20" y="112">Focus</text>
+              <rect class="st-focus" x="20" y="120" width="260" height="30" rx="6"/>
+              <rect class="st-fill" x="30" y="131" width="80" height="8" rx="4"/>
+              <!-- error -->
+              <text class="st-cap" x="20" y="172">Validation / error</text>
+              <rect class="st-err" x="20" y="180" width="260" height="30" rx="6"/>
+              <text class="st-errt" x="20" y="226">Required field</text>
+              <!-- success -->
+              <text class="st-cap" x="20" y="256">Filled / valid</text>
+              <rect class="st-ok" x="20" y="264" width="260" height="30" rx="6"/>
+              <rect class="st-fill" x="30" y="275" width="150" height="8" rx="4"/>
+              <path d="M258 275 l5 6 l9 -11" fill="none" stroke="#2e9e5b" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- column 2: block states -->
+              <text class="st-lbl" x="340" y="24">Block states</text>
+              <!-- disabled -->
+              <text class="st-cap" x="340" y="52">Disabled</text>
+              <rect class="st-dis" x="340" y="60" width="280" height="30" rx="6"/>
+              <!-- empty -->
+              <text class="st-cap" x="340" y="112">Empty</text>
+              <rect x="340" y="120" width="280" height="76" rx="8" fill="none" stroke="#C9B6AE" stroke-dasharray="5 5"/>
+              <text class="st-cap" x="480" y="162" text-anchor="middle" style="fill:#807B72">No records yet</text>
+              <!-- loading -->
+              <text class="st-cap" x="340" y="226">Loading</text>
+              <rect class="st-fill" x="340" y="236" width="280" height="12" rx="6"/>
+              <rect class="st-fill" x="340" y="256" width="220" height="12" rx="6"/>
+              <rect class="st-fill" x="340" y="276" width="250" height="12" rx="6"/>
+            </svg>
+          </div>
+          <figcaption>Field and block states defined once in the template — so validation, errors, empty, and loading behave identically across every product.</figcaption>
+        </figure>
+
+        <!-- Key design decisions & trade-offs -->
+        <div class="cs-body">
+          <h2>Key design decisions &amp; trade-offs</h2>
+        </div>
+        <div class="tradeoff reveal">
+          <span class="tag">Trade-off · Standardize vs. optimize per product</span>
+          <h4>One shared template over ten bespoke screens</h4>
+          <p>Letting each product perfect its own layout would squeeze a little more out of any single screen — but across a suite it guarantees drift and duplicated engineering. I chose a shared template for consistency and clean handoff, and mitigated the loss of per-product tailoring by making the template adaptable: products could extend the pattern where their data genuinely demanded it, without breaking the system.</p>
+        </div>
+        <div class="tradeoff reveal">
+          <span class="tag">Trade-off · Secondary window as an overlay, not a new page</span>
+          <h4>Keep operators in context during sub-tasks</h4>
+          <p>Operations work is full of lookups and detail checks mid-form. Navigating to a separate page for each one loses the operator's place in a long, half-filled record. I standardized a secondary window that overlays the main task and returns cleanly — so sub-tasks never cost the operator their context.</p>
+        </div>
+        <div class="tradeoff reveal">
+          <span class="tag">Trade-off · Build only from SALT, not custom components</span>
+          <h4>Design-system fidelity over bespoke flourish</h4>
+          <p>I kept the template strictly within SALT so engineering could reuse existing components and the suite stayed consistent with the bank's standards. The trade-off — less room for custom visual expression — was the right call: it bought speed, consistency across ten products, and a far cleaner handoff.</p>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 300" width="100%" height="100%" role="img" aria-label="Secondary window behavior: a trigger in the form opens an overlay drawer while the main task stays in context, then returns cleanly on close.">
+              <defs><style>
+                .sw-bg{fill:#FFFFFF;stroke:#E3DFD6;}
+                .sw-soft{fill:#F2F0EA;}
+                .sw-dim{fill:#141414;opacity:0.06;}
+                .sw-accent{fill:#8A3D2E;}
+                .sw-stroke{stroke:#8A3D2E;stroke-width:1.5;fill:none;}
+                .sw-num{fill:#8A3D2E;}
+                .sw-numt{font:600 11px Inter,sans-serif;fill:#FAF9F6;}
+                .sw-cap{font:500 11px Inter,sans-serif;fill:#4A4742;}
+              </style></defs>
+              <!-- main window -->
+              <rect class="sw-bg" x="20" y="30" width="400" height="240" rx="12"/>
+              <rect class="sw-soft" x="20" y="30" width="400" height="34" rx="12"/>
+              <rect class="sw-soft" x="20" y="52" width="400" height="12"/>
+              <rect class="sw-soft" x="44" y="90" width="150" height="16" rx="4"/>
+              <rect class="sw-soft" x="44" y="116" width="150" height="16" rx="4"/>
+              <rect class="sw-soft" x="44" y="142" width="150" height="16" rx="4"/>
+              <!-- trigger -->
+              <rect class="sw-stroke" x="212" y="88" width="120" height="20" rx="6"/>
+              <text class="sw-cap" x="218" y="102" style="fill:#8A3D2E;font-weight:600">Open detail ▸</text>
+              <circle class="sw-num" cx="226" cy="150" r="11"/><text class="sw-numt" x="226" y="154" text-anchor="middle">1</text>
+              <!-- dim over main -->
+              <rect class="sw-dim" x="20" y="30" width="400" height="240" rx="12"/>
+              <!-- drawer overlay -->
+              <rect class="sw-bg" x="300" y="44" width="212" height="212" rx="12" style="filter:none"/>
+              <rect class="sw-soft" x="300" y="44" width="212" height="32" rx="12"/>
+              <rect class="sw-soft" x="300" y="64" width="212" height="12"/>
+              <rect class="sw-soft" x="320" y="96" width="172" height="14" rx="4"/>
+              <rect class="sw-soft" x="320" y="118" width="172" height="14" rx="4"/>
+              <rect class="sw-soft" x="320" y="140" width="120" height="14" rx="4"/>
+              <rect class="sw-accent" x="320" y="214" width="172" height="24" rx="12"/>
+              <circle class="sw-num" cx="316" cy="60" r="11"/><text class="sw-numt" x="316" y="64" text-anchor="middle">2</text>
+              <!-- return arrow -->
+              <path class="sw-stroke" d="M406 262 q 10 18 -40 18 L 120 280" marker-end="url(#swarr)"/>
+              <defs><marker id="swarr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8A3D2E"/></marker></defs>
+              <circle class="sw-num" cx="120" cy="280" r="11"/><text class="sw-numt" x="120" y="284" text-anchor="middle">3</text>
+              <text class="sw-cap" x="140" y="284">Return — nothing lost</text>
+            </svg>
+          </div>
+          <figcaption>Secondary-window behavior: a trigger in the form (1) opens an overlay (2) while the main task stays in context, returning cleanly on close (3).</figcaption>
+        </figure>
+
+        <!-- 4. One template → many products -->
+        <div class="cs-body">
+          <h2>How one template maps to many products</h2>
+          <p>The same template became the backbone for the operations products across TPS — proof that the pattern held up against very different data and workflows:</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="One template on SALT fanning out to ten trade-finance products">
+              <defs>
+                <style>
+                  .m-node{fill:#141414;}
+                  .m-ntext{font:600 13px Inter,sans-serif;fill:#FAF9F6;}
+                  .m-pill{fill:#FFFFFF;stroke:#E3DFD6;}
+                  .m-ptext{font:500 12px Inter,sans-serif;fill:#4A4742;}
+                  .m-link{stroke:#C9B6AE;stroke-width:1.5;fill:none;}
+                </style>
+              </defs>
+              <!-- links -->
+              <g class="m-link">
+                <path d="M190 180 C 250 60, 300 46, 372 46"/>
+                <path d="M190 180 C 250 92, 300 82, 372 82"/>
+                <path d="M190 180 C 260 128, 300 118, 372 118"/>
+                <path d="M190 180 C 270 158, 300 154, 372 154"/>
+                <path d="M190 180 C 300 186, 320 190, 372 190"/>
+                <path d="M190 180 C 270 204, 300 226, 372 226"/>
+                <path d="M190 180 C 260 234, 300 262, 372 262"/>
+                <path d="M190 180 C 250 268, 300 298, 372 298"/>
+                <path d="M190 180 C 240 300, 300 334, 372 334"/>
+                <path d="M190 180 C 230 150, 300 20, 372 10" opacity="0"/>
+              </g>
+              <!-- central node -->
+              <rect class="m-node" x="40" y="150" width="150" height="60" rx="12"/>
+              <text class="m-ntext" x="115" y="177" text-anchor="middle">Reusable template</text>
+              <text class="m-ntext" x="115" y="195" text-anchor="middle" style="font-weight:500;fill:#E7A892">on SALT</text>
+              <!-- product pills -->
+              <g>
+                <rect class="m-pill" x="372" y="30" width="236" height="30" rx="15"/><text class="m-ptext" x="390" y="49">Loans</text>
+                <rect class="m-pill" x="372" y="66" width="236" height="30" rx="15"/><text class="m-ptext" x="390" y="85">Collections</text>
+                <rect class="m-pill" x="372" y="102" width="236" height="30" rx="15"/><text class="m-ptext" x="390" y="121">CIF / Party Management</text>
+                <rect class="m-pill" x="372" y="138" width="236" height="30" rx="15"/><text class="m-ptext" x="390" y="157">ELC · ILC · SBLC</text>
+                <rect class="m-pill" x="372" y="174" width="236" height="30" rx="15"/><text class="m-ptext" x="390" y="193">RDM Models</text>
+                <rect class="m-pill" x="372" y="210" width="236" height="30" rx="15"/><text class="m-ptext" x="390" y="229">Branch Pricing</text>
+                <rect class="m-pill" x="372" y="246" width="236" height="30" rx="15"/><text class="m-ptext" x="390" y="265">Queues</text>
+                <rect class="m-pill" x="372" y="282" width="236" height="30" rx="15"/><text class="m-ptext" x="390" y="301">Create New Transaction</text>
+                <rect class="m-pill" x="372" y="318" width="236" height="30" rx="15"/><text class="m-ptext" x="390" y="337">…and other ops modules</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>One template, built once on SALT, applied across the TPS operations suite — the product list is evidence of scale, not ten separate designs.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <p>Where a product needed something the template didn't yet cover, I adapted and extended the pattern rather than starting over — keeping the whole suite consistent while still fitting each product's data.</p>
+        </div>
+
+        <!-- Product context screenshots (honest framing) -->
+        <figure class="cs-figure reveal">
+          <div class="frame media-pair">
+            <div class="ph">Screenshot: a TPS product in context</div>
+            <div class="ph">Screenshot: a second product, same template</div>
+          </div>
+          <!-- Drop in product screenshots (shown as honest context, not original design files):
+          <div class="frame media-pair">
+            <img src="../assets/img/tps-product-1.png" alt="TPS operations product built on the shared template" />
+            <img src="../assets/img/tps-product-2.png" alt="A second TPS product using the same template" />
+          </div> -->
+          <figcaption>The template in context across two products — shown as honest product context, not original design screens.</figcaption>
+        </figure>
+
+        <!-- 5. SALT & handoff -->
+        <div class="cs-body">
+          <h2>SALT &amp; engineering handoff</h2>
+          <p>Building on the <strong>SALT Design System</strong> rather than a bespoke style kept the work aligned with the bank's standards and made handoff cleaner:</p>
+          <ul>
+            <li>Reused SALT components and patterns for forms, tables, and windows so behavior stayed predictable across every product.</li>
+            <li>Adapted patterns only where enterprise density demanded it, staying faithful to the system's structure.</li>
+            <li>Delivered the template to engineering as the shared starting point — reducing one-off implementations and keeping the suite consistent as it grew.</li>
+          </ul>
+          <p>As each new product came onto the platform, it started from the template rather than a blank canvas. New screens were consistent by default, engineering reused existing SALT components instead of rebuilding them, and design reviews could focus on what was genuinely different about each product rather than re-litigating layout and interaction basics every time.</p>
+        </div>
+
+        <!-- 6. Contribution & reflection -->
+        <div class="cs-body">
+          <h2>My contribution &amp; reflection</h2>
+          <p><strong>What I owned:</strong> working alongside the lead designer on the operations side, I designed the reusable template and its core patterns — page/form structure, field grouping, and secondary-window behavior — on SALT, and applied them across the operations products before handing the template to engineering.</p>
+          <p><strong>What I'd carry forward:</strong> on a suite this dense, the highest-leverage design work isn't a single beautiful screen — it's the shared pattern that keeps ten products coherent and keeps engineering from rebuilding the same thing ten times. Designing tightly inside a system like SALT is what makes that scale, and it's the discipline I'd lean on hardest next time — especially around validation states and secondary-window behavior in the heaviest workflows.</p>
+        </div>
+
+        <nav class="pager" aria-label="More work" style="margin-top:3rem">
+          <a href="../index.html#work">← Back to All Projects</a>
+          <a href="skillgigs.html">Next Case Study: SkillGigs →</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span class="copy">© <span data-year>2026</span> Vishnupriya Dhamotharan</span>
+      <ul class="footer-links">
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

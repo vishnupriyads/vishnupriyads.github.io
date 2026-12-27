@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kwalee Asset Management Platform (AMP) — Case Study · Vishnupriya Dhamotharan</title>
+  <meta name="description" content="Case study: designing Kwalee's Asset Management Platform (AMP) from 0 to 1 — unifying creative asset ingestion, dynamic metadata governance, and self-serve Interactive End Card (IEC) production for a global mobile game publisher." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="amp-page">
+  <header class="site-header">
+    <div class="container slim-nav">
+      <a class="back" href="../index.html#work">← Back to Work</a>
+      <span class="proj">Kwalee · Asset Management Platform (AMP)</span>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <!-- Hero -->
+      <section class="cs-hero">
+        <div class="container">
+          <p class="eyebrow">Enterprise Creative Operations &amp; Ad-Production Platform · B2B / Enterprise Ops</p>
+          <h1>Kwalee Asset Management Platform (AMP)</h1>
+          <p class="lede">Unifying creative asset ingestion, dynamic metadata governance, and self-serve Interactive End Card (IEC) production for a global mobile game publisher.</p>
+          <div class="cs-facts">
+            <div><div class="k">Role</div><div class="v">Senior UI/UX Designer (Sole Designer)</div></div>
+            <div><div class="k">Timeline</div><div class="v">Jan 2024 – Jan 2025</div></div>
+            <div><div class="k">Platform</div><div class="v">Web Application (Enterprise Creative Ops &amp; AdTech)</div></div>
+            <div><div class="k">Collaborators</div><div class="v">PM, Engineering, Publishing Managers, UA Specialists, Creative Producers</div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <figure class="cs-figure reveal">
+          <div class="frame"><span class="ph">kwalee-amp-hero.png — Asset Management Platform overview</span></div>
+          <!-- Drop in the real image:
+          <img src="../assets/img/kwalee-amp-hero.png" alt="Kwalee Asset Management Platform overview" /> -->
+          <figcaption>Replace with a hero shot of the AMP workspace.</figcaption>
+        </figure>
+
+        <!-- Section 1: The Hook -->
+        <div class="cs-body">
+          <h2>The hook — put yourself in their shoes</h2>
+        </div>
+        <div class="amp-narrative reveal">
+          <p>Imagine for a second that you are a User Acquisition (UA) manager at a global mobile game publisher launching campaigns across hundreds of Hyper Casual and Hybrid Casual titles. Every week, creative artists produce hundreds of new gameplay videos and images.</p>
+          <p>You need a specific <code>1080×1350</code> portrait video for <em>Rocket Sky</em> on Android — and you need it converted into an Interactive End Card (IEC) before the ad campaign goes live. Instead of finding it in seconds, you are digging through nested Google Drive folders, decoding cryptic file names like <code>PP_03_SP_2AA_Neon…</code>, messaging artists on Slack to check specs, and filing a developer ticket just to package a single playable ad card.</p>
+        </div>
+        <div class="problem-callout reveal">
+          <span class="tag">The core problem</span>
+          <p>Kwalee's creative production volume had outgrown shared drives and spreadsheets. Disconnected handoffs slowed down asset discovery, caused metadata errors, and bottlenecked ad-network readiness.</p>
+        </div>
+
+        <!-- Section 2: Context + Before/After -->
+        <div class="cs-body">
+          <h2>High-level context</h2>
+        </div>
+        <div class="amp-narrative reveal">
+          <p>While Kwalee is known globally for its mobile games, scaling a high-volume publishing engine requires enterprise-grade operational infrastructure. As the <strong>sole Senior UI/UX Designer</strong>, I partnered with our Product Manager, engineers, creative producers, and UA leads to design Kwalee's <strong>Asset Management Platform (AMP)</strong> from 0 to 1 — unifying asset ingestion, metadata governance, search, and self-serve IEC generation into one centralized workspace.</p>
+        </div>
+
+        <div class="cs-body"><h3>Before vs. after workflow</h3></div>
+        <div class="compare-wrap reveal">
+          <table class="compare">
+            <thead><tr><th>Stage</th><th>Before</th><th>After</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Ingestion</td>
+                <td class="before">Manual file renaming and nested Drive uploads.</td>
+                <td class="after"><b>Batch Upload + Bulk Edit</b> with structured Compulsory Tags.</td>
+              </tr>
+              <tr>
+                <td>Discovery</td>
+                <td class="before">Slack pings and folder hunting to verify dimensions/specs.</td>
+                <td class="after"><b>Dual-Mode File Explorer</b> (Table + Grid) with AI Tag Search.</td>
+              </tr>
+              <tr>
+                <td>Ad Packaging</td>
+                <td class="before">Filing engineering tickets for manual MRAID/IEC coding.</td>
+                <td class="after"><b>Self-Serve IEC Generator</b> triggered in one click from any asset.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Section 3: Solutions -->
+        <div class="cs-body"><h2>Walking through the solution</h2></div>
+
+        <!-- Q1 -->
+        <div class="cs-body">
+          <h3>"How do we stop 1,000+ game assets from turning into unsearchable chaos?"</h3>
+          <p style="color:var(--ink-muted);font-weight:500">Solution — Dynamic Taxonomy Engine (<code>Create Tag</code>) &amp; Batch Ingestion (<code>Bulk Edit</code>)</p>
+        </div>
+        <div class="amp-narrative reveal">
+          <p>Before assets enter the library, admins define the metadata rules so files remain searchable at scale. When creative artists batch-upload new assets (<code>Upload File</code>), the <code>Bulk Edit</code> screen groups files into collapsible cards with pre-structured compulsory dropdowns (<code>Game</code>, <code>Project Type</code>, <code>Dimension</code>, <code>Project Level</code>, <code>Source</code>, <code>Artist</code>).</p>
+        </div>
+        <div class="tradeoff reveal">
+          <span class="tag">Key design trade-off · Open vs. Closed rules</span>
+          <h4>Flexible tagging for creatives, strict consistency for UA</h4>
+          <p>Creative teams wanted fast, flexible tagging, while UA managers needed strict consistency so filters wouldn't break across 1,000+ assets. Rather than forcing rigid dropdowns everywhere or allowing messy free-text tags, I designed an admin-configurable Tag Builder supporting Open vs. Closed types and Compulsory toggles — locking core filtering attributes (<code>Game</code>, <code>Platform</code>) while keeping creative descriptors (<code>Concept</code>) flexible.</p>
+        </div>
+        <div class="shots shots--3 reveal">
+          <figure class="shot"><div class="frame"><span class="ph">Screenshot 1: Upload File</span></div><figcaption>Upload File</figcaption></figure>
+          <figure class="shot"><div class="frame"><span class="ph">Screenshot 2: Create Tag Builder</span></div><figcaption>Create Tag Builder</figcaption></figure>
+          <figure class="shot"><div class="frame"><span class="ph">Screenshot 3: Bulk Edit Cards</span></div><figcaption>Bulk Edit Cards</figcaption></figure>
+        </div>
+
+        <!-- Q2 -->
+        <div class="cs-body">
+          <h3>"How do two completely different teams find what they need in seconds?"</h3>
+          <p style="color:var(--ink-muted);font-weight:500">Solution — Dual-Mode <code>File Explorer</code> + AI Tag Search</p>
+        </div>
+        <div class="amp-narrative reveal">
+          <p>Once tagged, assets live in a central repository built for two distinct user behaviors: creative artists evaluating visual motion at a glance, and UA specialists auditing technical specs across dozens of rows.</p>
+        </div>
+        <div class="tradeoff reveal">
+          <span class="tag">Key design trade-off · Shared state across Table &amp; Grid</span>
+          <h4>One search context, two ways to see it</h4>
+          <p>A visual thumbnail gallery fails when auditing specs (<code>Orientation</code>, <code>Dimensions</code>, <code>Platform</code>, <code>Artist</code>), while a dense data table hides visual quality. I designed a seamless List/Grid toggle sharing the exact same AI Tag Search, date-range filter, <code>All / Videos / Images</code> tabs, and slide-over <code>Order By</code> drawer — letting each role switch views without losing their search context.</p>
+        </div>
+        <div class="shots shots--3 reveal">
+          <figure class="shot"><div class="frame"><span class="ph">Screenshot 4: File Explorer — Table View</span></div><figcaption>File Explorer — Table View</figcaption></figure>
+          <figure class="shot"><div class="frame"><span class="ph">Screenshot 5: File Explorer — Grid View</span></div><figcaption>File Explorer — Grid View</figcaption></figure>
+          <figure class="shot"><div class="frame"><span class="ph">Screenshot 6: Order By Slide-Over Drawer</span></div><figcaption>Order By Slide-Over Drawer</figcaption></figure>
+        </div>
+
+        <!-- Q3 -->
+        <div class="cs-body">
+          <h3>"How do UA teams turn a raw creative into an ad-network package without waiting on developers?"</h3>
+          <p style="color:var(--ink-muted);font-weight:500">Solution — One-Click <code>Convert to IEC</code> &amp; Self-Serve <code>IEC Generator</code></p>
+        </div>
+        <div class="amp-narrative reveal">
+          <p>Turning standard game images and videos into Interactive End Cards (IECs) for mobile ad networks previously required manual engineering intervention. I embedded a contextual <code>Convert to IEC</code> button directly onto every row and card inside the File Explorer, launching a guided <code>IEC Generator</code> that configures ad formats (<code>Banner</code>, <code>In App / mRaid</code>), validates dual-platform store URLs (<code>Android</code> &amp; <code>iOS</code>) with live store previews, and defines custom banner dimensions (<code>970 × 260</code>).</p>
+        </div>
+        <div class="tradeoff reveal">
+          <span class="tag">Key design trade-off · Decoupling IEC from upload</span>
+          <h4>On-demand conversion, not forced at ingestion</h4>
+          <p>We initially considered embedding IEC generation inside the upload flow. However, since only top-performing creatives become interactive end cards, placing <code>Convert to IEC</code> as an on-demand action inside the File Explorer kept uploads fast for artists while eliminating engineering handoffs for UA teams.</p>
+        </div>
+        <div class="shots reveal">
+          <figure class="shot"><div class="frame" style="aspect-ratio:16/9"><span class="ph">Screenshot 7: IEC Generator Screen</span></div><figcaption>IEC Generator Screen</figcaption></figure>
+        </div>
+
+        <!-- Section 4: Impact -->
+        <div class="cs-body"><h2>Measurable impact &amp; how we tracked it</h2></div>
+        <div class="metric-cards reveal">
+          <div class="metric-card"><div class="num">−27%</div><div class="label">Reduction in repetitive manual asset-management and tagging tasks</div></div>
+          <div class="metric-card"><div class="num">+18%</div><div class="label">Faster creative asset preparation across publishing pipelines</div></div>
+          <div class="metric-card"><div class="num">+20%</div><div class="label">Increase in publisher workflow engagement and platform adoption</div></div>
+        </div>
+        <div class="amp-narrative reveal" style="margin-top:1.5rem">
+          <p><strong>How it was measured:</strong> Tracked post-launch in partnership with our Product Manager and Publishing Operations leads by comparing pre-launch workflow benchmarks (manual file naming, Drive organization, and developer IEC handoff turnaround times) against platform usage logs and publishing pipeline timelines after rollout.</p>
+        </div>
+
+        <!-- Section 5: Constraints -->
+        <div class="cs-body"><h2>Honest constraints &amp; what I'd refine in v2</h2></div>
+        <div class="amp-narrative reveal">
+          <p><strong>MVP velocity vs. visual polish:</strong> Built under tight internal timelines to unblock publishing operations quickly, v1 prioritized functional density, clear primary actions, and rapid React implementation.</p>
+          <p><strong>v2 refinements:</strong> With additional runway, I would strengthen visual hierarchy across form-heavy screens (<code>Bulk Edit</code> and <code>IEC Generator</code>) with clearer section contrast and inline URL validation states, and introduce sticky table columns in the <code>File Explorer</code> so horizontal scrolling stays clean when side drawers (<code>Order By</code>) are open.</p>
+        </div>
+
+        <nav class="pager" aria-label="More work" style="margin-top:3rem">
+          <a href="../index.html#work">← Back to All Projects</a>
+          <a href="skillgigs.html">Next Case Study: SkillGigs →</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span class="copy">© <span data-year>2026</span> Vishnupriya Dhamotharan</span>
+      <ul class="footer-links">
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

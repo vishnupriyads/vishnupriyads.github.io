@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TPS — Template Architecture · Vishnupriya Dhamotharan</title>
+  <meta name="description" content="Case study: architecting reusable page-level templates on the SALT Design System to scale across ten JPMorgan Chase Trade Processing System modules, with honest NDA constraints." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">Vishnupriya<span>.</span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links" id="menu">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html#experience">Experience</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <!-- 1. Hero -->
+      <section class="cs-hero">
+        <div class="container">
+          <p class="eyebrow"><a href="../index.html#work" style="color:inherit;text-decoration:none">← Back to Selected Work</a></p>
+          <p class="eyebrow" style="margin-top:0.75rem">Enterprise Banking Operations · FinTech · Design Systems</p>
+          <h1>Architecting one scalable template across a bank's trade-operations suite</h1>
+          <p class="lede">Reusing JPMorgan Chase's SALT Design System to build page-level templates that keep ten complex Trade Processing modules consistent, fast, and error-resistant — a systems approach to enterprise UX, not a screen-by-screen redesign.</p>
+          <!-- 2. Metadata grid -->
+          <div class="cs-facts">
+            <div><div class="k">Role</div><div class="v">Senior UI/UX Designer — Template Architecture &amp; Interaction Design</div></div>
+            <div><div class="k">Timeline</div><div class="v">1 year · Jul 2025 – Nov 2026 · Photon Interactive</div></div>
+            <div><div class="k">Scope</div><div class="v">Page-level templates, form hierarchy, secondary-window behavior, persistent action bar</div></div>
+            <div><div class="k">Design System</div><div class="v">SALT (reused, not modified) + local TPS extensions on SALT tokens</div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="problem-callout reveal">
+          <span class="tag">NDA &amp; process disclaimer</span>
+          <p>This is proprietary internal banking work. No confidential data, logos, or figures are shown — the blueprints below are anonymized, low-fidelity structural representations built to communicate layout and interaction logic only. I did not create or modify the SALT Design System; I reused its existing components to architect reusable templates, and designed a small number of local components (on SALT's own tokens) only where SALT didn't cover a specialized workflow.</p>
+        </div>
+
+        <!-- 3. Template Architecture & System Rules -->
+        <div class="cs-body">
+          <h2>Template architecture &amp; system rules</h2>
+          <p>The TPS operations suite is many products sharing one reality: dense, structured, high-stakes forms. Rather than design each screen in isolation, I architected a set of <strong>page-level templates</strong> — a shared skeleton and a set of interaction rules — that any module could adopt. Four rules carried the system.</p>
+
+          <h3>1 — Standardized page skeleton</h3>
+          <p>Every template page resolves to the same three zones, so operators always know where they are and what to do next:</p>
+          <ul>
+            <li><strong>Header / context bar</strong> — identity of the record, status, and global context, pinned to the top.</li>
+            <li><strong>Primary workspace</strong> — the grouped form and data region where the work happens.</li>
+            <li><strong>Persistent action footer</strong> — primary and secondary actions fixed in a predictable place, never lost in scroll.</li>
+          </ul>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Standardized page skeleton: header/context bar, primary workspace, persistent action footer, annotated as SALT components.">
+              <defs><style>
+                .sk-bg{fill:#FFFFFF;stroke:#E3DFD6;}
+                .sk-soft{fill:#F2F0EA;}
+                .sk-salt{stroke:#141414;stroke-width:1.5;fill:none;stroke-dasharray:3 3;}
+                .sk-lbl{font:600 11px Inter,sans-serif;fill:#141414;}
+                .sk-cap{font:500 10px Inter,sans-serif;fill:#807B72;}
+                .sk-accent{fill:#8A3D2E;}
+              </style></defs>
+              <rect class="sk-bg" x="40" y="16" width="560" height="328" rx="12"/>
+              <!-- header/context bar -->
+              <rect class="sk-soft" x="40" y="16" width="560" height="58" rx="12"/>
+              <rect class="sk-soft" x="40" y="52" width="560" height="22"/>
+              <rect class="sk-accent" x="64" y="38" width="12" height="12" rx="6"/>
+              <rect x="88" y="38" width="150" height="12" rx="6" fill="#C9B6AE"/>
+              <rect x="470" y="36" width="106" height="16" rx="8" fill="#E3DFD6"/>
+              <rect class="sk-salt" x="36" y="12" width="568" height="66" rx="14"/>
+              <text class="sk-lbl" x="40" y="104">Header / context bar</text>
+              <!-- primary workspace -->
+              <rect class="sk-salt" x="36" y="112" width="568" height="170" rx="10"/>
+              <rect class="sk-soft" x="64" y="130" width="230" height="18" rx="5"/>
+              <rect class="sk-soft" x="316" y="130" width="230" height="18" rx="5"/>
+              <rect class="sk-soft" x="64" y="158" width="230" height="18" rx="5"/>
+              <rect class="sk-soft" x="316" y="158" width="230" height="18" rx="5"/>
+              <rect class="sk-soft" x="64" y="200" width="482" height="18" rx="5"/>
+              <rect class="sk-soft" x="64" y="228" width="482" height="34" rx="5"/>
+              <text class="sk-lbl" x="40" y="302">Primary workspace</text>
+              <!-- action footer -->
+              <rect class="sk-soft" x="40" y="300" width="560" height="44"/>
+              <rect x="400" y="312" width="78" height="22" rx="11" fill="#FFFFFF" stroke="#E3DFD6"/>
+              <rect class="sk-accent" x="490" y="312" width="86" height="22" rx="11"/>
+              <rect class="sk-salt" x="36" y="296" width="568" height="52" rx="12"/>
+              <text class="sk-lbl" x="40" y="338" style="fill:#FAF9F6">Action footer</text>
+            </svg>
+          </div>
+          <figcaption>The standardized page skeleton — header/context bar, primary workspace, persistent action footer. Dashed outlines mark zones composed from existing SALT components.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>2 — Form architecture &amp; data-density rules</h3>
+          <p>Trade-finance forms are long and dense. The template set rules so density never becomes noise:</p>
+          <ul>
+            <li>Fields are chunked into labeled groups with a consistent two-column rhythm, collapsing to one column on narrower widths.</li>
+            <li>A fixed hierarchy — section → group → field — so the eye always has an anchor.</li>
+            <li>Consistent label, help-text, and validation placement, so error-prevention behaves identically on every screen.</li>
+          </ul>
+
+          <h3>3 — Secondary window &amp; drawer behavior</h3>
+          <p>Operators run constant sub-tasks — lookups, detail checks, related records — mid-form. The template standardizes these as overlays that preserve the primary task rather than navigations that lose it.</p>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 320" width="100%" height="100%" role="img" aria-label="Secondary window and drawer behavior: a drawer overlays the primary workspace, which stays dimmed in context, and returns on close.">
+              <defs><style>
+                .dw-bg{fill:#FFFFFF;stroke:#E3DFD6;}
+                .dw-soft{fill:#F2F0EA;}
+                .dw-dim{fill:#141414;opacity:0.06;}
+                .dw-accent{fill:#8A3D2E;}
+                .dw-cap{font:500 11px Inter,sans-serif;fill:#4A4742;}
+              </style></defs>
+              <rect class="dw-bg" x="24" y="30" width="420" height="260" rx="12"/>
+              <rect class="dw-soft" x="24" y="30" width="420" height="34" rx="12"/>
+              <rect class="dw-soft" x="48" y="92" width="170" height="16" rx="4"/>
+              <rect class="dw-soft" x="48" y="118" width="170" height="16" rx="4"/>
+              <rect class="dw-soft" x="48" y="144" width="170" height="16" rx="4"/>
+              <rect class="dw-dim" x="24" y="30" width="420" height="260" rx="12"/>
+              <!-- drawer -->
+              <rect class="dw-bg" x="330" y="46" width="226" height="228" rx="12"/>
+              <rect class="dw-soft" x="330" y="46" width="226" height="34" rx="12"/>
+              <rect class="dw-soft" x="354" y="104" width="178" height="14" rx="4"/>
+              <rect class="dw-soft" x="354" y="128" width="178" height="14" rx="4"/>
+              <rect class="dw-soft" x="354" y="152" width="120" height="14" rx="4"/>
+              <rect class="dw-accent" x="354" y="230" width="178" height="24" rx="12"/>
+              <text class="dw-cap" x="330" y="296">Drawer overlays · primary workspace stays in context · returns on close</text>
+            </svg>
+          </div>
+          <figcaption>Secondary-window / drawer behavior — the primary workspace stays dimmed and in place, so no sub-task costs the operator their context.</figcaption>
+        </figure>
+
+        <div class="cs-body">
+          <h3>4 — Component governance: default to SALT, extend locally only when needed</h3>
+          <p>The governing rule was strict: <strong>reach for an existing SALT component first.</strong> Only where a specialized TPS workflow genuinely wasn't covered did I design a <strong>local component</strong> — and even then, built on SALT's own spacing, typography, and color tokens so it never felt foreign.</p>
+          <ul class="legend">
+            <li><span class="dot salt"></span> Standard SALT Component (reused as-is)</li>
+            <li><span class="dot local"></span> Project-Specific Local Component (on SALT tokens)</li>
+          </ul>
+        </div>
+
+        <!-- 4. Scaling Matrix -->
+        <div class="cs-body"><h2>Scaling matrix — one template, every module</h2>
+          <p>The same template architecture flexed across the whole suite. Grouped by workflow type:</p>
+        </div>
+        <div class="compare-wrap reveal">
+          <table class="compare">
+            <thead><tr><th>Workflow group</th><th>Modules</th><th>How the template adapted</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Core Workflows</td>
+                <td class="before">Queues · Creating a New Transaction</td>
+                <td class="after">Skeleton used as a <b>list + entry</b> pattern — queue views and guided creation reuse the same header, workspace, and action footer.</td>
+              </tr>
+              <tr>
+                <td>Lending &amp; Collections</td>
+                <td class="before">Loans · Collections</td>
+                <td class="after">Dense, multi-section forms using the standard <b>form architecture &amp; density rules</b>; drawers for related-record lookups.</td>
+              </tr>
+              <tr>
+                <td>Trade Finance</td>
+                <td class="before">CIF · ELC · ILC · SBLC</td>
+                <td class="after">Heavier records and party data — same skeleton, with <b>local components</b> for a few specialized trade-finance workflows.</td>
+              </tr>
+              <tr>
+                <td>Reference &amp; Pricing</td>
+                <td class="before">RDM Models · Branch Pricing</td>
+                <td class="after">Reference/config screens reuse the workspace and action footer with <b>table-dense</b> layouts and consistent edit patterns.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. Wireframe blueprints -->
+        <div class="cs-body"><h2>Wireframe blueprints (anonymized)</h2>
+          <p>Structural, low-fidelity blueprints derived from the real screens — no proprietary data, purely layout and interaction logic. Tags distinguish reused SALT components from project-specific local ones.</p>
+          <ul class="legend">
+            <li><span class="dot salt"></span> Standard SALT Component</li>
+            <li><span class="dot local"></span> Project-Specific Local Component</li>
+          </ul>
+        </div>
+
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Anonymized wireframe blueprint of a trade-finance screen, with components tagged as standard SALT or project-specific local.">
+              <defs><style>
+                .bp-bg{fill:#FFFFFF;stroke:#E3DFD6;}
+                .bp-soft{fill:#F2F0EA;}
+                .bp-salt{stroke:#141414;stroke-width:1.5;fill:none;}
+                .bp-local{stroke:#8A3D2E;stroke-width:1.5;fill:none;}
+                .bp-tag-s{font:600 9px Inter,sans-serif;fill:#141414;}
+                .bp-tag-l{font:600 9px Inter,sans-serif;fill:#8A3D2E;}
+                .bp-cap{font:500 10px Inter,sans-serif;fill:#807B72;}
+                .bp-accent{fill:#8A3D2E;}
+              </style></defs>
+              <rect class="bp-bg" x="24" y="16" width="592" height="328" rx="12"/>
+              <!-- context bar [SALT] -->
+              <rect class="bp-salt" x="36" y="28" width="568" height="46" rx="8"/>
+              <circle cx="58" cy="51" r="7" fill="#C9B6AE"/>
+              <rect x="74" y="45" width="140" height="12" rx="6" fill="#E3DFD6"/>
+              <text class="bp-tag-s" x="500" y="24">[ SALT · Context bar ]</text>
+              <!-- primary form group [SALT] -->
+              <rect class="bp-salt" x="36" y="92" width="360" height="150" rx="8"/>
+              <rect class="bp-soft" x="52" y="108" width="150" height="16" rx="4"/>
+              <rect class="bp-soft" x="228" y="108" width="150" height="16" rx="4"/>
+              <rect class="bp-soft" x="52" y="134" width="150" height="16" rx="4"/>
+              <rect class="bp-soft" x="228" y="134" width="150" height="16" rx="4"/>
+              <rect class="bp-soft" x="52" y="170" width="326" height="16" rx="4"/>
+              <rect class="bp-soft" x="52" y="196" width="326" height="30" rx="4"/>
+              <text class="bp-tag-s" x="36" y="262">[ SALT · Form group ]</text>
+              <!-- local specialized panel [LOCAL] -->
+              <rect class="bp-local" x="412" y="92" width="192" height="150" rx="8"/>
+              <rect x="428" y="108" width="120" height="12" rx="6" fill="#E7C7BE"/>
+              <rect x="428" y="132" width="160" height="40" rx="6" fill="#F6EAE6"/>
+              <rect x="428" y="182" width="160" height="40" rx="6" fill="#F6EAE6"/>
+              <text class="bp-tag-l" x="412" y="262">[ Local · Specialized TPS panel ]</text>
+              <!-- action footer [SALT] -->
+              <rect class="bp-salt" x="36" y="280" width="568" height="48" rx="8"/>
+              <rect x="430" y="294" width="76" height="20" rx="10" fill="#FFFFFF" stroke="#E3DFD6"/>
+              <rect class="bp-accent" x="518" y="294" width="78" height="20" rx="10"/>
+              <text class="bp-tag-s" x="36" y="344" style="fill:#807B72">[ SALT · Persistent action footer ]</text>
+            </svg>
+          </div>
+          <figcaption>Anonymized blueprint: most of the page is composed from reused SALT components; the highlighted panel is a project-specific local component built on SALT tokens.</figcaption>
+        </figure>
+
+        <figure class="cs-figure reveal">
+          <div class="frame media-pair">
+            <div class="ph">Screenshot: real TPS screen (for structure reference)</div>
+            <div class="ph">Screenshot: a second module, same template</div>
+          </div>
+          <!-- Drop in product screenshots (shown as honest structure reference, not original design files):
+          <div class="frame media-pair">
+            <img src="../assets/img/tps-screen-1.png" alt="TPS screen used to reference layout structure" />
+            <img src="../assets/img/tps-screen-2.png" alt="A second TPS module using the same template" />
+          </div> -->
+          <figcaption>Your real screenshots sit here as honest structure reference — the blueprints above anonymize their layout logic.</figcaption>
+        </figure>
+
+        <!-- Reflection -->
+        <div class="cs-body">
+          <h2>Reflection</h2>
+          <p>On a suite this dense, the highest-leverage design work isn't a single polished screen — it's the shared architecture that keeps ten modules coherent and keeps engineering from rebuilding the same patterns ten times. Working strictly within SALT, and extending it locally only with discipline, is what made the system scale — and it's the approach I'd bring to any enterprise platform at scale.</p>
+        </div>
+
+        <nav class="pager" aria-label="More work" style="margin-top:3rem">
+          <a href="../index.html#work">← Back to All Projects</a>
+          <a href="skillgigs.html">Next Case Study: SkillGigs →</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span class="copy">© <span data-year>2026</span> Vishnupriya Dhamotharan</span>
+      <ul class="footer-links">
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
