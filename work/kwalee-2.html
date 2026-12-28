@@ -71,9 +71,9 @@
         <div class="cs-body">
           <p>Three friction points surfaced consistently, and they became the problems the platform had to solve:</p>
           <ul>
-            <li><strong>Fragmented discoverability</strong> — locating an approved creative or confirming the live version meant hunting nested Drive folders and Slack threads.</li>
+            <li><strong>Fragmented discoverability</strong> — locating the right creative or confirming the latest version meant hunting nested Drive folders and Slack threads.</li>
             <li><strong>Repetitive manual tagging</strong> — single-file metadata entry produced inconsistent names and missing attributes that later broke search.</li>
-            <li><strong>Ambiguous approval states</strong> — with no clear status signal, teams risked launching outdated or unapproved variants, triggering rework right before launch.</li>
+            <li><strong>Engineering-dependent ad packaging</strong> — turning a creative into an ad-network-ready IEC meant filing a developer ticket and waiting, bottlenecking campaign launches.</li>
           </ul>
         </div>
 
@@ -107,7 +107,7 @@
           <div class="principle">
             <div class="idx">01</div>
             <h3>Speed to retrieval</h3>
-            <p>Any user should locate a specific creative by format, territory, or approval status in seconds — not folder dives.</p>
+            <p>Any user should locate a specific creative by game, format, dimension, or tag in seconds — not folder dives.</p>
           </div>
           <div class="principle">
             <div class="idx">02</div>
@@ -116,8 +116,8 @@
           </div>
           <div class="principle">
             <div class="idx">03</div>
-            <h3>Unambiguous state visibility</h3>
-            <p>Make an asset's lifecycle status scannable at a glance across both grid and table views.</p>
+            <h3>Self-serve, not ticket-driven</h3>
+            <p>Let UA and marketing package ad-ready creatives themselves, instead of filing an engineering ticket and waiting.</p>
           </div>
         </div>
 
@@ -223,56 +223,6 @@
           <figure class="shot"><div class="frame" style="aspect-ratio:16/9"><span class="ph">IEC Generator</span></div><figcaption>IEC Generator Screen</figcaption></figure>
         </div>
 
-        <!-- Q4 -->
-        <div class="cs-body">
-          <h3>"How do creative, QA, and UA teams avoid launching the wrong version?"</h3>
-          <p style="color:var(--ink-muted);font-weight:500">Solution — Visual lifecycle states &amp; a unified review drawer</p>
-        </div>
-        <div class="amp-narrative reveal">
-          <p>Handoffs between creative production, QA review, and user acquisition lacked shared visibility across teams. I introduced a color-coded <strong>asset status system</strong> — <code>Draft → In Review → Needs Revision → Approved → Archived</code> — embedded directly on every asset card and in the detail drawer, and a unified <strong>preview &amp; review drawer</strong> where stakeholders play back media, verify specs, leave contextual feedback, and trigger one-click status transitions without leaving the library. Status is distinguished by label and icon, not color alone, so it stays accessible.</p>
-        </div>
-        <div class="tradeoff reveal">
-          <span class="tag">Key design trade-off · Speed vs. safety at export</span>
-          <h4>A single export gate on what can go live</h4>
-          <p>UA teams needed to move fast, but a wrong-version launch is expensive. Rather than gate every step, I put the guardrail at the one moment that matters: only <code>Approved</code> assets can be exported into live ad-network packages, while everything upstream stays fast and open.</p>
-        </div>
-        <figure class="cs-figure reveal">
-          <div class="frame" style="aspect-ratio:21/9; padding:clamp(1rem,4vw,2.25rem)">
-            <svg viewBox="0 0 640 200" width="100%" height="100%" role="img" aria-label="Asset lifecycle: Draft to In Review to Needs Revision to Approved to Archived, with a revision loop back to In Review and an export gate at Approved.">
-              <defs><style>
-                .lc-box{fill:#F2F0EA;stroke:#141414;stroke-width:1.3;}
-                .lc-gate{fill:#8A3D2E;stroke:#8A3D2E;stroke-width:1.3;}
-                .lc-lbl{font:600 11px Inter,sans-serif;fill:#141414;}
-                .lc-lbl-w{font:600 11px Inter,sans-serif;fill:#FAF9F6;}
-                .lc-arr{stroke:#141414;stroke-width:1.6;fill:none;}
-                .lc-loop{stroke:#8A3D2E;stroke-width:1.6;fill:none;stroke-dasharray:4 3;}
-                .lc-cap{font:500 10px Inter,sans-serif;fill:#807B72;}
-              </style></defs>
-              <defs>
-                <marker id="lc-head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#141414"/></marker>
-                <marker id="lc-head-a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8A3D2E"/></marker>
-              </defs>
-              <!-- revision loop (drawn behind) -->
-              <path class="lc-loop" d="M300 92 C 300 50, 196 50, 196 92" marker-end="url(#lc-head-a)"/>
-              <text class="lc-cap" x="208" y="44">Needs Revision → back to review</text>
-              <!-- nodes -->
-              <rect class="lc-box" x="8" y="92" width="108" height="40" rx="8"/><text class="lc-lbl" x="34" y="117">Draft</text>
-              <rect class="lc-box" x="136" y="92" width="108" height="40" rx="8"/><text class="lc-lbl" x="150" y="117">In Review</text>
-              <rect class="lc-box" x="264" y="92" width="108" height="40" rx="8"/><text class="lc-lbl" x="276" y="110" style="font-size:10px">Needs</text><text class="lc-lbl" x="276" y="124" style="font-size:10px">Revision</text>
-              <rect class="lc-gate" x="392" y="92" width="108" height="40" rx="8"/><text class="lc-lbl-w" x="418" y="117">Approved</text>
-              <rect class="lc-box" x="520" y="92" width="108" height="40" rx="8"/><text class="lc-lbl" x="548" y="117">Archived</text>
-              <!-- arrows -->
-              <line class="lc-arr" x1="116" y1="112" x2="134" y2="112" marker-end="url(#lc-head)"/>
-              <line class="lc-arr" x1="244" y1="112" x2="262" y2="112" marker-end="url(#lc-head)"/>
-              <line class="lc-arr" x1="372" y1="112" x2="390" y2="112" marker-end="url(#lc-head)"/>
-              <line class="lc-arr" x1="500" y1="112" x2="518" y2="112" marker-end="url(#lc-head)"/>
-              <!-- export gate note -->
-              <text class="lc-cap" x="392" y="156" style="fill:#8A3D2E">▲ export gate — only Approved assets go live</text>
-            </svg>
-          </div>
-          <figcaption>The asset lifecycle, embedded on every card and in the review drawer. The export guardrail sits at a single point — only <code>Approved</code> assets can be packaged for live ad networks.</figcaption>
-        </figure>
-
         <!-- Section 3b: Edge cases & system rigor -->
         <div class="cs-body"><h2>Handling edge cases &amp; system rigor</h2></div>
         <div class="amp-narrative reveal">
@@ -282,7 +232,6 @@
           <div class="callout"><strong>Duplicate &amp; version conflict detection</strong><span>Automatically flags matching filenames or hashes on upload, offering a clear "Save as New Version" vs. "Replace" prompt while preserving version history.</span></div>
           <div class="callout"><strong>Partial batch failure recovery</strong><span>If 2 files in a 30-file upload fail format validation, the remaining 28 proceed uninterrupted while the failed items surface actionable error messages for single-click retry.</span></div>
           <div class="callout"><strong>Empty &amp; zero-result states</strong><span>Replaced blank screens with smart filter-reset prompts and a clear upload CTA, so a dead-end search always points to the next useful action.</span></div>
-          <div class="callout"><strong>Role-based access</strong><span>Access maps to what each team needs: upload-only contributors see just the upload flow, while tagging and IEC generation are reserved for the roles responsible for them — kept simple at the feature level rather than granular per-asset rules.</span></div>
         </div>
 
         <!-- Section 4: Impact -->
