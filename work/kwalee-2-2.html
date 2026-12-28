@@ -17,7 +17,11 @@
     .cm-nav a.back{ font:600 .72rem/1 'Inter'; letter-spacing:.16em; text-transform:uppercase; color:#6b6862; text-decoration:none; }
     .cm-crumb{ font:600 .72rem/1 'Inter'; letter-spacing:.18em; text-transform:uppercase; color:#9a958c; }
 
-    .cm-section{ padding:clamp(3rem,8vw,7rem) 0; border-top:1px solid var(--ink); }
+    .cm-section{ padding:0; }
+    .cm-section > .cm-wrap{ position:relative; padding-top:clamp(2.75rem,7vw,5.5rem); padding-bottom:clamp(2.75rem,7vw,5.5rem); padding-left:calc(clamp(1.25rem,5vw,4rem) + 2.25rem); }
+    .cm-section > .cm-wrap::before{ content:""; position:absolute; top:0; bottom:0; left:clamp(1.25rem,5vw,4rem); width:1px; background:var(--line); }
+    .cm-section > .cm-wrap::after{ content:""; position:absolute; top:calc(clamp(2.75rem,7vw,5.5rem) + 2px); left:calc(clamp(1.25rem,5vw,4rem) - 4px); width:9px; height:9px; border-radius:50%; background:#8A3D2E; box-shadow:0 0 0 4px var(--bg,#FAF9F6); }
+    .cm-section:last-of-type > .cm-wrap::before{ background:linear-gradient(var(--line) 70%, transparent); }
     .cm-row{ display:grid; grid-template-columns:1fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:start; }
     @media(min-width:820px){ .cm-row{ grid-template-columns:4fr 7fr; } }
 
@@ -66,7 +70,7 @@
     .cm-principles h4{ font-family:'Fraunces',serif; font-weight:500; font-size:1.15rem; margin:.4rem 0 .4rem;}
     .cm-principles p{ margin:0; color:#36342f; line-height:1.6; font-size:.95rem; }
 
-    .cm-figure{ margin:clamp(2rem,5vw,3rem) 0 0; }
+    .cm-figure{ margin:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,2vw,1.5rem); }
     .cm-figure .frame{ border:1px solid var(--line); border-radius:12px; background:#fff; padding:clamp(1rem,4vw,2.5rem); }
     .cm-figure figcaption{ margin-top:.9rem; font:500 .85rem 'Inter'; color:#9a958c; }
 
@@ -82,17 +86,17 @@
     .cm-big{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(2rem,5.5vw,3.8rem); line-height:1.03; letter-spacing:-0.015em; max-width:20ch; margin:0; }
     .cm-big + .cm-subtle{ margin-top:1.5rem; color:#6b6862; font-family:'Inter',sans-serif; max-width:48ch; line-height:1.6; }
 
-    .cm-shot{ margin:clamp(2rem,5vw,3rem) 0 0; }
+    .cm-shot{ margin:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,2vw,1.5rem); }
     .cm-shot .frame{ border:1px solid var(--line); border-radius:12px; background:#fff; aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; color:#b4afa6; font:500 .9rem 'Inter'; box-shadow:0 30px 60px -40px rgba(20,20,20,.35); }
     .cm-shot figcaption{ margin-top:.9rem; font:500 .85rem 'Inter'; color:#9a958c; }
-    .cm-shots-3{ display:grid; grid-template-columns:1fr; gap:1.25rem; margin:clamp(2rem,5vw,3rem) 0 0; }
+    .cm-shots-3{ display:grid; grid-template-columns:1fr; gap:1.5rem; margin:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,2vw,1.5rem); }
     @media(min-width:720px){ .cm-shots-3{ grid-template-columns:repeat(3,1fr); } }
-    .cm-shots-2{ display:grid; grid-template-columns:1fr; gap:1.25rem; margin:clamp(2rem,5vw,3rem) 0 0; }
+    .cm-shots-2{ display:grid; grid-template-columns:1fr; gap:1.5rem; margin:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,2vw,1.5rem); }
     @media(min-width:720px){ .cm-shots-2{ grid-template-columns:1fr 1fr; } }
     .cm-shots-3 .frame,.cm-shots-2 .frame{ border:1px solid var(--line); border-radius:12px; background:#fff; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; color:#b4afa6; font:500 .82rem 'Inter'; box-shadow:0 30px 60px -40px rgba(20,20,20,.3); text-align:center; padding:.5rem; }
     .cm-shots-3 figcaption,.cm-shots-2 figcaption{ margin-top:.7rem; font:500 .8rem 'Inter'; color:#9a958c; }
 
-    .cm-pager{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:clamp(2.5rem,6vw,4rem) 0; border-top:1px solid var(--ink); font:600 .8rem 'Inter'; }
+    .cm-pager{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:clamp(2.5rem,6vw,4rem) 0; border-top:1px solid var(--line); font:600 .8rem 'Inter'; }
     .cm-pager a{ color:var(--ink); text-decoration:none; }
     .cm-pager a:hover{ color:#8A3D2E; }
   </style>
