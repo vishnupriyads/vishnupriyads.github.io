@@ -41,6 +41,17 @@
           <figcaption>The AMP workspace — ingestion, metadata governance, search, and IEC production unified in one place.</figcaption>
         </figure>
 
+        <!-- Impact (lead with outcomes) -->
+        <div class="cs-body"><h2>Impact at a glance</h2></div>
+        <div class="metric-cards reveal">
+          <div class="metric-card"><div class="num">−27%</div><div class="label">Reduction in repetitive manual asset-management and tagging tasks</div></div>
+          <div class="metric-card"><div class="num">+18%</div><div class="label">Faster creative asset preparation across publishing pipelines</div></div>
+          <div class="metric-card"><div class="num">+20%</div><div class="label">Increase in publisher workflow engagement and platform adoption</div></div>
+        </div>
+        <div class="amp-narrative reveal" style="margin-top:1.5rem">
+          <p><strong>How it was measured:</strong> Tracked post-launch in partnership with our Product Manager and Publishing Operations leads by comparing pre-launch workflow benchmarks (manual file naming, Drive organization, and developer IEC handoff turnaround times) against platform usage logs and publishing pipeline timelines after rollout.</p>
+        </div>
+
         <!-- Section 1: The Hook -->
         <div class="cs-body">
           <h2>The hook — put yourself in their shoes</h2>
@@ -124,6 +135,7 @@
         <!-- Information architecture -->
         <div class="cs-body"><h2>Information architecture — the taxonomy model</h2>
           <p>Searchability at 1,000+ assets depends entirely on the metadata model. I structured tags into <strong>compulsory, closed attributes</strong> that lock core filtering so search never fragments, and <strong>optional, open descriptors</strong> that keep creative labeling flexible.</p>
+          <p>Admins govern this directly in a dedicated <strong>Create Tag</strong> builder: each tag is set as <strong>Open</strong> or <strong>Closed</strong>, given a <strong>String</strong> or <strong>Number</strong> value type, and optionally marked <strong>Compulsory</strong> (enforced whenever an asset is tagged) or <strong>Multi-Tagging</strong> (multiple values allowed). Tags are scoped to asset categories (Game / Other · Video / Image) and tag names are length-validated — so the taxonomy stays governed by design, not improvised per upload.</p>
         </div>
         <figure class="cs-figure reveal">
           <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
@@ -233,23 +245,11 @@
           <div class="callout"><strong>Empty &amp; zero-result states</strong><span>Replaced blank screens with smart filter-reset prompts and a clear upload CTA, so a dead-end search always points to the next useful action.</span></div>
         </div>
 
-        <!-- Section 4: Impact -->
-        <div class="cs-body"><h2>Measurable impact &amp; how we tracked it</h2></div>
-        <div class="metric-cards reveal">
-          <div class="metric-card"><div class="num">−27%</div><div class="label">Reduction in repetitive manual asset-management and tagging tasks</div></div>
-          <div class="metric-card"><div class="num">+18%</div><div class="label">Faster creative asset preparation across publishing pipelines</div></div>
-          <div class="metric-card"><div class="num">+20%</div><div class="label">Increase in publisher workflow engagement and platform adoption</div></div>
-        </div>
-        <div class="amp-narrative reveal" style="margin-top:1.5rem">
-          <p><strong>How it was measured:</strong> Tracked post-launch in partnership with our Product Manager and Publishing Operations leads by comparing pre-launch workflow benchmarks (manual file naming, Drive organization, and developer IEC handoff turnaround times) against platform usage logs and publishing pipeline timelines after rollout.</p>
-        </div>
-
         <!-- Section 5: Constraints -->
         <div class="cs-body"><h2>Honest constraints &amp; what I'd refine in v2</h2></div>
         <div class="amp-narrative reveal">
           <p><strong>MVP velocity vs. visual polish:</strong> Built under tight internal timelines to unblock publishing operations quickly, v1 prioritized functional density, clear primary actions, and rapid React implementation.</p>
           <p><strong>v2 refinements:</strong> With additional runway, I would strengthen visual hierarchy across form-heavy screens (<code>Bulk Edit</code> and <code>IEC Generator</code>) with clearer section contrast and inline URL validation states, and introduce sticky table columns in the <code>File Explorer</code> so horizontal scrolling stays clean when side drawers (<code>Order By</code>) are open.</p>
-          <p><strong>Taxonomy governance guardrails:</strong> I would add casing normalization, alias suggestions, and deprecation rules inside the <code>Create Tag</code> Builder, so flexible Open tags (like <code>Concept</code>) don't fragment search over time with near-duplicates.</p>
           <p><strong>Duplicate &amp; version handling:</strong> At high upload volume I'd add duplicate detection at ingestion — matching filename and file hash against the library, then offering a non-destructive <em>Save as New Version</em> as the default and a confirm-gated <em>Replace</em>, with a version history in the asset detail. Defaulting to the safe path keeps a careless overwrite from quietly losing a live creative.</p>
           <p><strong>What I'd add next:</strong> Live campaign-performance signals (ROAS/CTR) surfaced directly on asset cards, so creators can see which visual patterns actually perform in the wild and feed that back into what they produce next.</p>
         </div>
