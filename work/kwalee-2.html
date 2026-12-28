@@ -60,6 +60,21 @@
         </div>
         <div class="amp-narrative reveal">
           <p>While Kwalee is known globally for its mobile games, scaling a high-volume publishing engine requires enterprise-grade operational infrastructure. As the <strong>sole Senior UI/UX Designer</strong>, I partnered with our Product Manager, engineers, creative producers, and UA leads to design Kwalee's <strong>Asset Management Platform (AMP)</strong> from 0 to 1 — unifying asset ingestion, metadata governance, search, and self-serve IEC generation into one centralized workspace.</p>
+          <p>I owned the work end to end — information architecture, interaction design, and the full UI — and worked closely with engineering on feasibility and handoff so the design shipped as a working React application, not just a spec.</p>
+        </div>
+
+        <!-- Discovery -->
+        <div class="cs-body"><h2>How I understood the problem</h2></div>
+        <div class="amp-narrative reveal">
+          <p>Before designing a single screen, I ran a UX audit of the existing file-and-spreadsheet workflow and shadowed publishing operations as they prepared live campaigns — watching where time actually went. I worked through the needs of the two groups who would live in this tool every day: creative artists uploading at volume, and UA specialists auditing specs under deadline.</p>
+        </div>
+        <div class="cs-body">
+          <p>Three friction points surfaced consistently, and they became the problems the platform had to solve:</p>
+          <ul>
+            <li><strong>Fragmented discoverability</strong> — locating an approved creative or confirming the live version meant hunting nested Drive folders and Slack threads.</li>
+            <li><strong>Repetitive manual tagging</strong> — single-file metadata entry produced inconsistent names and missing attributes that later broke search.</li>
+            <li><strong>Ambiguous approval states</strong> — with no clear status signal, teams risked launching outdated or unapproved variants, triggering rework right before launch.</li>
+          </ul>
         </div>
 
         <div class="cs-body"><h3>Before vs. after workflow</h3></div>
@@ -85,6 +100,70 @@
             </tbody>
           </table>
         </div>
+
+        <!-- Principles -->
+        <div class="cs-body"><h2>Principles that guided every decision</h2></div>
+        <div class="principle-grid reveal">
+          <div class="principle">
+            <div class="idx">01</div>
+            <h3>Speed to retrieval</h3>
+            <p>Any user should locate a specific creative by format, territory, or approval status in seconds — not folder dives.</p>
+          </div>
+          <div class="principle">
+            <div class="idx">02</div>
+            <h3>Zero-friction standardization</h3>
+            <p>Enforce structured metadata at the point of upload without slowing creative artists down.</p>
+          </div>
+          <div class="principle">
+            <div class="idx">03</div>
+            <h3>Unambiguous state visibility</h3>
+            <p>Make an asset's lifecycle status scannable at a glance across both grid and table views.</p>
+          </div>
+        </div>
+
+        <!-- Information architecture -->
+        <div class="cs-body"><h2>Information architecture — the taxonomy model</h2>
+          <p>Searchability at 1,000+ assets depends entirely on the metadata model. I structured tags into <strong>compulsory, closed attributes</strong> that lock core filtering so search never fragments, and <strong>optional, open descriptors</strong> that keep creative labeling flexible.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:16/9; padding:clamp(1rem,4vw,2.5rem)">
+            <svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Taxonomy model: an asset record branches into compulsory closed attributes (Game, Project Type, Dimension, Platform, Source, Artist) and optional open descriptors (Concept and free descriptors).">
+              <defs><style>
+                .tx-bg{fill:#FFFFFF;stroke:#E3DFD6;}
+                .tx-closed{stroke:#141414;stroke-width:1.4;fill:#F2F0EA;}
+                .tx-open{stroke:#8A3D2E;stroke-width:1.4;fill:#F6EAE6;}
+                .tx-node{fill:#141414;}
+                .tx-line{stroke:#C9B6AE;stroke-width:1.6;fill:none;}
+                .tx-lbl{font:600 11px Inter,sans-serif;fill:#141414;}
+                .tx-lbl-a{font:600 11px Inter,sans-serif;fill:#8A3D2E;}
+                .tx-chip{font:500 10px Inter,sans-serif;fill:#141414;}
+                .tx-node-t{font:600 12px Inter,sans-serif;fill:#FAF9F6;}
+              </style></defs>
+              <!-- asset node -->
+              <rect class="tx-node" x="24" y="156" width="134" height="52" rx="10"/>
+              <text class="tx-node-t" x="48" y="179">Asset record</text>
+              <text class="tx-node-t" x="48" y="196" style="font-weight:500;fill:#E7C7BE">one source of truth</text>
+              <!-- connectors -->
+              <path class="tx-line" d="M158 170 C 192 120, 196 100, 220 100"/>
+              <path class="tx-line" d="M158 194 C 192 250, 196 262, 220 262"/>
+              <!-- compulsory / closed box -->
+              <rect class="tx-bg" x="220" y="40" width="396" height="128" rx="10"/>
+              <text class="tx-lbl" x="236" y="64">Compulsory · Closed — locks core filtering</text>
+              <rect class="tx-closed" x="236" y="80" width="112" height="26" rx="13"/><text class="tx-chip" x="252" y="97">Game</text>
+              <rect class="tx-closed" x="358" y="80" width="112" height="26" rx="13"/><text class="tx-chip" x="374" y="97">Project Type</text>
+              <rect class="tx-closed" x="480" y="80" width="118" height="26" rx="13"/><text class="tx-chip" x="496" y="97">Dimension</text>
+              <rect class="tx-closed" x="236" y="116" width="112" height="26" rx="13"/><text class="tx-chip" x="252" y="133">Platform</text>
+              <rect class="tx-closed" x="358" y="116" width="112" height="26" rx="13"/><text class="tx-chip" x="374" y="133">Source</text>
+              <rect class="tx-closed" x="480" y="116" width="118" height="26" rx="13"/><text class="tx-chip" x="496" y="133">Artist</text>
+              <!-- optional / open box -->
+              <rect class="tx-bg" x="220" y="210" width="396" height="110" rx="10"/>
+              <text class="tx-lbl-a" x="236" y="234">Optional · Open — flexible creative labeling</text>
+              <rect class="tx-open" x="236" y="250" width="112" height="26" rx="13"/><text class="tx-chip" x="252" y="267" style="fill:#8A3D2E">Concept</text>
+              <rect class="tx-open" x="358" y="250" width="176" height="26" rx="13"/><text class="tx-chip" x="374" y="267" style="fill:#8A3D2E">+ free descriptors</text>
+            </svg>
+          </div>
+          <figcaption>The taxonomy model — closed, compulsory attributes keep filtering reliable at scale; open descriptors stay flexible for creative teams. The Tag Builder lets admins configure which is which.</figcaption>
+        </figure>
 
         <!-- Section 3: Solutions -->
         <div class="cs-body"><h2>Walking through the solution</h2></div>
@@ -144,6 +223,56 @@
           <figure class="shot"><div class="frame" style="aspect-ratio:16/9"><span class="ph">IEC Generator</span></div><figcaption>IEC Generator Screen</figcaption></figure>
         </div>
 
+        <!-- Q4 -->
+        <div class="cs-body">
+          <h3>"How do creative, QA, and UA teams avoid launching the wrong version?"</h3>
+          <p style="color:var(--ink-muted);font-weight:500">Solution — Visual lifecycle states &amp; a unified review drawer</p>
+        </div>
+        <div class="amp-narrative reveal">
+          <p>Handoffs between creative production, QA review, and user acquisition lacked a single source of truth. I introduced a color-coded <strong>asset status system</strong> — <code>Draft → In Review → Needs Revision → Approved → Archived</code> — embedded directly on every asset card and in the detail drawer, and a unified <strong>preview &amp; review drawer</strong> where stakeholders play back media, verify specs, leave contextual feedback, and trigger one-click status transitions without leaving the library. Status is distinguished by label and icon, not color alone, so it stays accessible.</p>
+        </div>
+        <div class="tradeoff reveal">
+          <span class="tag">Key design trade-off · Speed vs. safety at export</span>
+          <h4>Role-based guardrails on what can go live</h4>
+          <p>UA teams needed to move fast, but a wrong-version launch is expensive. Rather than block everyone with approval gates, I scoped the guardrail to the one moment that matters: only <code>Approved</code> assets can be exported into live ad-network packages, while everything upstream stays fast and open for creatives and reviewers.</p>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="frame" style="aspect-ratio:21/9; padding:clamp(1rem,4vw,2.25rem)">
+            <svg viewBox="0 0 640 200" width="100%" height="100%" role="img" aria-label="Asset lifecycle: Draft to In Review to Needs Revision to Approved to Archived, with a revision loop back to In Review and an export gate at Approved.">
+              <defs><style>
+                .lc-box{fill:#F2F0EA;stroke:#141414;stroke-width:1.3;}
+                .lc-gate{fill:#8A3D2E;stroke:#8A3D2E;stroke-width:1.3;}
+                .lc-lbl{font:600 11px Inter,sans-serif;fill:#141414;}
+                .lc-lbl-w{font:600 11px Inter,sans-serif;fill:#FAF9F6;}
+                .lc-arr{stroke:#141414;stroke-width:1.6;fill:none;}
+                .lc-loop{stroke:#8A3D2E;stroke-width:1.6;fill:none;stroke-dasharray:4 3;}
+                .lc-cap{font:500 10px Inter,sans-serif;fill:#807B72;}
+              </style></defs>
+              <defs>
+                <marker id="lc-head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#141414"/></marker>
+                <marker id="lc-head-a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8A3D2E"/></marker>
+              </defs>
+              <!-- revision loop (drawn behind) -->
+              <path class="lc-loop" d="M300 92 C 300 50, 196 50, 196 92" marker-end="url(#lc-head-a)"/>
+              <text class="lc-cap" x="208" y="44">Needs Revision → back to review</text>
+              <!-- nodes -->
+              <rect class="lc-box" x="8" y="92" width="108" height="40" rx="8"/><text class="lc-lbl" x="34" y="117">Draft</text>
+              <rect class="lc-box" x="136" y="92" width="108" height="40" rx="8"/><text class="lc-lbl" x="150" y="117">In Review</text>
+              <rect class="lc-box" x="264" y="92" width="108" height="40" rx="8"/><text class="lc-lbl" x="276" y="110" style="font-size:10px">Needs</text><text class="lc-lbl" x="276" y="124" style="font-size:10px">Revision</text>
+              <rect class="lc-gate" x="392" y="92" width="108" height="40" rx="8"/><text class="lc-lbl-w" x="418" y="117">Approved</text>
+              <rect class="lc-box" x="520" y="92" width="108" height="40" rx="8"/><text class="lc-lbl" x="548" y="117">Archived</text>
+              <!-- arrows -->
+              <line class="lc-arr" x1="116" y1="112" x2="134" y2="112" marker-end="url(#lc-head)"/>
+              <line class="lc-arr" x1="244" y1="112" x2="262" y2="112" marker-end="url(#lc-head)"/>
+              <line class="lc-arr" x1="372" y1="112" x2="390" y2="112" marker-end="url(#lc-head)"/>
+              <line class="lc-arr" x1="500" y1="112" x2="518" y2="112" marker-end="url(#lc-head)"/>
+              <!-- export gate note -->
+              <text class="lc-cap" x="392" y="156" style="fill:#8A3D2E">▲ export gate — only Approved assets go live</text>
+            </svg>
+          </div>
+          <figcaption>The asset lifecycle, embedded on every card and in the review drawer. The export guardrail sits at a single point — only <code>Approved</code> assets can be packaged for live ad networks.</figcaption>
+        </figure>
+
         <!-- Section 3b: Edge cases & system rigor -->
         <div class="cs-body"><h2>Handling edge cases &amp; system rigor</h2></div>
         <div class="amp-narrative reveal">
@@ -172,6 +301,7 @@
           <p><strong>MVP velocity vs. visual polish:</strong> Built under tight internal timelines to unblock publishing operations quickly, v1 prioritized functional density, clear primary actions, and rapid React implementation.</p>
           <p><strong>v2 refinements:</strong> With additional runway, I would strengthen visual hierarchy across form-heavy screens (<code>Bulk Edit</code> and <code>IEC Generator</code>) with clearer section contrast and inline URL validation states, and introduce sticky table columns in the <code>File Explorer</code> so horizontal scrolling stays clean when side drawers (<code>Order By</code>) are open.</p>
           <p><strong>Taxonomy governance guardrails:</strong> I would add casing normalization, alias suggestions, and deprecation rules inside the <code>Create Tag</code> Builder, so flexible Open tags (like <code>Concept</code>) don't fragment search over time with near-duplicates.</p>
+          <p><strong>What I deprioritized for v1:</strong> AI-assisted auto-tagging (computer vision to detect hooks, characters, and text overlays on upload) and live campaign-performance signals (ROAS/CTR) surfaced on asset cards were deliberately scoped out to ship the core ingestion-to-IEC pipeline first. Both are the natural next phase once the foundation is in daily use.</p>
         </div>
 
         <nav class="pager" aria-label="More work" style="margin-top:3rem">
