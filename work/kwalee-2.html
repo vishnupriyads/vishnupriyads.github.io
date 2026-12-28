@@ -179,7 +179,7 @@
         <div class="tradeoff reveal">
           <span class="tag">Key design trade-off · Open vs. Closed rules</span>
           <h4>Flexible tagging for creatives, strict consistency for UA</h4>
-          <p>Creative teams wanted fast, flexible tagging, while UA managers needed strict consistency so filters wouldn't break across 1,000+ assets. Rather than forcing rigid dropdowns everywhere or allowing messy free-text tags, I designed an admin-configurable Tag Builder supporting Open vs. Closed types and Compulsory toggles — locking core filtering attributes (<code>Game</code>, <code>Platform</code>) while keeping creative descriptors (<code>Concept</code>) flexible.</p>
+          <p>I rejected both obvious extremes. Rigid dropdowns everywhere would have slowed creatives to a crawl and still missed edge cases; open free-text tagging would have fragmented search across 1,000+ assets within weeks. The admin-configurable Tag Builder is the middle path — admins decide, per attribute, what stays locked and what stays flexible, rather than the design forcing one rule on everyone.</p>
         </div>
         <div class="shots shots--3 reveal">
           <figure class="shot"><div class="frame"><span class="ph">Upload File</span></div><figcaption>Upload File</figcaption></figure>
@@ -229,7 +229,7 @@
           <p style="color:var(--ink-muted);font-weight:500">Solution — Visual lifecycle states &amp; a unified review drawer</p>
         </div>
         <div class="amp-narrative reveal">
-          <p>Handoffs between creative production, QA review, and user acquisition lacked a single source of truth. I introduced a color-coded <strong>asset status system</strong> — <code>Draft → In Review → Needs Revision → Approved → Archived</code> — embedded directly on every asset card and in the detail drawer, and a unified <strong>preview &amp; review drawer</strong> where stakeholders play back media, verify specs, leave contextual feedback, and trigger one-click status transitions without leaving the library. Status is distinguished by label and icon, not color alone, so it stays accessible.</p>
+          <p>Handoffs between creative production, QA review, and user acquisition lacked shared visibility across teams. I introduced a color-coded <strong>asset status system</strong> — <code>Draft → In Review → Needs Revision → Approved → Archived</code> — embedded directly on every asset card and in the detail drawer, and a unified <strong>preview &amp; review drawer</strong> where stakeholders play back media, verify specs, leave contextual feedback, and trigger one-click status transitions without leaving the library. Status is distinguished by label and icon, not color alone, so it stays accessible.</p>
         </div>
         <div class="tradeoff reveal">
           <span class="tag">Key design trade-off · Speed vs. safety at export</span>
