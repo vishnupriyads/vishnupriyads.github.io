@@ -66,7 +66,7 @@
         <!-- Discovery -->
         <div class="cs-body"><h2>How I understood the problem</h2></div>
         <div class="amp-narrative reveal">
-          <p>Before designing a single screen, I ran a UX audit of the existing file-and-spreadsheet workflow and shadowed publishing operations as they prepared live campaigns — watching where time actually went. I worked through the needs of the two groups who would live in this tool every day: creative artists uploading at volume, and UA specialists auditing specs under deadline.</p>
+          <p>Before designing a single screen, I mapped the existing file-and-spreadsheet workflow and worked closely with the teams who would live in this tool every day — creative artists uploading at volume, and UA specialists auditing specs under deadline — to understand where time actually went.</p>
         </div>
         <div class="cs-body">
           <p>Three friction points surfaced consistently, and they became the problems the platform had to solve:</p>
@@ -282,6 +282,7 @@
           <div class="callout"><strong>Duplicate &amp; version conflict detection</strong><span>Automatically flags matching filenames or hashes on upload, offering a clear "Save as New Version" vs. "Replace" prompt while preserving version history.</span></div>
           <div class="callout"><strong>Partial batch failure recovery</strong><span>If 2 files in a 30-file upload fail format validation, the remaining 28 proceed uninterrupted while the failed items surface actionable error messages for single-click retry.</span></div>
           <div class="callout"><strong>Empty &amp; zero-result states</strong><span>Replaced blank screens with smart filter-reset prompts and a clear upload CTA, so a dead-end search always points to the next useful action.</span></div>
+          <div class="callout"><strong>Role-based access</strong><span>Access maps to what each team needs: upload-only contributors see just the upload flow, while tagging and IEC generation are reserved for the roles responsible for them — kept simple at the feature level rather than granular per-asset rules.</span></div>
         </div>
 
         <!-- Section 4: Impact -->
