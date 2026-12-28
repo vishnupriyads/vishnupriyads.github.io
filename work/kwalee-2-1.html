@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kwalee AMP — Editorial Case Study · Vishnupriya Dhamotharan</title>
+  <meta name="description" content="A scroll-driven walkthrough of Kwalee's Asset Management Platform (AMP): how a team goes from scattered creative files to ad-ready Interactive End Cards in one self-serve workspace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <style>
+    .cm-page{ background:var(--bg,#FAF9F6); color:var(--ink,#141414); }
+    .cm-wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(1.25rem,5vw,4rem); }
+    .cm-nav{ display:flex; align-items:center; justify-content:space-between; padding:1.4rem 0; }
+    .cm-nav .brand{ font-family:'Fraunces',serif; font-weight:500; font-size:1.1rem; letter-spacing:.02em; text-decoration:none; color:var(--ink); }
+    .cm-nav a.back{ font:600 .72rem/1 'Inter'; letter-spacing:.16em; text-transform:uppercase; color:#6b6862; text-decoration:none; }
+    .cm-crumb{ font:600 .72rem/1 'Inter'; letter-spacing:.18em; text-transform:uppercase; color:#9a958c; padding:1.5rem 0 0; }
+
+    .cm-section{ padding:clamp(3rem,8vw,7rem) 0; border-top:1px solid var(--ink); }
+    .cm-row{ display:grid; grid-template-columns:1fr; gap:clamp(1.5rem,4vw,3.5rem); align-items:start; }
+    @media(min-width:820px){ .cm-row{ grid-template-columns:4fr 7fr; } }
+
+    .cm-eyebrow{ font:600 .72rem/1 'Inter'; letter-spacing:.18em; text-transform:uppercase; color:#8A3D2E; margin-bottom:1rem; }
+    .cm-h2{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(1.8rem,4vw,2.9rem); line-height:1.04; letter-spacing:-0.01em; margin:0; }
+    .cm-body{ font-family:'Inter',sans-serif; }
+    .cm-body p{ line-height:1.68; margin:0 0 1.1rem; color:#36342f; font-size:1.02rem; }
+    .cm-body p:last-child{ margin-bottom:0; }
+    .cm-body strong{ color:var(--ink); font-weight:600; }
+    .cm-body code{ font-family:ui-monospace,Menlo,monospace; font-size:.88em; background:#efece4; padding:.08em .4em; border-radius:4px; }
+
+    .cm-hero{ padding:clamp(2rem,5vw,4rem) 0 0; }
+    .cm-hero-img{ border:1px solid var(--line); border-radius:12px; background:#fff; aspect-ratio:16/7; display:flex; align-items:center; justify-content:center; color:#b4afa6; font:500 .9rem 'Inter'; overflow:hidden; }
+    .cm-hero-statement{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(1.5rem,3.4vw,2.4rem); line-height:1.22; letter-spacing:-0.01em; max-width:30ch; margin:clamp(2rem,5vw,3.5rem) 0 0; }
+    .cm-hero-statement b{ font-weight:400; color:#8A3D2E; }
+
+    .cm-facts{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem 2rem; margin-top:2.5rem; }
+    @media(min-width:700px){ .cm-facts{ grid-template-columns:repeat(4,1fr);} }
+    .cm-facts .k{ font:600 .68rem/1 'Inter'; letter-spacing:.14em; text-transform:uppercase; color:#9a958c; margin-bottom:.5rem; }
+    .cm-facts .v{ font-size:.92rem; line-height:1.4; color:#36342f; }
+
+    .cm-scenario{ border-top:1px solid var(--line); margin-top:.5rem; }
+    .cm-qa{ display:grid; grid-template-columns:1fr; gap:.3rem; padding:1.15rem 0; border-bottom:1px solid var(--line); }
+    @media(min-width:640px){ .cm-qa{ grid-template-columns:1fr 1fr; gap:2rem; align-items:baseline; } }
+    .cm-qa .q{ font-weight:600; color:var(--ink); }
+    .cm-qa .a{ color:#6b6862; }
+
+    .cm-three{ display:grid; grid-template-columns:1fr; gap:1.75rem; margin-top:.5rem; }
+    @media(min-width:720px){ .cm-three{ grid-template-columns:repeat(3,1fr); gap:2rem; } }
+    .cm-three .n{ font:600 .7rem/1 'Inter'; letter-spacing:.14em; text-transform:uppercase; color:#8A3D2E; margin-bottom:.6rem; }
+    .cm-three h4{ font-family:'Fraunces',serif; font-weight:500; font-size:1.2rem; margin:0 0 .5rem; }
+    .cm-three p{ margin:0; color:#36342f; line-height:1.6; font-size:.96rem; }
+
+    .cm-star{ color:#8A3D2E; font-size:1.3rem; }
+
+    .cm-big{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(2rem,5.5vw,3.8rem); line-height:1.03; letter-spacing:-0.015em; max-width:20ch; margin:0; }
+    .cm-big + .cm-subtle{ margin-top:1.5rem; color:#6b6862; font-family:'Inter',sans-serif; max-width:48ch; line-height:1.6; }
+
+    .cm-shot{ margin:clamp(2rem,5vw,3rem) 0 0; }
+    .cm-shot .frame{ border:1px solid var(--line); border-radius:12px; background:#fff; aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; color:#b4afa6; font:500 .9rem 'Inter'; box-shadow:0 30px 60px -40px rgba(20,20,20,.35); overflow:hidden; }
+    .cm-shot.tall .frame{ aspect-ratio:4/3; }
+    .cm-shot figcaption{ margin-top:.9rem; font:500 .85rem 'Inter'; color:#9a958c; }
+    .cm-shots-2{ display:grid; grid-template-columns:1fr; gap:1.25rem; margin:clamp(2rem,5vw,3rem) 0 0; }
+    @media(min-width:720px){ .cm-shots-2{ grid-template-columns:1fr 1fr; } }
+    .cm-shots-2 .frame{ border:1px solid var(--line); border-radius:12px; background:#fff; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; color:#b4afa6; font:500 .85rem 'Inter'; box-shadow:0 30px 60px -40px rgba(20,20,20,.3); }
+    .cm-shots-2 figcaption{ margin-top:.7rem; font:500 .82rem 'Inter'; color:#9a958c; }
+
+    .cm-legend{ display:flex; flex-wrap:wrap; gap:.8rem 1.6rem; margin:1.4rem 0 0; padding:0; list-style:none; }
+    .cm-legend li{ display:inline-flex; align-items:center; gap:.55rem; font:500 .86rem 'Inter'; color:#36342f; }
+    .cm-legend i{ width:13px; height:13px; border-radius:3px; display:inline-block; flex:none; }
+
+    .cm-note{ margin-top:1.4rem; padding:1.1rem 1.3rem; border:1px solid var(--line); border-left:3px solid #8A3D2E; border-radius:8px; background:#fff; font:500 .9rem/1.6 'Inter'; color:#4a4742; }
+
+    .cm-stats{ display:grid; grid-template-columns:1fr; gap:2rem; margin-top:.5rem; }
+    @media(min-width:640px){ .cm-stats{ grid-template-columns:repeat(3,1fr); } }
+    .cm-stat .num{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(2.6rem,6vw,3.6rem); color:#8A3D2E; line-height:1; }
+    .cm-stat .lbl{ margin-top:.7rem; color:#6b6862; font-size:.92rem; line-height:1.5; font-family:'Inter',sans-serif; }
+
+    .cm-closer{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(1.7rem,4vw,2.6rem); line-height:1.15; letter-spacing:-0.01em; max-width:24ch; }
+
+    .cm-pager{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:clamp(2.5rem,6vw,4rem) 0; border-top:1px solid var(--ink); font:600 .8rem 'Inter'; }
+    .cm-pager a{ color:var(--ink); text-decoration:none; }
+    .cm-pager a:hover{ color:#8A3D2E; }
+  </style>
+</head>
+<body class="cm-page">
+  <div class="cm-wrap">
+    <nav class="cm-nav">
+      <a class="brand" href="../index.html">Vishnupriya<span style="color:#8A3D2E">.</span></a>
+      <a class="back" href="../index.html#work">← Back to Work</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="cm-hero">
+      <div class="cm-wrap">
+        <p class="cm-crumb">Work / 01 · Kwalee AMP</p>
+        <h1 style="font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;letter-spacing:-0.02em;margin:1rem 0 2rem;max-width:16ch">Kwalee Asset Management Platform</h1>
+        <div class="cm-hero-img">kwalee-amp — workspace overview</div>
+        <p class="cm-hero-statement">There's no single place for any of it. Kwalee ships creative across hundreds of titles — hundreds of new videos and images every week — <b>scattered across nested Drive folders, cryptic filenames, and Slack threads.</b></p>
+        <div class="cm-facts">
+          <div><div class="k">Role</div><div class="v">Senior UI/UX Designer (Sole Designer)</div></div>
+          <div><div class="k">Timeline</div><div class="v">Jan 2024 – Jan 2025</div></div>
+          <div><div class="k">Type</div><div class="v">Internal B2B · Enterprise Creative Ops</div></div>
+          <div><div class="k">With</div><div class="v">PM · Engineering · UA · Creative Producers</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE DAILY GRIND -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">The problem</p>
+            <h2 class="cm-h2">The daily grind</h2>
+          </div>
+          <div class="cm-body">
+            <p>A User Acquisition (UA) manager preparing a campaign needs one specific asset, fast. Here's what that actually takes today.</p>
+            <div class="cm-scenario">
+              <div class="cm-qa"><div class="q">Need a 1080×1350 video for <em>Rocket Sky</em>?</div><div class="a">Dig through nested Google Drive folders.</div></div>
+              <div class="cm-qa"><div class="q">Not sure of the exact specs?</div><div class="a">Ping an artist on Slack and wait.</div></div>
+              <div class="cm-qa"><div class="q">Decode a filename like <code>PP_03_SP_2AA_Neon…</code>?</div><div class="a">Guess, or ask whoever made it.</div></div>
+              <div class="cm-qa"><div class="q">Package it as a playable ad card?</div><div class="a">File a developer ticket and wait on engineering.</div></div>
+            </div>
+            <p style="margin-top:1.2rem"><strong>Now multiply that by hundreds of assets a week, across a dozen titles.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT AMP DOES -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">The solution</p>
+            <h2 class="cm-h2">What AMP does</h2>
+          </div>
+          <div class="cm-body">
+            <p>One workspace that unifies the whole pipeline — from a file landing to an ad-network-ready card going out. It does three things.</p>
+            <div class="cm-three">
+              <div>
+                <div class="n">01 · Ingest &amp; tag</div>
+                <h4>Governed metadata</h4>
+                <p>Batch upload with an admin-configured tag system, so files are findable the moment they land.</p>
+              </div>
+              <div>
+                <div class="n">02 · Search &amp; discover</div>
+                <h4>One library, two views</h4>
+                <p>A dual-mode explorer — grid for visual scanning, table for spec auditing — sharing one search context.</p>
+              </div>
+              <div>
+                <div class="n">03 · Self-serve IEC</div>
+                <h4>No engineering ticket</h4>
+                <p>Turn any creative into an Interactive End Card in a few clicks, instead of waiting on a developer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY ROLE -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow"><span class="cm-star">★</span> &nbsp;Ownership</p>
+            <h2 class="cm-h2">My role</h2>
+          </div>
+          <div class="cm-body">
+            <p>I joined as the <strong>sole Senior UI/UX Designer</strong> and owned AMP end to end — information architecture, interaction design, and the full UI.</p>
+            <p>I worked closely with the Product Manager and React engineers on feasibility and handoff — <strong>Figma Dev Mode specs, Jira tickets, and screen-by-screen walkthroughs</strong> — so the design shipped as a working product, not a spec.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSITION -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <h2 class="cm-big">So how does a team go from scattered files to an ad-ready creative — in one workspace?</h2>
+        <p class="cm-subtle">Here's the product I designed, walked through the way a real user would experience it.</p>
+      </div>
+    </section>
+
+    <!-- Q1 -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">01 · Ingestion &amp; taxonomy</p>
+            <h2 class="cm-h2">How do we keep 1,000+ assets searchable as volume grows?</h2>
+          </div>
+          <div class="cm-body">
+            <p>Searchability depends entirely on the metadata model. I split tags into <strong>compulsory, closed attributes</strong> that lock core filtering so search never fragments, and <strong>optional, open descriptors</strong> that keep creative labelling flexible.</p>
+            <p>Admins govern this in a dedicated <strong>Create Tag</strong> builder — each tag set as Open or Closed, given a String or Number value type, optionally marked Compulsory or Multi-Tagging, and scoped to asset categories. On upload, the <strong>Bulk Edit</strong> screen groups files into collapsible cards with pre-structured dropdowns, so tagging 30 files at once isn't 30 separate chores.</p>
+            <ul class="cm-legend">
+              <li><i style="background:#141414"></i> Compulsory · Closed (locks filtering)</li>
+              <li><i style="background:#8A3D2E"></i> Optional · Open (flexible)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cm-shots-2">
+          <figure><div class="frame">Create Tag Builder</div><figcaption>Create Tag — admin-configured governance</figcaption></figure>
+          <figure><div class="frame">Bulk Edit Cards</div><figcaption>Bulk Edit — batch tagging on upload</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q2 -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">02 · Search &amp; discovery</p>
+            <h2 class="cm-h2">How do two different teams find what they need in seconds?</h2>
+          </div>
+          <div class="cm-body">
+            <p>Two audiences live in this tool daily: creative artists evaluating visual motion at a glance, and UA specialists auditing technical specs across dozens of rows. A thumbnail gallery fails for spec audits; a dense table hides visual quality.</p>
+            <p>So I built a <strong>List/Grid toggle</strong> that shares the same tag search, date-range filter, media tabs, and slide-over <code>Order By</code> drawer — each user switches view without losing their search context. <em>Search runs on the structured tags; I later integrated AI-generated tagging from image content, so assets stay findable even when filenames are cryptic.</em></p>
+            <ul class="cm-legend">
+              <li><i style="background:#8A3D2E"></i> Grid — visual scanning</li>
+              <li><i style="background:#141414"></i> Table — spec auditing</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cm-shots-2">
+          <figure><div class="frame">File Explorer — Grid View</div><figcaption>Grid — thumbnails for visual scanning</figcaption></figure>
+          <figure><div class="frame">File Explorer — Table View</div><figcaption>Table — dense spec auditing</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">03 · Ad packaging</p>
+            <h2 class="cm-h2">How do we turn a creative into an ad package without waiting on developers?</h2>
+          </div>
+          <div class="cm-body">
+            <p>Turning game images and videos into Interactive End Cards used to require manual engineering. I embedded a contextual <code>Convert to IEC</code> action on every row and card, launching a guided <strong>IEC Generator</strong> that configures ad formats, validates dual-platform store URLs with live previews, and sets custom banner dimensions.</p>
+            <p>A deliberate trade-off: since only top-performing creatives become IECs, I kept conversion <strong>on-demand</strong> rather than forcing it at upload — uploads stay fast for artists, and UA teams lose the engineering handoff entirely.</p>
+          </div>
+        </div>
+        <figure class="cm-shot">
+          <div class="frame">IEC Generator</div>
+          <figcaption>IEC Generator — self-serve ad packaging</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Q4 edges -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">04 · System rigor</p>
+            <h2 class="cm-h2">What happens at the edges?</h2>
+          </div>
+          <div class="cm-body">
+            <p>Enterprise creative operations break at the edges, not on the happy path. Two states I designed to keep high-volume work reliable:</p>
+            <div class="cm-three" style="grid-template-columns:1fr">
+              <div>
+                <div class="n">Partial batch failure</div>
+                <p>If 2 files in a 30-file upload fail validation, the other 28 proceed while the failed items surface actionable errors for single-click retry.</p>
+              </div>
+              <div>
+                <div class="n">Empty &amp; zero-result states</div>
+                <p>Blank screens become filter-reset prompts and a clear upload action, so a dead-end search always points to the next useful step.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">Outcome</p>
+            <h2 class="cm-h2">That's the workflow.</h2>
+          </div>
+          <div class="cm-body">
+            <div class="cm-stats">
+              <div class="cm-stat"><div class="num">−27%</div><div class="lbl">Reduction in repetitive manual asset-management and tagging tasks</div></div>
+              <div class="cm-stat"><div class="num">+18%</div><div class="lbl">Faster creative asset preparation across publishing pipelines</div></div>
+              <div class="cm-stat"><div class="num">+20%</div><div class="lbl">Increase in publisher workflow engagement and platform adoption</div></div>
+            </div>
+            <div class="cm-note">These are internal, directional figures rather than a formal study — tracked post-launch with our PM and Publishing Operations leads, comparing pre-launch workflow benchmarks against platform usage logs and publishing-pipeline timelines after rollout.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT NEXT -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">Honest constraints</p>
+            <h2 class="cm-h2">What I'd refine next</h2>
+          </div>
+          <div class="cm-body">
+            <p><strong>MVP velocity vs. polish:</strong> built under tight internal timelines, v1 prioritised functional density, clear primary actions, and fast React implementation over visual refinement.</p>
+            <p><strong>Taxonomy drift guardrails:</strong> because Open tags are free-form, I'd add casing normalisation and tag deprecation so flexible descriptors (like <code>Concept</code>) don't fragment search with near-duplicates over time.</p>
+            <p><strong>Duplicate &amp; version handling:</strong> at high upload volume, duplicate detection on ingestion with a non-destructive <em>Save as New Version</em> default and a confirm-gated <em>Replace</em>, plus version history in the asset detail.</p>
+            <p><strong>Performance signals:</strong> surface live ROAS/CTR on asset cards, so creators see which visual patterns actually perform and feed that back into what they make next.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cm-wrap">
+      <nav class="cm-pager">
+        <a href="../index.html#work">← All projects</a>
+        <a href="kwalee-2.html">Same study, classic layout →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span class="copy">© <span data-year>2026</span> Vishnupriya Dhamotharan</span>
+      <ul class="footer-links">
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
