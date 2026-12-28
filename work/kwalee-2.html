@@ -198,7 +198,7 @@
         <div class="tradeoff reveal">
           <span class="tag">Key design trade-off · Shared state across Table &amp; Grid</span>
           <h4>One search context, two ways to see it</h4>
-          <p>A visual thumbnail gallery fails when auditing specs (<code>Orientation</code>, <code>Dimensions</code>, <code>Platform</code>, <code>Artist</code>), while a dense data table hides visual quality. I designed a seamless List/Grid toggle sharing the exact same AI Tag Search, date-range filter, <code>All / Videos / Images</code> tabs, and slide-over <code>Order By</code> drawer — letting each role switch views without losing their search context.</p>
+          <p>A visual thumbnail gallery fails when auditing specs (<code>Orientation</code>, <code>Dimensions</code>, <code>Platform</code>, <code>Artist</code>), while a dense data table hides visual quality. I designed a seamless List/Grid toggle sharing the exact same AI Tag Search, date-range filter, <code>All / Videos / Images</code> tabs, and slide-over <code>Order By</code> drawer — letting each user switch views without losing their search context.</p>
         </div>
         <div class="shots shots--3 reveal">
           <figure class="shot"><div class="frame"><span class="ph">File Explorer — Table View</span></div><figcaption>File Explorer — Table View</figcaption></figure>
@@ -233,8 +233,8 @@
         </div>
         <div class="tradeoff reveal">
           <span class="tag">Key design trade-off · Speed vs. safety at export</span>
-          <h4>Role-based guardrails on what can go live</h4>
-          <p>UA teams needed to move fast, but a wrong-version launch is expensive. Rather than block everyone with approval gates, I scoped the guardrail to the one moment that matters: only <code>Approved</code> assets can be exported into live ad-network packages, while everything upstream stays fast and open for creatives and reviewers.</p>
+          <h4>A single export gate on what can go live</h4>
+          <p>UA teams needed to move fast, but a wrong-version launch is expensive. Rather than gate every step, I put the guardrail at the one moment that matters: only <code>Approved</code> assets can be exported into live ad-network packages, while everything upstream stays fast and open.</p>
         </div>
         <figure class="cs-figure reveal">
           <div class="frame" style="aspect-ratio:21/9; padding:clamp(1rem,4vw,2.25rem)">
@@ -281,7 +281,7 @@
         <div class="callouts reveal">
           <div class="callout"><strong>Duplicate &amp; version conflict detection</strong><span>Automatically flags matching filenames or hashes on upload, offering a clear "Save as New Version" vs. "Replace" prompt while preserving version history.</span></div>
           <div class="callout"><strong>Partial batch failure recovery</strong><span>If 2 files in a 30-file upload fail format validation, the remaining 28 proceed uninterrupted while the failed items surface actionable error messages for single-click retry.</span></div>
-          <div class="callout"><strong>Empty &amp; zero-result states</strong><span>Replaced blank screens with smart filter-reset prompts and contextual upload CTAs tailored to the user's role permissions.</span></div>
+          <div class="callout"><strong>Empty &amp; zero-result states</strong><span>Replaced blank screens with smart filter-reset prompts and a clear upload CTA, so a dead-end search always points to the next useful action.</span></div>
         </div>
 
         <!-- Section 4: Impact -->
