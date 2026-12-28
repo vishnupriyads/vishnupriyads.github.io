@@ -49,16 +49,16 @@
           <div class="metric-card"><div class="num">+20%</div><div class="label">Increase in publisher workflow engagement and platform adoption</div></div>
         </div>
         <div class="amp-narrative reveal" style="margin-top:1.5rem">
-          <p><strong>How it was measured:</strong> Tracked post-launch in partnership with our Product Manager and Publishing Operations leads by comparing pre-launch workflow benchmarks (manual file naming, Drive organization, and developer IEC handoff turnaround times) against platform usage logs and publishing pipeline timelines after rollout.</p>
+          <p><strong>How it was measured:</strong> These are internal, directional figures rather than a formal study — tracked post-launch with our Product Manager and Publishing Operations leads by comparing pre-launch workflow benchmarks (manual file naming, Drive organisation, and developer IEC handoff turnaround) against platform usage logs and publishing-pipeline timelines after rollout.</p>
         </div>
 
         <!-- Section 1: The Hook -->
         <div class="cs-body">
-          <h2>The hook — put yourself in their shoes</h2>
+          <h2>The problem, from the user's side</h2>
         </div>
         <div class="amp-narrative reveal">
-          <p>Imagine for a second that you are a User Acquisition (UA) manager at a global mobile game publisher launching campaigns across hundreds of Hyper Casual and Hybrid Casual titles. Every week, creative artists produce hundreds of new gameplay videos and images.</p>
-          <p>You need a specific <code>1080×1350</code> portrait video for <em>Rocket Sky</em> on Android — and you need it converted into an Interactive End Card (IEC) before the ad campaign goes live. Instead of finding it in seconds, you are digging through nested Google Drive folders, decoding cryptic file names like <code>PP_03_SP_2AA_Neon…</code>, messaging artists on Slack to check specs, and filing a developer ticket just to package a single playable ad card.</p>
+          <p>A User Acquisition (UA) manager at a global mobile-game publisher runs campaigns across hundreds of Hyper-Casual and Hybrid-Casual titles. Every week, creative artists produce hundreds of new gameplay videos and images.</p>
+          <p>To launch, the UA manager needs a specific <code>1080×1350</code> portrait video for <em>Rocket Sky</em> on Android, converted into an Interactive End Card (IEC). Today that means hunting through nested Google Drive folders, decoding filenames like <code>PP_03_SP_2AA_Neon…</code>, pinging artists on Slack to confirm specs, and filing a developer ticket to package a single playable ad card.</p>
         </div>
         <div class="problem-callout reveal">
           <span class="tag">The core problem</span>
@@ -182,7 +182,7 @@
 
         <!-- Q1 -->
         <div class="cs-body">
-          <h3>"How do we stop 1,000+ game assets from turning into unsearchable chaos?"</h3>
+          <h3>"How do we keep 1,000+ game assets searchable as volume grows?"</h3>
           <p style="color:var(--ink-muted);font-weight:500">Solution — Dynamic Taxonomy Engine (<code>Create Tag</code>) &amp; Batch Ingestion (<code>Bulk Edit</code>)</p>
         </div>
         <div class="amp-narrative reveal">
@@ -210,7 +210,7 @@
         <div class="tradeoff reveal">
           <span class="tag">Key design trade-off · Shared state across Table &amp; Grid</span>
           <h4>One search context, two ways to see it</h4>
-          <p>A visual thumbnail gallery fails when auditing specs (<code>Orientation</code>, <code>Dimensions</code>, <code>Platform</code>, <code>Artist</code>), while a dense data table hides visual quality. I designed a seamless List/Grid toggle sharing the exact same AI Tag Search, date-range filter, <code>All / Videos / Images</code> tabs, and slide-over <code>Order By</code> drawer — letting each user switch views without losing their search context.</p>
+          <p>A visual thumbnail gallery fails when auditing specs (<code>Orientation</code>, <code>Dimensions</code>, <code>Platform</code>, <code>Artist</code>), while a dense data table hides visual quality. I designed a List/Grid toggle that shares the same AI Tag Search, date-range filter, <code>All / Videos / Images</code> tabs, and slide-over <code>Order By</code> drawer — letting each user switch views without losing their search context.</p>
         </div>
         <div class="shots shots--3 reveal">
           <figure class="shot"><div class="frame"><span class="ph">File Explorer — Table View</span></div><figcaption>File Explorer — Table View</figcaption></figure>
@@ -242,7 +242,7 @@
         </div>
         <div class="callouts reveal">
           <div class="callout"><strong>Partial batch failure recovery</strong><span>If 2 files in a 30-file upload fail format validation, the remaining 28 proceed uninterrupted while the failed items surface actionable error messages for single-click retry.</span></div>
-          <div class="callout"><strong>Empty &amp; zero-result states</strong><span>Replaced blank screens with smart filter-reset prompts and a clear upload CTA, so a dead-end search always points to the next useful action.</span></div>
+          <div class="callout"><strong>Empty &amp; zero-result states</strong><span>Replaced blank screens with filter-reset prompts and a clear upload action, so a dead-end search always points to the next useful step.</span></div>
         </div>
 
         <!-- Section 5: Constraints -->
