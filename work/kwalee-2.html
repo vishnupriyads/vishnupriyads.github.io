@@ -229,7 +229,6 @@
           <p>Enterprise creative operations break at the edges — not on the happy path. Beyond the core workflows, I designed explicit recovery and guardrail states to keep high-volume uploads and daily search reliable:</p>
         </div>
         <div class="callouts reveal">
-          <div class="callout"><strong>Duplicate &amp; version conflict detection</strong><span>Automatically flags matching filenames or hashes on upload, offering a clear "Save as New Version" vs. "Replace" prompt while preserving version history.</span></div>
           <div class="callout"><strong>Partial batch failure recovery</strong><span>If 2 files in a 30-file upload fail format validation, the remaining 28 proceed uninterrupted while the failed items surface actionable error messages for single-click retry.</span></div>
           <div class="callout"><strong>Empty &amp; zero-result states</strong><span>Replaced blank screens with smart filter-reset prompts and a clear upload CTA, so a dead-end search always points to the next useful action.</span></div>
         </div>
@@ -251,6 +250,7 @@
           <p><strong>MVP velocity vs. visual polish:</strong> Built under tight internal timelines to unblock publishing operations quickly, v1 prioritized functional density, clear primary actions, and rapid React implementation.</p>
           <p><strong>v2 refinements:</strong> With additional runway, I would strengthen visual hierarchy across form-heavy screens (<code>Bulk Edit</code> and <code>IEC Generator</code>) with clearer section contrast and inline URL validation states, and introduce sticky table columns in the <code>File Explorer</code> so horizontal scrolling stays clean when side drawers (<code>Order By</code>) are open.</p>
           <p><strong>Taxonomy governance guardrails:</strong> I would add casing normalization, alias suggestions, and deprecation rules inside the <code>Create Tag</code> Builder, so flexible Open tags (like <code>Concept</code>) don't fragment search over time with near-duplicates.</p>
+          <p><strong>Duplicate &amp; version handling:</strong> At high upload volume I'd add duplicate detection at ingestion — matching filename and file hash against the library, then offering a non-destructive <em>Save as New Version</em> as the default and a confirm-gated <em>Replace</em>, with a version history in the asset detail. Defaulting to the safe path keeps a careless overwrite from quietly losing a live creative.</p>
           <p><strong>What I'd add next:</strong> Live campaign-performance signals (ROAS/CTR) surfaced directly on asset cards, so creators can see which visual patterns actually perform in the wild and feed that back into what they produce next.</p>
         </div>
 
