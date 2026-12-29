@@ -111,6 +111,12 @@
     .cm-swatches li{ display:inline-flex; align-items:center; gap:.6rem; font:500 .82rem 'Inter'; color:#36342f; }
     .cm-swatches .chip{ width:28px; height:28px; border-radius:7px; border:1px solid rgba(20,20,20,.12); display:inline-block; }
 
+    .cm-links{ margin:1.2rem 0 0; padding:0; list-style:none; }
+    .cm-links li{ border-bottom:1px solid var(--line); }
+    .cm-links li:first-child{ border-top:1px solid var(--line); }
+    .cm-links a{ display:block; padding:.95rem .2rem; color:var(--ink); text-decoration:none; font:600 .95rem 'Inter'; line-height:1.4; }
+    .cm-links a:hover{ color:#8A3D2E; }
+
     .cm-pager{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:clamp(2.5rem,6vw,4rem) 0; border-top:1px solid var(--line); font:600 .8rem 'Inter'; }
     .cm-pager a{ color:var(--ink); text-decoration:none; }
     .cm-pager a:hover{ color:#8A3D2E; }
@@ -129,15 +135,15 @@
     <section class="cm-hero">
       <div class="cm-wrap">
         <p class="cm-crumb">Work / SkillGigs</p>
-        <h1 style="font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;letter-spacing:-0.02em;margin:1rem 0 2rem;max-width:18ch">Redesigning the bidding &amp; chat experience</h1>
-        <!-- Real screenshot slot: drop <img> of the redesigned chat/bidding hub here, replace this placeholder div -->
+        <h1 style="font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;letter-spacing:-0.02em;margin:1rem 0 2rem;max-width:18ch">Redesigning the messaging experience</h1>
+        <!-- Real screenshot slot: drop <img> of the redesigned chat/messaging hub here, replace this placeholder div -->
         <div class="cm-hero-img">skillgigs — redesigned messaging &amp; bid hub</div>
-        <p class="cm-hero-statement">SkillGigs is an AI-driven talent marketplace where healthcare and IT professionals and employers hire through bids. I redesigned the two surfaces where they actually meet — <b>bidding and messaging</b> — so hiring moved faster, with trust and transparency on both sides.</p>
+        <p class="cm-hero-statement">SkillGigs is a large AI-driven talent marketplace for healthcare and IT hiring, where employers and professionals connect through bids. As part of a complete platform redesign, I led a small team to rebuild <b>the messaging module</b> — the conversational spine where a bid is sent, tracked, negotiated, and closed.</p>
         <div class="cm-facts">
-          <div><div class="k">Role</div><div class="v">Lead / Senior UI/UX Designer</div></div>
+          <div><div class="k">Role</div><div class="v">Lead UI/UX Designer</div></div>
+          <div><div class="k">Scope</div><div class="v">Messaging module · within full platform redesign</div></div>
           <div><div class="k">Timeline</div><div class="v">~3 months</div></div>
-          <div><div class="k">Type</div><div class="v">AI-driven talent marketplace · Healthcare &amp; IT</div></div>
-          <div><div class="k">With</div><div class="v">Design team · Product · Engineering</div></div>
+          <div><div class="k">Team</div><div class="v">Led 4 junior designers</div></div>
         </div>
       </div>
     </section>
@@ -192,8 +198,8 @@
             <h2 class="cm-h2">My role</h2>
           </div>
           <div class="cm-body">
-            <p>As the <strong>lead designer</strong> on this work, I owned the bidding and messaging experience end to end — framing the problem, designing the solution across both talent (mobile-first) and employer (desktop-first) contexts, and keeping the two sides consistent through a shared component system.</p>
-            <p>I worked closely with product and engineering on feasibility, QA'd the build, and kept iterating after launch. Because talent and employers behave so differently, much of the job was deciding what each side needed to see — and making sure a single system still served both.</p>
+            <p>SkillGigs is a large platform, and this was a <strong>complete platform redesign</strong>. Within that effort I led a team of <strong>four junior designers</strong> and owned the <strong>messaging module</strong> — the surface where a bid is tracked, negotiated, scheduled, and closed, for both talent (mobile-first) and employers (desktop-first).</p>
+            <p>I framed the problem, designed the module end to end, kept the two sides consistent through shared components, and partnered with product and engineering on feasibility and QA. Because talent and employers behave so differently, much of the job was deciding what each side needed to see — and making sure one messaging system served both.</p>
           </div>
         </div>
       </div>
@@ -341,7 +347,7 @@
             <h2 class="cm-h2">One flow, two sides, every status visible</h2>
           </div>
           <div class="cm-body">
-            <p>Mobile was prioritised for talent and desktop for employers, with core components kept consistent through a shared system. The bid relays back and forth between the two sides — and at every handoff, the status is explicit and a decline always carries a reason.</p>
+            <p>This entire journey plays out inside the messaging module I designed. Mobile was prioritised for talent and desktop for employers, with core components kept consistent through a shared system. The bid relays back and forth between the two sides — and at every handoff, the status is explicit and a decline always carries a reason.</p>
             <ul class="cm-legend">
               <li><i style="background:#8A3D2E"></i> Employer action</li>
               <li><i style="background:#141414"></i> Talent action</li>
@@ -488,6 +494,26 @@
               <div class="cm-stat"><div class="num">End-to-end</div><div class="lbl">Bidding &amp; chat redesigned across both sides</div></div>
             </div>
             <div class="cm-note">Partner and hiring figures are directional, reported by the SkillGigs team post-launch — shared as context for the work's reach, not as a controlled measurement.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE & PRESS -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">Explore &amp; press</p>
+            <h2 class="cm-h2">See it live</h2>
+          </div>
+          <div class="cm-body">
+            <p>SkillGigs' re-engineered platform experience launched publicly in 2023 — the messaging module shipped as part of that release. It's live today.</p>
+            <ul class="cm-links">
+              <li><a href="https://skillgigs.com/" target="_blank" rel="noopener">Explore the live platform — skillgigs.com ↗</a></li>
+              <li><a href="https://app.skillgigs.com/talent/joinus?utm_source=website&amp;utm_medium=join-us-header-btn&amp;utm_campaign=skillgigs-website-header" target="_blank" rel="noopener">Try the talent app — app.skillgigs.com ↗</a></li>
+              <li><a href="https://www.prnewswire.com/news-releases/skillgigs-inc-debuts-new-platform-experience-for-talent-marketplace-users-301769284.html" target="_blank" rel="noopener">Press — "SkillGigs Debuts New Platform Experience" (PR Newswire, Mar 2023) ↗</a></li>
+            </ul>
           </div>
         </div>
       </div>
