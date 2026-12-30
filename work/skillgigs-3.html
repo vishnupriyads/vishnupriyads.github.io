@@ -156,6 +156,20 @@
     .sg3-glance .n{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(2.3rem,5.5vw,3.3rem); color:var(--accent); line-height:1; }
     .sg3-glance .l{ margin-top:.6rem; font:500 .9rem/1.5 'Inter'; color:var(--mut); max-width:26ch; }
 
+    /* ---- before / after ---- */
+    .sg3-ba{ display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:2.2rem; }
+    @media(min-width:760px){ .sg3-ba{ grid-template-columns:1fr 1fr; } }
+    .sg3-ba .col{ border:1px solid var(--line); border-radius:12px; padding:1.6rem 1.7rem; background:#fff; }
+    .sg3-ba .col.before{ background:#faf8f4; }
+    .sg3-ba .tag{ font:600 .6rem/1 'Inter'; letter-spacing:.14em; text-transform:uppercase; padding:.34em .62em; border-radius:999px; }
+    .sg3-ba .before .tag{ color:var(--mut); background:#ece7de; }
+    .sg3-ba .after .tag{ color:var(--accent); background:rgba(138,61,46,.1); }
+    .sg3-ba h3{ font-family:'Fraunces',serif; font-weight:500; font-size:1.2rem; margin:.75rem 0 .1rem; }
+    .sg3-ba ul{ margin:1rem 0 0; padding:0; list-style:none; }
+    .sg3-ba li{ padding:.62rem 0; border-top:1px solid var(--line2); font:400 .93rem/1.5 'Inter'; color:var(--ink2); }
+    .sg3-insight{ margin-top:2rem; font-family:'Fraunces',serif; font-weight:400; font-size:clamp(1.3rem,2.4vw,1.75rem); line-height:1.3; letter-spacing:-0.01em; color:var(--ink); max-width:34ch; }
+    .sg3-insight b{ font-weight:400; color:var(--accent); }
+
     /* ---- reflection ---- */
     .sg3-reflect{ counter-reset:r; margin:2rem 0 0; padding:0; list-style:none; }
     .sg3-reflect li{ padding:1.3rem 0; border-top:1px solid var(--line2); display:grid; grid-template-columns:auto 1fr; gap:1.2rem; }
@@ -420,7 +434,31 @@
       <div class="wrap">
         <p class="ey"><span>06</span><b>The redesigned experience</b></p>
         <h2 class="h">Building a more organised and transparent messaging experience.</h2>
-        <p class="lead">Five connected pieces rebuilt bid tracking, conversation and notifications. Each is shown the way a reviewer needs to read it — the challenge, the decision, why it mattered, and the screen.</p>
+        <p class="lead">The core move: stop treating messaging as a side-channel, and make the thread the place the hire actually happens.</p>
+
+        <div class="sg3-ba">
+          <div class="col before reveal">
+            <span class="tag">Before</span>
+            <h3>A general chat</h3>
+            <ul>
+              <li>A plain inbox of free-text messages and file uploads.</li>
+              <li>To change a bid's status, schedule an interview, accept an offer or handle credentialing, you left the conversation for other parts of the app.</li>
+              <li>Constant back-and-forth — context and next steps got lost.</li>
+            </ul>
+          </div>
+          <div class="col after reveal">
+            <span class="tag">After</span>
+            <h3>The thread is the workspace</h3>
+            <ul>
+              <li>The bid's context and status live in the thread — and you change the status from the message itself.</li>
+              <li>Accept or decline, schedule the interview, accept the offer and complete credentialing — all inside the same module.</li>
+              <li>One continuous place to track every activity, so nothing is lost and there's no jumping back and forth.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="sg3-insight">By collapsing the whole hiring workflow into the conversation, the message thread stopped being a place to <em>talk about</em> the hire and became the place to <b>complete it</b>.</p>
+
+        <p class="lead" style="margin-top:2.6rem">Five connected pieces make that work — each shown the way a reviewer needs to read it: the challenge, the decision, why it mattered, and the screen.</p>
 
         <!-- Feature 01 -->
         <div class="sg3-feat reveal">
@@ -444,17 +482,17 @@
         <div class="sg3-feat rev reveal">
           <div class="txt">
             <div class="fn">Feature 02</div>
-            <h3>Bid status visibility</h3>
+            <h3>Bid status &amp; actions, inside the thread</h3>
             <dl>
-              <dt>UX challenge</dt><dd>Neither side could tell whether a bid was submitted, under review, accepted or declined.</dd>
-              <dt>Design decision</dt><dd>A consistent status surfaced on every bid and carried into the conversation around it.</dd>
-              <dt>Why it mattered</dt><dd>Status is what turns a silent thread into a trackable transaction — it's the single biggest driver of trust in the flow.</dd>
+              <dt>UX challenge</dt><dd>Neither side could tell where a bid stood — and acting on it meant leaving the chat and hunting through other parts of the app.</dd>
+              <dt>Design decision</dt><dd>Surface the bid's status in the thread and let users <strong>act on it there</strong> — change status, accept or decline, schedule the interview, accept the offer and complete credentialing — without leaving the conversation.</dd>
+              <dt>Why it mattered</dt><dd>It turns the thread from a side-channel into the place the hire happens, so every activity is tracked in one continuous place.</dd>
             </dl>
           </div>
           <figure class="shot">
-            <!-- Real screenshot slot: bid status interface. Replace placeholder; loading="lazy". -->
-            <div class="frame">Bid status — submitted · under review · accepted · declined</div>
-            <figcaption>Bid status interface — annotate the status states.</figcaption>
+            <!-- Real screenshot slot: received-bid thread with inline Decline/Accept + "Accepted" status card. Replace placeholder; loading="lazy". -->
+            <div class="frame">Received-bid thread — inline Decline / Accept and an “Accepted ✓” status confirmation</div>
+            <figcaption>Bid actions in the thread — annotate the inline Accept/Decline and the status card.</figcaption>
           </figure>
         </div>
 
