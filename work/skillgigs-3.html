@@ -150,6 +150,12 @@
     @media(min-width:680px){ .sg3-enh ul{ grid-template-columns:1fr 1fr; gap:.1rem 2rem; } }
     .sg3-enh li{ padding:.75rem 0; border-top:1px solid var(--line2); font:400 .94rem/1.5 'Inter'; color:var(--ink2); }
 
+    /* ---- at-a-glance (top) ---- */
+    .sg3-glance{ display:grid; grid-template-columns:1fr; gap:1.6rem 2rem; }
+    @media(min-width:760px){ .sg3-glance{ grid-template-columns:repeat(3,1fr); } }
+    .sg3-glance .n{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(2.3rem,5.5vw,3.3rem); color:var(--accent); line-height:1; }
+    .sg3-glance .l{ margin-top:.6rem; font:500 .9rem/1.5 'Inter'; color:var(--mut); max-width:26ch; }
+
     /* ---- reflection ---- */
     .sg3-reflect{ counter-reset:r; margin:2rem 0 0; padding:0; list-style:none; }
     .sg3-reflect li{ padding:1.3rem 0; border-top:1px solid var(--line2); display:grid; grid-template-columns:auto 1fr; gap:1.2rem; }
@@ -224,6 +230,19 @@
           <div class="frame">skillgigs — redesigned messaging &amp; bid hub (talent mobile · employer desktop)</div>
           <figcaption>Drop the lead product montage here — talent mobile inbox alongside the employer desktop workspace.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- ============ AT A GLANCE ============ -->
+    <section class="block block--plain" id="glance" style="padding-top:clamp(1.5rem,4vw,2.5rem)">
+      <div class="wrap">
+        <p class="ey"><span>—</span><b>At a glance</b></p>
+        <div class="sg3-glance reveal">
+          <div><div class="n">End-to-end</div><div class="l">Bidding &amp; messaging redesigned across both sides of the marketplace</div></div>
+          <div><div class="n">40+</div><div class="l">Partner job postings ran on the redesigned flow</div></div>
+          <div><div class="n">~1 / 3</div><div class="l">Of those converted to hires — reported by the team</div></div>
+        </div>
+        <div class="sg3-note">Partner and hiring figures were reported by the SkillGigs team post-launch — directional indicators of reach, not a controlled measurement of the redesign.</div>
       </div>
     </section>
 
@@ -353,7 +372,8 @@
             <h2 class="h">Leading the messaging experience within a larger platform redesign.</h2>
           </div>
           <div class="body">
-            <p>SkillGigs is a large platform, and this was a <strong>complete platform redesign</strong>. Within that effort I owned the <strong>messaging module</strong> and <strong>led a team of four junior designers</strong>. I don't claim ownership of the whole platform — my scope was the messaging and bidding experience, end to end, across both sides of the marketplace.</p>
+            <p>SkillGigs is a large platform, and this was a <strong>complete platform redesign</strong>. Within that effort I owned the <strong>messaging and bidding module</strong> and <strong>led a team of four junior designers</strong>. I don't claim ownership of the whole platform — my scope was this module, end to end, across both sides of the marketplace.</p>
+            <p><strong>What I designed vs. what I directed:</strong> I designed the core experience for both the talent and employer sides of the module myself. My four junior designers produced the additional screens and prototypes across the rest of the module, which I directed and reviewed.</p>
             <ul class="sg3-resp">
               <li><span class="rn">01</span><span class="rt">Studied <b>user behaviour</b> and identified the UX friction in the hiring conversation.</span></li>
               <li><span class="rn">02</span><span class="rt">Defined the <b>direction</b> for the messaging experience.</span></li>
@@ -628,24 +648,7 @@
       <div class="wrap">
         <p class="ey"><span>09</span><b>Outcomes</b></p>
         <h2 class="h">Moving towards a more transparent hiring experience.</h2>
-        <div class="sg3-out">
-          <article class="reveal">
-            <div class="t">Product delivery</div>
-            <div class="big">End-to-end</div>
-            <p>Bidding and messaging experience redesigned across both sides of the marketplace.</p>
-          </article>
-          <article class="reveal">
-            <div class="t">Partner adoption</div>
-            <div class="big">40+</div>
-            <p>Job postings from a lead partner ran on the redesigned flow.</p>
-          </article>
-          <article class="reveal">
-            <div class="t">Hiring signal</div>
-            <div class="big">~1 / 3</div>
-            <p>Of those postings converted to successful hires, as reported by the team.</p>
-          </article>
-        </div>
-        <div class="sg3-note"><strong>Reading these honestly:</strong> the partner and hiring figures were <strong>reported by the SkillGigs team</strong> after launch. They indicate the work's reach, not a controlled measurement — I don't claim the redesign independently caused the conversion results.</div>
+        <p class="lead">The headline signals — end-to-end delivery, 40+ partner postings and the reported ~1/3 hire conversion — are summarised at the top of the page. Beyond shipping the redesign, stakeholder feedback drove a second wave of enhancements:</p>
         <div class="sg3-enh">
           <h4>Stakeholder feedback → shipped enhancements</h4>
           <ul>
