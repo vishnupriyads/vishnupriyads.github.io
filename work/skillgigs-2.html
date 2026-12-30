@@ -95,6 +95,12 @@
     @media(min-width:720px){ .cm-shots-2{ grid-template-columns:1fr 1fr; } }
     .cm-shots-3 .frame,.cm-shots-2 .frame{ border:1px solid var(--line); border-radius:12px; background:#fff; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; color:#b4afa6; font:500 .82rem 'Inter'; box-shadow:0 30px 60px -40px rgba(20,20,20,.3); text-align:center; padding:.5rem; }
     .cm-shots-3 figcaption,.cm-shots-2 figcaption{ margin-top:.7rem; font:500 .8rem 'Inter'; color:#9a958c; }
+    .cm-ba{ display:grid; grid-template-columns:1fr; gap:1.75rem; margin:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,2vw,1.5rem); }
+    @media(min-width:620px){ .cm-ba{ grid-template-columns:1fr 1fr; } }
+    .cm-ba figure{ margin:0; justify-self:center; max-width:248px; }
+    .cm-ba .lab{ font:600 .66rem/1 'Inter'; letter-spacing:.14em; text-transform:uppercase; color:#8A3D2E; display:block; margin-bottom:.6rem; text-align:center; }
+    .cm-ba img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; box-shadow:0 24px 50px -36px rgba(20,20,20,.4); }
+    .cm-ba figcaption{ margin-top:.6rem; font:500 .78rem/1.4 'Inter'; color:#9a958c; text-align:center; }
 
     .cm-persona{ display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:.5rem; }
     @media(min-width:640px){ .cm-persona{ grid-template-columns:1fr 1fr; } }
@@ -298,6 +304,34 @@
               <div><div class="idx">03</div><h4>One system, two contexts</h4><p>Talent track their bids; employers manage many candidates — two jobs served by one responsive system, kept consistent through shared components.</p></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE CORE MOVE -->
+    <section class="cm-section">
+      <div class="cm-wrap">
+        <div class="cm-row">
+          <div>
+            <p class="cm-eyebrow">The core move</p>
+            <h2 class="cm-h2">From a side-channel chat to the hiring workspace</h2>
+          </div>
+          <div class="cm-body">
+            <p>The old experience was a <strong>general chat</strong> — an inbox of free-text messages. To change a bid's status, schedule an interview, accept an offer or handle credentialing, you left the conversation for other parts of the app, and context got lost in the back-and-forth.</p>
+            <p>In the redesign, the <strong>thread becomes the workspace</strong>. You change the bid's status from the message itself, and accept or decline, schedule interviews, accept offers and complete credentialing all happen inside the same module — one continuous place where every activity is tracked. The thread stopped being a place to <em>talk about</em> the hire and became the place to <strong>complete it</strong>.</p>
+          </div>
+        </div>
+        <div class="cm-ba">
+          <figure>
+            <span class="lab">Before</span>
+            <img src="../assets/img/skillgigs/before-inbox.png" alt="SkillGigs old messaging inbox — a general chat list of received messages with Bid Accepted labels; candidate names redacted." loading="lazy" width="720" height="1750" />
+            <figcaption>The old general-chat inbox (names redacted)</figcaption>
+          </figure>
+          <figure>
+            <span class="lab">After</span>
+            <img src="../assets/img/skillgigs/after-bid-actions.png" alt="Redesigned SkillGigs received-bid thread — inline Decline and Accept actions with an in-thread Accepted status confirmation card; name redacted." loading="lazy" width="720" height="1474" />
+            <figcaption>Bid actions &amp; status inside the thread (name redacted)</figcaption>
+          </figure>
         </div>
       </div>
     </section>
