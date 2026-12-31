@@ -182,6 +182,19 @@
     .sg3-evo img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; box-shadow:0 24px 50px -36px rgba(20,20,20,.4); }
     .sg3-evo figcaption{ margin-top:.6rem; font:500 .74rem/1.4 'Inter'; color:var(--soft); }
     .sg3-evo-block{ margin-top:clamp(3rem,7vw,5rem); border-top:1px solid var(--line2); padding-top:clamp(2.5rem,6vw,4rem); }
+    /* bid lifecycle map */
+    .sg3-life{ margin-top:clamp(2.2rem,5vw,3.2rem); border:1px solid var(--line); border-radius:14px; background:#fff; padding:clamp(1.3rem,4vw,2rem); }
+    .sg3-life .entry{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .7rem; margin-bottom:1.5rem; }
+    .sg3-life .chip{ font:600 .74rem/1 'Inter'; padding:.55em .9em; border-radius:999px; }
+    .sg3-life .chip.placed{ color:var(--accent); border:1.5px solid var(--accent); }
+    .sg3-life .chip.received{ color:var(--ink); border:1.5px solid var(--ink); }
+    .sg3-life .entry .merge{ font:500 .82rem 'Inter'; color:var(--mut); }
+    .sg3-life .spine{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .4rem; }
+    .sg3-life .st{ display:inline-flex; align-items:baseline; gap:.45rem; font:600 .82rem/1.1 'Inter'; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:.55em .75em; }
+    .sg3-life .st .n{ font-family:'Fraunces',serif; font-weight:400; color:var(--accent); font-size:.8rem; }
+    .sg3-life .arr{ color:var(--soft); font-size:.85rem; }
+    .sg3-life .exits{ margin:1.5rem 0 0; padding-top:1.1rem; border-top:1px solid var(--line2); font:500 .86rem/1.55 'Inter'; color:var(--mut); }
+    .sg3-life .exits strong{ color:var(--ink); }
 
     /* ---- reflection ---- */
     .sg3-reflect{ counter-reset:r; margin:2rem 0 0; padding:0; list-style:none; }
@@ -703,6 +716,31 @@
           </div>
           <figcaption>The end-to-end bid journey. Status is explicit at every handoff and declines always carry a reason; credentialing moves talent to Hired, then On Billing, after which both sides rate each other. This entire flow lives inside the messaging module.</figcaption>
         </figure>
+
+        <!-- Bid lifecycle (placed & received) -->
+        <div class="sg3-life-block" style="margin-top:clamp(3rem,7vw,4.5rem)">
+          <p class="ey"><span>—</span><b>The bid lifecycle</b></p>
+          <h2 class="h" style="font-size:clamp(1.5rem,3vw,2.1rem)">Placed or received, a bid runs one lifecycle.</h2>
+          <p class="lead" style="max-width:66ch">Behind the journey sits a single status model. Whether the candidate <strong>places</strong> a bid or <strong>receives</strong> one from an employer, it moves through the same stages — and that lifecycle is exactly what the V2 filter lets people slice by. Simplified here to the essential path:</p>
+          <div class="sg3-life reveal">
+            <div class="entry">
+              <span class="chip placed">Placed bid</span>
+              <span class="chip received">Received bid</span>
+              <span class="merge">→ both enter one lifecycle</span>
+            </div>
+            <div class="spine">
+              <span class="st"><span class="n">01</span>New</span><span class="arr">→</span>
+              <span class="st"><span class="n">02</span>Accepted</span><span class="arr">→</span>
+              <span class="st"><span class="n">03</span>Profile Submitted</span><span class="arr">→</span>
+              <span class="st"><span class="n">04</span>Interview</span><span class="arr">→</span>
+              <span class="st"><span class="n">05</span>Offer</span><span class="arr">→</span>
+              <span class="st"><span class="n">06</span>Credentialing</span><span class="arr">→</span>
+              <span class="st"><span class="n">07</span>Hired</span><span class="arr">→</span>
+              <span class="st"><span class="n">08</span>On Billing</span>
+            </div>
+            <p class="exits"><strong>Branches &amp; exits:</strong> a bid can be Declined or Rejected at any stage, an interview can be Rescheduled, and placed bids can be Edited or Retracted while still New.</p>
+          </div>
+        </div>
       </div>
     </section>
 
