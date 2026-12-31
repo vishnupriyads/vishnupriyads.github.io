@@ -172,6 +172,16 @@
     .sg3-ba .shot{ margin:1.2rem auto 0; max-width:250px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 24px 50px -36px rgba(20,20,20,.4); }
     .sg3-ba .shot img{ display:block; width:100%; height:auto; }
     .sg3-ba .shot figcaption{ padding:.6rem .7rem; font:500 .72rem/1.4 'Inter'; color:var(--soft); border-top:1px solid var(--line2); text-align:center; }
+    /* V1 -> V2 evolution */
+    .sg3-evo{ display:grid; grid-template-columns:1fr; gap:1.75rem; margin-top:2rem; }
+    @media(min-width:600px){ .sg3-evo{ grid-template-columns:1fr 1fr; } }
+    .sg3-evo figure{ margin:0; justify-self:center; max-width:250px; text-align:center; }
+    .sg3-evo .lab{ display:inline-block; font:600 .62rem/1 'Inter'; letter-spacing:.14em; text-transform:uppercase; padding:.4em .72em; border-radius:999px; margin-bottom:.75rem; }
+    .sg3-evo .v1 .lab{ color:var(--mut); background:#ece7de; }
+    .sg3-evo .v2 .lab{ color:#fff; background:var(--accent); }
+    .sg3-evo img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; box-shadow:0 24px 50px -36px rgba(20,20,20,.4); }
+    .sg3-evo figcaption{ margin-top:.6rem; font:500 .74rem/1.4 'Inter'; color:var(--soft); }
+    .sg3-evo-block{ margin-top:clamp(3rem,7vw,5rem); border-top:1px solid var(--line2); padding-top:clamp(2.5rem,6vw,4rem); }
 
     /* ---- reflection ---- */
     .sg3-reflect{ counter-reset:r; margin:2rem 0 0; padding:0; list-style:none; }
@@ -576,6 +586,41 @@
             <div class="frame">File sharing — documents &amp; portfolios inside the thread</div>
             <figcaption>In-thread file sharing — annotate the attachment flow.</figcaption>
           </figure>
+        </div>
+
+        <!-- V1 -> V2 evolution -->
+        <div class="sg3-evo-block">
+          <p class="ey"><span>—</span><b>How it evolved · V1 → V2</b></p>
+          <h2 class="h" style="font-size:clamp(1.6rem,3.2vw,2.3rem)">A thin first version, matured around the bid lifecycle.</h2>
+          <p class="lead" style="max-width:64ch">V1 shipped with the basics — conversations you could filter only by <strong>All</strong> or <strong>Unread</strong>. As bid volume grew, that wasn't enough: users couldn't see <em>where</em> a bid stood. In V2 I rebuilt filtering around the <strong>full bid lifecycle</strong> — by bid type (placed / received) and by every status from New through Interview, Offer, Hired and On Billing — and reworked each conversation into a clearer, more scannable bid card.</p>
+
+          <div class="sg3-evo">
+            <figure class="v1 reveal">
+              <span class="lab">V1</span>
+              <img src="../assets/img/skillgigs/filter-v1.png" alt="SkillGigs V1 conversation filter — only All Conversation and Unread options." loading="lazy" width="720" height="1180" />
+              <figcaption>Filter — only All / Unread</figcaption>
+            </figure>
+            <figure class="v2 reveal">
+              <span class="lab">V2</span>
+              <img src="../assets/img/skillgigs/filter-v2.png" alt="SkillGigs V2 filter — filter by bid type (placed / received) and by the full bid-status lifecycle: New, Accepted, Declined, Profile Submitted, Interview, Offer, Hired, On Billing and more." loading="lazy" width="360" height="1479" />
+              <figcaption>Filter — bid type + the full bid-status lifecycle</figcaption>
+            </figure>
+          </div>
+
+          <div class="sg3-evo">
+            <figure class="v1 reveal">
+              <span class="lab">V1</span>
+              <img src="../assets/img/skillgigs/chat-v1.png" alt="V1 received-bid chat — a promotional job card with Interested / Not Interested; facility name redacted." loading="lazy" width="720" height="1500" />
+              <figcaption>Received bid — a promotional job card</figcaption>
+            </figure>
+            <figure class="v2 reveal">
+              <span class="lab">V2</span>
+              <img src="../assets/img/skillgigs/chat-v2.png" alt="V2 received-bid chat — a structured bid card with bid rate, ideal start date, contract length and Decline / Accept actions." loading="lazy" width="720" height="1354" />
+              <figcaption>Received bid — a structured decision card</figcaption>
+            </figure>
+          </div>
+
+          <p class="sg3-insight" style="font-size:clamp(1.15rem,2vw,1.5rem)">The jump from <em>All / Unread</em> to a full lifecycle filter is the real story: V2 treats a bid as a <b>process to track</b>, not just a message to read.</p>
         </div>
       </div>
     </section>
