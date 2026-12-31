@@ -192,6 +192,19 @@
     .sg3-links a:hover{ color:var(--accent); }
     .sg3-links .meta{ font:500 .78rem 'Inter'; color:var(--soft); white-space:nowrap; }
 
+    /* hero press mention */
+    .sg3-press{ display:inline-flex; align-items:center; gap:.6rem; margin-top:1.8rem; padding:.45rem .95rem .45rem .5rem; border:1px solid var(--line); border-radius:999px; background:#fff; text-decoration:none; font:500 .82rem/1.2 'Inter'; color:var(--ink2); transition:border-color .2s,color .2s; }
+    .sg3-press:hover{ border-color:var(--accent); color:var(--accent); }
+    .sg3-press .k{ font:600 .58rem/1 'Inter'; letter-spacing:.14em; text-transform:uppercase; color:#fff; background:var(--accent); padding:.45em .65em; border-radius:999px; }
+    .sg3-press .src{ color:var(--soft); }
+
+    /* centered section variant */
+    .sg3 .is-center{ text-align:center; }
+    .sg3 .is-center .ey{ justify-content:center; }
+    .sg3 .is-center .h{ margin-left:auto; margin-right:auto; }
+    .sg3 .is-center .sg3-links{ max-width:580px; margin-left:auto; margin-right:auto; }
+    .sg3 .is-center .sg3-links a{ justify-content:center; gap:.6rem; }
+
     .sg3-pager{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:clamp(2.5rem,6vw,4rem) 0; border-top:1px solid var(--line); font:600 .82rem 'Inter'; }
     .sg3-pager a{ color:var(--ink); text-decoration:none; } .sg3-pager a:hover{ color:var(--accent); }
   </style>
@@ -235,6 +248,10 @@
         <p class="sg3-crumb">Work / SkillGigs</p>
         <h1>Redesigning the bidding and messaging experience for a two-sided talent marketplace.</h1>
         <p class="sub">How I led the messaging experience redesign for SkillGigs — connecting bid tracking, conversations and notifications across healthcare and IT hiring workflows.</p>
+        <a class="sg3-press" href="https://www.prnewswire.com/news-releases/skillgigs-inc-debuts-new-platform-experience-for-talent-marketplace-users-301769284.html" target="_blank" rel="noopener">
+          <span class="k">In the press</span>
+          <span>“SkillGigs Debuts New Platform Experience” <span class="src">· PR Newswire, 2023 ↗</span></span>
+        </a>
         <div class="sg3-facts">
           <div><div class="k">Role</div><div class="v">Lead UI/UX Designer</div></div>
           <div><div class="k">Scope</div><div class="v">Messaging &amp; bidding module</div></div>
@@ -742,7 +759,7 @@
 
     <!-- ============ EXPLORE & PRESS ============ -->
     <section class="block" id="explore">
-      <div class="wrap wrap--narrow">
+      <div class="wrap wrap--narrow is-center">
         <p class="ey"><span>—</span><b>Explore &amp; press</b></p>
         <h2 class="h">See it live.</h2>
         <p style="margin-top:1.2rem">SkillGigs' re-engineered platform experience launched publicly in 2023 — the messaging module shipped as part of that release. It's live today.</p>
