@@ -79,6 +79,17 @@
     .sg3-pair img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; box-shadow:0 24px 50px -36px rgba(20,20,20,.4); }
     .sg3-pair figcaption{ margin-top:.6rem; font:500 .8rem/1.4 'Inter'; color:var(--soft); }
     .sg3-cap{ margin-top:1.2rem; font:500 .85rem/1.5 'Inter'; color:var(--mut); text-align:center; }
+    /* image placeholders (real screenshots to be dropped in) */
+    .sg3-ph{ display:flex; align-items:center; justify-content:center; text-align:center; border:1.5px dashed #cdbfae; border-radius:14px; background:repeating-linear-gradient(45deg,#fbfaf7,#fbfaf7 9px,#f4f0e9 9px,#f4f0e9 18px); color:var(--soft); font:500 .78rem/1.5 'Inter'; padding:1.3rem; min-height:180px; }
+    .sg3-ph .in{ max-width:30ch; }
+    .sg3-ph .ic{ display:block; font-size:1.2rem; margin-bottom:.45rem; opacity:.55; }
+    .sg3-phfig{ margin:clamp(1.9rem,4vw,2.5rem) 0 0; }
+    .sg3-phfig figcaption{ margin-top:.7rem; font:500 .8rem/1.5 'Inter'; color:var(--soft); max-width:70ch; }
+    .sg3-shots{ display:grid; grid-template-columns:1fr; gap:1.4rem; margin-top:clamp(1.9rem,4vw,2.5rem); }
+    @media(min-width:640px){ .sg3-shots{ grid-template-columns:repeat(3,1fr); } }
+    .sg3-shots figure{ margin:0; }
+    .sg3-shots .sg3-ph{ aspect-ratio:9/16; min-height:0; }
+    .sg3-shots figcaption{ margin-top:.55rem; text-align:center; font:500 .76rem/1.4 'Inter'; color:var(--soft); }
 
     /* split problem */
     .sg3-split{ display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:2.2rem; }
@@ -331,6 +342,10 @@
               <li><span class="n">03</span><p>Conversations went quiet after a bid was sent, because neither side got clear status feedback.</p></li>
             </ul>
             <p>Each one pointed at the same root cause: messaging had no real sense of where a bid <em>stood</em>. Each became something the redesign had to fix. Make status visible, lead the card with the offer, and give the thread a proper status model.</p>
+            <figure class="sg3-phfig">
+              <div class="sg3-ph"><span class="in"><span class="ic">▦</span>Image placeholder: Inspectlet heatmap / session-recording still showing where bids stalled or were abandoned</span></div>
+              <figcaption>To add: a heatmap or recording still that backs the behaviours above.</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -364,6 +379,10 @@
                 <p>After development and testing, I ran UAT on the module myself, walking the shipped flows and screens against the designs to confirm the UI, states and interactions matched what I'd specified before it reached users.</p>
               </li>
             </ul>
+            <figure class="sg3-phfig">
+              <div class="sg3-ph"><span class="in"><span class="ic">▤</span>Image placeholder: option variations from a pushback, or the reworked bid-status model (the Stages panel)</span></div>
+              <figcaption>To add: a wireframe or the Stages panel that shows the status model I reworked.</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -421,6 +440,20 @@
             <div><h4>File sharing</h4><p>Share documents and portfolios inside the thread, where the decision is being made.</p></div>
             <div><h4>Rate from the thread</h4><p>When a contract closes, the candidate rates the employer inside the same conversation, so the whole engagement lives in one place.</p></div>
           </div>
+          <div class="sg3-shots">
+            <figure>
+              <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: push / in-app / email notifications</span></div>
+              <figcaption>Notifications across channels.</figcaption>
+            </figure>
+            <figure>
+              <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: bid actions taken from the email itself</span></div>
+              <figcaption>Respond to a bid from the email.</figcaption>
+            </figure>
+            <figure>
+              <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: rate-the-employer card in the thread</span></div>
+              <figcaption>Rating closes the loop in-thread.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -450,6 +483,10 @@
           </div>
           <p class="exits"><strong>Branches &amp; exits:</strong> a bid can be Declined or Rejected at any stage, an interview can be Rescheduled, and placed bids can be Edited or Retracted while still New. When a contract ends at Off Billing, the thread closes the loop with an employer rating.</p>
         </div>
+        <figure class="sg3-phfig">
+          <div class="sg3-ph"><span class="in"><span class="ic">▥</span>Image placeholder: the in-product Stages panel (New Bid → In Review → Hired → Off Billing)</span></div>
+          <figcaption>To add: the real Stages panel that the V2 filter slices by.</figcaption>
+        </figure>
 
         <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin:clamp(2.4rem,5vw,3.2rem) 0 .5rem">Designing for the unhappy path</h3>
         <p style="max-width:66ch">Because messaging drives hiring status directly, I mapped the failure states alongside the main flow:</p>
@@ -460,6 +497,20 @@
           <li><p class="t">File upload limits</p><p>Unsupported file types or oversized attachments trigger an inline error in the composer without wiping the draft message.</p></li>
           <li><p class="t">Accessibility (US standards)</p><p>Built to US web accessibility standards (WCAG 2.1 AA / ADA): sufficient text and button contrast, visible keyboard focus on action buttons, and bid status shown by label, not colour alone, so states stay readable for screen readers.</p></li>
         </ul>
+        <div class="sg3-shots">
+          <figure>
+            <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: bid-decline validation (required reason)</span></div>
+            <figcaption>Decline validation.</figcaption>
+          </figure>
+          <figure>
+            <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: file-upload inline error (unsupported / oversized)</span></div>
+            <figcaption>Upload error state.</figcaption>
+          </figure>
+          <figure>
+            <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: empty / filtered state with reset</span></div>
+            <figcaption>Empty &amp; filtered state.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -499,7 +550,7 @@
       <div class="wrap wrap--narrow is-center">
         <p class="ey"><span>·</span><b>Explore &amp; press</b></p>
         <h2 class="h">See it live.</h2>
-        <p style="margin-top:1.1rem">SkillGigs' re-engineered platform launched publicly in 2023. The messaging module shipped as part of that release, and it's live today.</p>
+        <p style="margin-top:1.1rem">The entire SkillGigs platform was revamped, and that relaunch is what the press covered when it went public in 2023. The messaging and bidding module shipped as part of it, and it's live today.</p>
         <ul class="sg3-links">
           <li><a href="https://skillgigs.com/" target="_blank" rel="noopener">Explore the live platform<span class="meta">skillgigs.com ↗</span></a></li>
           <li><a href="https://app.skillgigs.com/talent/joinus?utm_source=website&amp;utm_medium=join-us-header-btn&amp;utm_campaign=skillgigs-website-header" target="_blank" rel="noopener">Try the talent app<span class="meta">app.skillgigs.com ↗</span></a></li>
