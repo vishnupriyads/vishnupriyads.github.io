@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkillGigs — Messaging & Bidding Redesign · Vishnupriya Dhamotharan</title>
+  <meta name="description" content="Senior product design case study: rebuilding SkillGigs messaging from a flat chat into the workspace where a hire happens — bid status, the V1→V2 bid card, and the full bid lifecycle across a two-sided talent marketplace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <style>
+    .sg3{
+      --bg:#FAF9F6; --ink:#141414; --ink2:#3a3833; --mut:#6b6862; --soft:#9a958c;
+      --line:#E3DFD6; --line2:#EFECE4; --accent:#8A3D2E; --green:#118936; --blue:#4054B2;
+      background:var(--bg); color:var(--ink);
+    }
+    .sg3 .site-header{ position:static; }
+    .sg3 main{ scroll-behavior:smooth; }
+    .sg3 .wrap{ max-width:1120px; margin:0 auto; padding:0 clamp(1.25rem,5vw,3.5rem); }
+    .sg3 .wrap--narrow{ max-width:760px; }
+
+    .sg3-subnav{ position:sticky; top:0; z-index:40; background:rgba(250,249,246,.86); backdrop-filter:saturate(1.2) blur(10px); border-bottom:1px solid var(--line); }
+    .sg3-subnav .wrap{ display:flex; align-items:center; gap:1.6rem; height:52px; overflow-x:auto; scrollbar-width:none; }
+    .sg3-subnav .wrap::-webkit-scrollbar{ display:none; }
+    .sg3-subnav a{ flex:none; font:600 .72rem/1 'Inter'; letter-spacing:.07em; text-transform:uppercase; color:var(--soft); text-decoration:none; white-space:nowrap; transition:color .2s; }
+    .sg3-subnav a:hover,.sg3-subnav a.is-active{ color:var(--accent); }
+    .sg3-subnav .idx{ color:var(--accent); font-family:'Fraunces',serif; margin-right:.35rem; }
+
+    .sg3 section[id]{ scroll-margin-top:64px; }
+    .sg3 .block{ padding:clamp(3.2rem,7vw,6rem) 0; border-top:1px solid var(--line2); }
+
+    .sg3 .ey{ font:600 .72rem/1 'Inter'; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:.7rem; margin:0 0 1.4rem; }
+    .sg3 .ey b{ font-weight:600; color:var(--soft); }
+    .sg3 h2.h{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(1.6rem,3.3vw,2.2rem); line-height:1.16; letter-spacing:-0.01em; margin:0; max-width:22ch; }
+    .sg3 .lead{ font:400 clamp(1.02rem,1.5vw,1.16rem)/1.6 'Inter'; color:var(--ink2); max-width:60ch; margin:1.3rem 0 0; }
+    .sg3 p{ font-family:'Inter',sans-serif; line-height:1.6; color:var(--ink2); font-size:1rem; }
+    .sg3 .body > p{ max-width:66ch; }
+    .sg3 strong{ color:var(--ink); font-weight:600; }
+    .sg3 em{ font-style:italic; color:var(--mut); }
+    .sg3 code{ font-family:ui-monospace,Menlo,monospace; font-size:.86em; background:#efece4; padding:.08em .4em; border-radius:4px; }
+
+    .sg3 .cols{ display:grid; grid-template-columns:1fr; gap:clamp(1.5rem,4vw,3.2rem); }
+    @media(min-width:880px){ .sg3 .cols{ grid-template-columns:5fr 7fr; align-items:start; } .sg3 .cols .head{ position:sticky; top:84px; } }
+    .sg3 .cols .body > p:first-child{ margin-top:0; }
+
+    /* hero */
+    .sg3-hero{ padding:clamp(2.5rem,6vw,5rem) 0 clamp(1.5rem,4vw,2.5rem); }
+    .sg3-crumb{ font:600 .72rem/1 'Inter'; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); margin:0 0 1.5rem; }
+    .sg3-hero h1{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(2.2rem,5.8vw,4rem); line-height:1.04; letter-spacing:-0.02em; margin:0; max-width:18ch; }
+    .sg3-hero .sub{ font:400 clamp(1.05rem,1.6vw,1.24rem)/1.55 'Inter'; color:var(--ink2); max-width:58ch; margin:1.7rem 0 0; }
+    .sg3-facts{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem 2rem; margin-top:clamp(2rem,5vw,3rem); padding-top:clamp(2rem,5vw,3rem); border-top:1px solid var(--line); }
+    @media(min-width:760px){ .sg3-facts{ grid-template-columns:repeat(5,1fr); } }
+    .sg3-facts .k{ font:600 .64rem/1 'Inter'; letter-spacing:.13em; text-transform:uppercase; color:var(--soft); margin-bottom:.5rem; }
+    .sg3-facts .v{ font:500 .9rem/1.45 'Inter'; color:var(--ink); }
+
+    .sg3-press{ display:inline-flex; align-items:center; gap:.6rem; margin-top:1.8rem; padding:.45rem .95rem .45rem .5rem; border:1px solid var(--line); border-radius:999px; background:#fff; text-decoration:none; font:500 .82rem/1.2 'Inter'; color:var(--ink2); transition:border-color .2s,color .2s; }
+    .sg3-press:hover{ border-color:var(--accent); color:var(--accent); }
+    .sg3-press .k{ font:600 .58rem/1 'Inter'; letter-spacing:.13em; text-transform:uppercase; color:#fff; background:var(--accent); padding:.45em .65em; border-radius:999px; }
+    .sg3-press .src{ color:var(--soft); }
+
+    .sg3-glance{ display:grid; grid-template-columns:1fr; gap:1.6rem 2rem; margin-top:clamp(2.2rem,5vw,3rem); }
+    @media(min-width:760px){ .sg3-glance{ grid-template-columns:repeat(3,1fr); } }
+    .sg3-glance .n{ font-family:'Fraunces',serif; font-weight:400; font-size:clamp(2.2rem,5vw,3rem); color:var(--accent); line-height:1; }
+    .sg3-glance .l{ margin-top:.55rem; font:500 .9rem/1.5 'Inter'; color:var(--mut); max-width:26ch; }
+    .sg3-note{ margin-top:1.5rem; padding:1.05rem 1.3rem; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; font:500 .88rem/1.6 'Inter'; color:var(--ink2); background:#fff; }
+
+    /* before/after + V1/V2 image pairs */
+    .sg3-pair{ display:grid; grid-template-columns:1fr; gap:1.75rem; margin-top:clamp(2rem,5vw,2.8rem); }
+    @media(min-width:600px){ .sg3-pair{ grid-template-columns:1fr 1fr; } }
+    .sg3-pair figure{ margin:0; justify-self:center; max-width:250px; text-align:center; }
+    .sg3-pair .lab{ display:inline-block; font:600 .62rem/1 'Inter'; letter-spacing:.13em; text-transform:uppercase; padding:.4em .72em; border-radius:999px; margin-bottom:.75rem; }
+    .sg3-pair .a .lab{ color:var(--mut); background:#ece7de; }
+    .sg3-pair .b .lab{ color:#fff; background:var(--accent); }
+    .sg3-pair img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; box-shadow:0 24px 50px -36px rgba(20,20,20,.4); }
+    .sg3-pair figcaption{ margin-top:.6rem; font:500 .8rem/1.4 'Inter'; color:var(--soft); }
+    .sg3-cap{ margin-top:1.2rem; font:500 .85rem/1.5 'Inter'; color:var(--mut); text-align:center; }
+
+    /* split problem */
+    .sg3-split{ display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:2.2rem; }
+    @media(min-width:760px){ .sg3-split{ grid-template-columns:1fr 1fr; } }
+    .sg3-side{ border:1px solid var(--line); border-radius:12px; padding:1.5rem 1.6rem; background:#fff; }
+    .sg3-side h3{ font-family:'Fraunces',serif; font-weight:500; font-size:1.05rem; margin:0; display:flex; align-items:center; gap:.6rem; }
+    .sg3-side .pill{ font:600 .58rem/1 'Inter'; letter-spacing:.11em; text-transform:uppercase; padding:.34em .6em; border-radius:999px; }
+    .sg3-side.talent .pill{ color:var(--green); background:rgba(17,137,54,.1); }
+    .sg3-side.employer .pill{ color:var(--blue); background:rgba(64,84,178,.1); }
+    .sg3-side ul{ margin:1rem 0 0; padding:0; list-style:none; }
+    .sg3-side li{ padding:.65rem 0; border-top:1px solid var(--line2); font:400 .93rem/1.5 'Inter'; color:var(--ink2); }
+
+    /* observations */
+    .sg3-obs{ margin:1.6rem 0 0; padding:0; list-style:none; border-top:1px solid var(--line); }
+    .sg3-obs li{ display:grid; grid-template-columns:auto 1fr; gap:1rem; align-items:start; padding:1.05rem 0; border-bottom:1px solid var(--line2); }
+    .sg3-obs .n{ font-family:'Fraunces',serif; color:var(--accent); font-size:1rem; }
+    .sg3-obs p{ margin:0; font:400 1rem/1.55 'Inter'; color:var(--ink2); }
+
+    /* figure (svg diagram) */
+    .sg3-fig{ margin:2.2rem 0 0; }
+    .sg3-fig .frame{ border:1px solid var(--line); border-radius:14px; background:#fff; padding:clamp(1.1rem,4vw,2.2rem); }
+    .sg3-fig figcaption{ margin-top:.9rem; font:500 .8rem/1.5 'Inter'; color:var(--soft); max-width:70ch; }
+    .sg3-legend{ display:flex; flex-wrap:wrap; gap:.7rem 1.5rem; margin:1.2rem 0 0; padding:0; list-style:none; }
+    .sg3-legend li{ display:inline-flex; align-items:center; gap:.5rem; font:500 .84rem 'Inter'; color:var(--ink2); }
+    .sg3-legend i{ width:12px; height:12px; border-radius:3px; }
+
+    /* collaboration steps */
+    .sg3-steps{ margin:1.6rem 0 0; padding:0; list-style:none; }
+    .sg3-steps li{ padding:1.1rem 0; border-top:1px solid var(--line2); }
+    .sg3-steps li:first-child{ border-top:1px solid var(--line); }
+    .sg3-steps h4{ font:600 .9rem 'Inter'; color:var(--ink); margin:0 0 .35rem; }
+    .sg3-steps p{ margin:0; font-size:.96rem; line-height:1.6; color:var(--ink2); max-width:64ch; }
+
+    /* A/B note */
+    .sg3-insight{ margin-top:1.8rem; font-family:'Fraunces',serif; font-weight:400; font-size:clamp(1.2rem,2.2vw,1.6rem); line-height:1.3; letter-spacing:-0.01em; color:var(--ink); max-width:36ch; }
+    .sg3-insight b{ font-weight:400; color:var(--accent); }
+
+    /* supporting features strip */
+    .sg3-strip{ display:grid; grid-template-columns:1fr; gap:0; margin-top:1.8rem; border-top:1px solid var(--line); }
+    @media(min-width:640px){ .sg3-strip{ grid-template-columns:1fr 1fr; column-gap:2.5rem; } }
+    .sg3-strip div{ padding:1rem 0 .9rem; border-bottom:1px solid var(--line2); }
+    .sg3-strip h4{ font:600 .88rem 'Inter'; margin:0 0 .25rem; color:var(--ink); }
+    .sg3-strip p{ margin:0; font-size:.92rem; color:var(--ink2); line-height:1.55; }
+
+    /* lifecycle */
+    .sg3-life{ margin-top:2rem; border:1px solid var(--line); border-radius:14px; background:#fff; padding:clamp(1.3rem,4vw,2rem); }
+    .sg3-life .entry{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .7rem; margin-bottom:1.5rem; }
+    .sg3-life .chip{ font:600 .74rem/1 'Inter'; padding:.55em .9em; border-radius:999px; }
+    .sg3-life .chip.placed{ color:var(--accent); border:1.5px solid var(--accent); }
+    .sg3-life .chip.received{ color:var(--ink); border:1.5px solid var(--ink); }
+    .sg3-life .entry .merge{ font:500 .82rem 'Inter'; color:var(--mut); }
+    .sg3-life .spine{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .4rem; }
+    .sg3-life .st{ display:inline-flex; align-items:baseline; gap:.45rem; font:600 .82rem/1.1 'Inter'; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:.55em .75em; }
+    .sg3-life .st .n{ font-family:'Fraunces',serif; font-weight:400; color:var(--accent); font-size:.8rem; }
+    .sg3-life .arr{ color:var(--soft); font-size:.85rem; }
+    .sg3-life .exits{ margin:1.5rem 0 0; padding-top:1.1rem; border-top:1px solid var(--line2); font:500 .86rem/1.55 'Inter'; color:var(--mut); }
+    .sg3-life .exits strong{ color:var(--ink); }
+
+    /* edge cases */
+    .sg3-edge{ margin-top:2rem; border:1px solid var(--line); border-radius:14px; background:#fff; overflow:hidden; list-style:none; padding:0; }
+    .sg3-edge li{ padding:1.1rem 1.4rem; border-bottom:1px solid var(--line2); }
+    .sg3-edge li:last-child{ border-bottom:0; }
+    .sg3-edge .t{ font:600 .84rem 'Inter'; color:var(--ink); margin:0 0 .25rem; }
+    .sg3-edge p{ margin:0; font:400 .93rem/1.55 'Inter'; color:var(--ink2); max-width:none; }
+
+    /* reflection */
+    .sg3-reflect{ margin:1.8rem 0 0; padding:0; list-style:none; }
+    .sg3-reflect li{ padding:1.2rem 0; border-top:1px solid var(--line2); }
+    .sg3-reflect li:first-child{ border-top:1px solid var(--line); }
+    .sg3-reflect p{ margin:0; font:400 1.02rem/1.6 'Inter'; color:var(--ink); max-width:66ch; }
+    .sg3-reflect b{ color:var(--ink); }
+
+    /* enhancements */
+    .sg3-enh{ margin-top:1.8rem; }
+    .sg3-enh h4{ font:600 .7rem/1 'Inter'; letter-spacing:.13em; text-transform:uppercase; color:var(--soft); margin:0 0 1rem; }
+    .sg3-enh ul{ margin:0; padding:0; list-style:none; display:grid; grid-template-columns:1fr; }
+    @media(min-width:680px){ .sg3-enh ul{ grid-template-columns:1fr 1fr; column-gap:2rem; } }
+    .sg3-enh li{ padding:.72rem 0; border-top:1px solid var(--line2); font:400 .94rem/1.5 'Inter'; color:var(--ink2); }
+
+    /* explore links */
+    .sg3-links{ margin:1.8rem 0 0; padding:0; list-style:none; }
+    .sg3-links li{ border-bottom:1px solid var(--line); }
+    .sg3-links li:first-child{ border-top:1px solid var(--line); }
+    .sg3-links a{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding:1rem .2rem; color:var(--ink); text-decoration:none; font:600 .98rem/1.4 'Inter'; transition:color .2s; }
+    .sg3-links a:hover{ color:var(--accent); }
+    .sg3-links .meta{ font:500 .78rem 'Inter'; color:var(--soft); white-space:nowrap; }
+    .sg3 .is-center{ text-align:center; }
+    .sg3 .is-center .ey{ justify-content:center; }
+    .sg3 .is-center .h{ margin-left:auto; margin-right:auto; }
+    .sg3 .is-center .sg3-links{ max-width:580px; margin-left:auto; margin-right:auto; }
+    .sg3 .is-center .sg3-links a{ justify-content:center; gap:.6rem; }
+
+    .sg3-pager{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:clamp(2.5rem,6vw,4rem) 0; border-top:1px solid var(--line); font:600 .82rem 'Inter'; }
+    .sg3-pager a{ color:var(--ink); text-decoration:none; } .sg3-pager a:hover{ color:var(--accent); }
+  </style>
+</head>
+<body class="sg3">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">Vishnupriya<span>.</span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="nav-links" id="menu">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html#experience">Experience</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="sg3-subnav" aria-label="Case study sections">
+    <div class="wrap">
+      <a href="#context"><span class="idx">01</span>Context</a>
+      <a href="#discovery"><span class="idx">02</span>Discovery</a>
+      <a href="#ownership"><span class="idx">03</span>Ownership</a>
+      <a href="#redesign"><span class="idx">04</span>Redesign</a>
+      <a href="#lifecycle"><span class="idx">05</span>Lifecycle &amp; edge cases</a>
+      <a href="#outcomes"><span class="idx">06</span>Outcomes</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="sg3-hero" id="top">
+      <div class="wrap">
+        <p class="sg3-crumb">Work / SkillGigs</p>
+        <h1>Redesigning the bidding and messaging experience for a two-sided talent marketplace.</h1>
+        <p class="sub">I rebuilt SkillGigs messaging from a flat chat into the workspace where a hire actually happens — the surface that ties bid status, conversation and next steps together across healthcare and IT hiring.</p>
+        <a class="sg3-press" href="https://www.prnewswire.com/news-releases/skillgigs-inc-debuts-new-platform-experience-for-talent-marketplace-users-301769284.html" target="_blank" rel="noopener">
+          <span class="k">In the press</span>
+          <span>“SkillGigs Debuts New Platform Experience” <span class="src">· PR Newswire, 2023 ↗</span></span>
+        </a>
+        <div class="sg3-facts">
+          <div><div class="k">Role</div><div class="v">Lead UI/UX Designer</div></div>
+          <div><div class="k">Scope</div><div class="v">Messaging &amp; bidding module (solo)</div></div>
+          <div><div class="k">Timeline</div><div class="v">~3 months</div></div>
+          <div><div class="k">Team</div><div class="v">4 designers on parallel modules</div></div>
+          <div><div class="k">Platform</div><div class="v">Responsive web · talent &amp; employer</div></div>
+        </div>
+
+        <div class="sg3-glance">
+          <div><div class="n">End-to-end</div><div class="l">Bidding &amp; messaging redesigned across both sides of the marketplace</div></div>
+          <div><div class="n">40+</div><div class="l">Partner job postings ran on the redesigned flow</div></div>
+          <div><div class="n">~1 / 3</div><div class="l">Of those converted to hires — reported by the team</div></div>
+        </div>
+        <div class="sg3-note">The partner and hiring figures were reported by the SkillGigs team after launch — directional indicators of reach, not a controlled measurement of the redesign.</div>
+
+        <!-- Before / After as the hero visual -->
+        <div class="sg3-pair">
+          <figure class="a">
+            <span class="lab">Before</span>
+            <img src="../assets/img/skillgigs/before-inbox.png" alt="SkillGigs old messaging inbox — a flat list of received messages with Bid Accepted labels and no status control; candidate names redacted." loading="lazy" width="720" height="1750" />
+            <figcaption>A flat chat — you could read messages, but not act on a bid.</figcaption>
+          </figure>
+          <figure class="b">
+            <span class="lab">After</span>
+            <img src="../assets/img/skillgigs/after-bid-actions.png" alt="Redesigned SkillGigs received-bid thread — inline Decline and Accept actions and an in-thread Accepted status confirmation card; name redacted." loading="lazy" width="720" height="1474" />
+            <figcaption>A workspace — status, actions and the hire all live in the thread.</figcaption>
+          </figure>
+        </div>
+        <p class="sg3-cap">The core move: messaging stopped being a place to talk about the hire and became the place to complete it.</p>
+      </div>
+    </section>
+
+    <!-- 01 CONTEXT & PROBLEM -->
+    <section class="block" id="context">
+      <div class="wrap">
+        <div class="cols">
+          <div class="head">
+            <p class="ey"><span>01</span><b>Context &amp; problem</b></p>
+            <h2 class="h">When the conversation became the weakest part of hiring.</h2>
+          </div>
+          <div class="body">
+            <p>SkillGigs is an AI-driven talent marketplace for healthcare and IT, where employers and professionals connect through bids rather than static applications. An employer bids on a professional; the two negotiate, talk, and move toward a contract — all inside the product.</p>
+            <p>The old messaging was a flat chat. It was fine for talking and useless for doing: a bid's status was invisible, conversations scattered, updates arrived late, and a decline came with no feedback. Both sides lost the thread, and good matches quietly stalled. Messaging wasn't a support feature bolted onto the side — it was the surface where the marketplace's core transaction, a hire, was won or lost.</p>
+            <div class="sg3-split">
+              <div class="sg3-side talent">
+                <h3><span class="pill">Talent</span></h3>
+                <ul>
+                  <li>Couldn't track where a bid stood.</li>
+                  <li>Struggled to find important conversations.</li>
+                  <li>Got delayed or missed updates.</li>
+                  <li>Had no feedback when a bid was declined.</li>
+                </ul>
+              </div>
+              <div class="sg3-side employer">
+                <h3><span class="pill">Employer</span></h3>
+                <ul>
+                  <li>Hard to manage conversations across candidates.</li>
+                  <li>Little visibility into bid responses.</li>
+                  <li>Difficult to coordinate hiring conversations.</li>
+                  <li>No signal when talent withdrew.</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="sg3-fig">
+              <div class="frame">
+                <svg viewBox="0 0 760 150" width="100%" height="100%" role="img" aria-label="Context diagram: Employer and Talent connect through a Bid, which flows into Messaging, where the conversation runs in both directions between the two sides.">
+                  <defs>
+                    <style>
+                      .cx-box{fill:#F6F4EE;stroke:#E3DFD6;stroke-width:1.4;}
+                      .cx-msg{fill:#F6EAE6;stroke:#8A3D2E;stroke-width:1.6;}
+                      .cx-t{font:600 14px Inter,sans-serif;fill:#141414;}
+                      .cx-tm{font:600 14px Inter,sans-serif;fill:#8A3D2E;}
+                      .cx-s{font:500 10px Inter,sans-serif;fill:#6b6862;}
+                      .cx-line{stroke:#C9B6AE;stroke-width:1.8;fill:none;}
+                    </style>
+                    <marker id="cxA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#C9B6AE"/></marker>
+                  </defs>
+                  <rect class="cx-box" x="20" y="45" width="140" height="60" rx="12"/><text class="cx-t" x="52" y="79">Employer</text>
+                  <rect class="cx-box" x="215" y="45" width="120" height="60" rx="12"/><text class="cx-t" x="252" y="79">Bid</text>
+                  <rect class="cx-msg" x="390" y="38" width="155" height="74" rx="12"/><text class="cx-tm" x="420" y="72">Messaging</text><text class="cx-s" x="420" y="90">status · chat · next step</text>
+                  <rect class="cx-box" x="600" y="45" width="140" height="60" rx="12"/><text class="cx-t" x="648" y="79">Talent</text>
+                  <path class="cx-line" d="M160 75 L213 75" marker-end="url(#cxA)"/>
+                  <path class="cx-line" d="M335 75 L388 75" marker-end="url(#cxA)"/>
+                  <path class="cx-line" d="M545 66 L598 66" marker-end="url(#cxA)"/>
+                  <path class="cx-line" d="M598 90 L547 90" marker-end="url(#cxA)"/>
+                </svg>
+              </div>
+              <figcaption>Employer → Bid → Messaging ↔ Talent. The bid opens the relationship; messaging is where it's negotiated and closed.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 DISCOVERY -->
+    <section class="block" id="discovery">
+      <div class="wrap">
+        <div class="cols">
+          <div class="head">
+            <p class="ey"><span>02</span><b>Discovery</b></p>
+            <h2 class="h">What I saw in the live product.</h2>
+          </div>
+          <div class="body">
+            <p>Rather than guess, I studied how people already used the product — watching real sessions through Inspectlet recordings and heatmaps. This wasn't a formal study with a defined sample; it was qualitative observation of where people struggled. Three patterns stood out, and they set the priorities for the redesign.</p>
+            <ul class="sg3-obs">
+              <li><span class="n">01</span><p>Users repeatedly scrolled past chat messages trying to find where to update a bid's status.</p></li>
+              <li><span class="n">02</span><p>Candidates paused longest on received bids that opened with generic job copy instead of the pay and start-date terms.</p></li>
+              <li><span class="n">03</span><p>Conversations went quiet after a bid was sent, because neither side got clear status feedback.</p></li>
+            </ul>
+            <p>Each one pointed at the same root cause — messaging had no real sense of where a bid <em>stood</em> — and each became something the redesign had to fix: make status visible, lead the card with the offer, and give the thread a proper status model.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 OWNERSHIP & COLLABORATION -->
+    <section class="block" id="ownership">
+      <div class="wrap">
+        <div class="cols">
+          <div class="head">
+            <p class="ey"><span>03</span><b>Ownership &amp; collaboration</b></p>
+            <h2 class="h">What I owned, and how I worked.</h2>
+          </div>
+          <div class="body">
+            <p>SkillGigs was going through a full platform redesign. I owned the messaging and bidding module solo — from initial flow mapping through final QA, across both the talent and employer views. The rest of the team worked on the other modules, prototyping and the surrounding hiring workflows, so part of my job was making sure messaging connected cleanly with what they were building.</p>
+            <ul class="sg3-steps">
+              <li>
+                <h4>Walkthroughs before locking any UI</h4>
+                <p>For every major flow, I walked the PM, CEO, product owners, dev lead and QA through the wireframes before committing to a direction.</p>
+              </li>
+              <li>
+                <h4>Handling pushback with options, not opinions</h4>
+                <p>When someone pushed back on a layout or flow, I didn't just note it — I came back with two or three variations and walked them through which one reduced friction, which one added steps, and why.</p>
+              </li>
+              <li>
+                <h4>Solving the real constraint early: a missing status model</h4>
+                <p>The biggest gap in the old version was that bids had no proper status — it was just a flat thread. Working with the dev lead and QA, we surfaced how bid states would need to sync across modules, and I reworked the status model (New → Accepted → Profile Submitted → Interview → Offer → Credentialing → Hired → On Billing) so engineering could map each transition cleanly without breaking the existing workflow.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 THE REDESIGN -->
+    <section class="block" id="redesign">
+      <div class="wrap">
+        <p class="ey"><span>04</span><b>The redesign</b></p>
+        <h2 class="h">V1 → V2: leading with the bid, not the job ad.</h2>
+        <p class="lead">The redesign shipped, and then it got sharper. The clearest change was the received-bid card — validated with a candidate A/B test — alongside a filter rebuilt around the real bid lifecycle.</p>
+
+        <div style="margin-top:clamp(2.2rem,5vw,3rem)">
+          <p style="max-width:66ch">In V1, a received-bid thread opened with the full job description — pay package, city, facility — and asked the candidate a vague question: <em>“are you interested in this job?”</em> with Interested / Not Interested buttons. People had to read an ad before they knew what was actually on the table.</p>
+          <p style="max-width:66ch">In V2, I flipped the hierarchy. The card leads with the bid terms — rate, ideal start date, contract length and cover letter — paired with direct Decline / Accept actions. The job details aren't gone; they stay one tap away via a pinned job-title link under the header.</p>
+          <div class="sg3-pair">
+            <figure class="a">
+              <span class="lab">V1</span>
+              <img src="../assets/img/skillgigs/chat-v1.png" alt="V1 received-bid chat — leads with job details (pay package, city, facility) and asks the candidate to respond to the job with Interested / Not Interested; facility name redacted." loading="lazy" width="720" height="1500" />
+              <figcaption>Opens with the job ad — respond to the job.</figcaption>
+            </figure>
+            <figure class="b">
+              <span class="lab">V2</span>
+              <img src="../assets/img/skillgigs/chat-v2.png" alt="V2 received-bid chat — leads with the bid details (bid rate, ideal start date, contract length, cover letter) so the candidate responds to the bid directly with Decline / Accept; job details via a pinned job-title link under the header." loading="lazy" width="720" height="1354" />
+              <figcaption>Opens with the bid — respond to the offer; job details one tap away.</figcaption>
+            </figure>
+          </div>
+          <div class="sg3-note"><strong>How I decided:</strong> I A/B tested V1 against V2 with candidates and let the results choose the direction. V2 won and shipped — candidates responded directly to the actual offer instead of scrolling through job copy.</div>
+        </div>
+
+        <div style="margin-top:clamp(2.6rem,6vw,4rem)">
+          <p style="max-width:66ch">The second change was filtering. V1 let you filter only by All or Unread — fine at low volume, but useless for finding where a bid stood. V2 rebuilt the filter around the full bid lifecycle: by bid type (placed / received) and by every status from New through Interview, Offer, Hired and On Billing.</p>
+          <div class="sg3-pair">
+            <figure class="a">
+              <span class="lab">V1</span>
+              <img src="../assets/img/skillgigs/filter-v1.png" alt="SkillGigs V1 conversation filter — only All Conversation and Unread options." loading="lazy" width="720" height="1180" />
+              <figcaption>Filter — only All / Unread.</figcaption>
+            </figure>
+            <figure class="b">
+              <span class="lab">V2</span>
+              <img src="../assets/img/skillgigs/filter-v2.png" alt="SkillGigs V2 filter — filter by bid type (placed / received) and by the full bid-status lifecycle: New, Accepted, Declined, Profile Submitted, Interview, Offer, Hired, On Billing and more." loading="lazy" width="360" height="1479" />
+              <figcaption>Filter — bid type plus the full bid-status lifecycle.</figcaption>
+            </figure>
+          </div>
+          <p class="sg3-insight">Same information, re-centred on the bid: V2 lets people <b>act on where things actually stand</b>.</p>
+        </div>
+
+        <div style="margin-top:clamp(2.6rem,6vw,4rem)">
+          <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:1.2rem;margin:0 0 .4rem">The rest of the system</h3>
+          <p style="max-width:66ch;margin-top:.4rem">A few supporting pieces round out the module. They matter, but they aren't the story:</p>
+          <div class="sg3-strip">
+            <div><h4>Centralised inbox</h4><p>One searchable inbox split into active, completed and archived — so nothing gets lost at scale.</p></div>
+            <div><h4>Search</h4><p>Find a conversation by keyword, name or job title.</p></div>
+            <div><h4>Real-time messaging</h4><p>Typing indicators, read receipts, and push, in-app and email notifications.</p></div>
+            <div><h4>File sharing</h4><p>Share documents and portfolios inside the thread, where the decision is being made.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 LIFECYCLE & EDGE CASES -->
+    <section class="block" id="lifecycle">
+      <div class="wrap">
+        <p class="ey"><span>05</span><b>Bid lifecycle &amp; edge cases</b></p>
+        <h2 class="h">One lifecycle — and what happens when things go wrong.</h2>
+        <p class="lead">Whether a candidate places a bid or receives one, it moves through the same status model. That model is exactly what the V2 filter slices by. Simplified here to the essential path:</p>
+
+        <div class="sg3-life">
+          <div class="entry">
+            <span class="chip placed">Placed bid</span>
+            <span class="chip received">Received bid</span>
+            <span class="merge">→ both enter one lifecycle</span>
+          </div>
+          <div class="spine">
+            <span class="st"><span class="n">01</span>New</span><span class="arr">→</span>
+            <span class="st"><span class="n">02</span>Accepted</span><span class="arr">→</span>
+            <span class="st"><span class="n">03</span>Profile Submitted</span><span class="arr">→</span>
+            <span class="st"><span class="n">04</span>Interview</span><span class="arr">→</span>
+            <span class="st"><span class="n">05</span>Offer</span><span class="arr">→</span>
+            <span class="st"><span class="n">06</span>Credentialing</span><span class="arr">→</span>
+            <span class="st"><span class="n">07</span>Hired</span><span class="arr">→</span>
+            <span class="st"><span class="n">08</span>On Billing</span>
+          </div>
+          <p class="exits"><strong>Branches &amp; exits:</strong> a bid can be Declined or Rejected at any stage, an interview can be Rescheduled, and placed bids can be Edited or Retracted while still New.</p>
+        </div>
+
+        <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin:clamp(2.4rem,5vw,3.2rem) 0 .5rem">Designing for the unhappy path</h3>
+        <p style="max-width:66ch">Because messaging drives hiring status directly, I mapped the failure states alongside the main flow:</p>
+        <ul class="sg3-edge">
+          <li><p class="t">Bid decline validation</p><p>A decline can't be submitted blank. A short reason is required, reinforced with a minimum-character check and an inline note on why the feedback matters.</p></li>
+          <li><p class="t">Stale &amp; simultaneous actions</p><p>If the other side edits, retracts or declines a bid while the thread is open, the inline action buttons update to the current status — so no one acts on an offer that's already gone.</p></li>
+          <li><p class="t">Empty &amp; filtered states</p><p>When a filter (say, Interview or Archived) returns nothing, the inbox shows a clear empty state with a one-tap reset instead of a blank list.</p></li>
+          <li><p class="t">File upload limits</p><p>Unsupported file types or oversized attachments trigger an inline error in the composer without wiping the draft message.</p></li>
+          <li><p class="t">Accessibility (US standards)</p><p>Built to US web accessibility standards (WCAG 2.1 AA / ADA): sufficient text and button contrast, visible keyboard focus on action buttons, and bid status shown by label — not colour alone — so states stay readable for screen readers.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 OUTCOMES & REFLECTION -->
+    <section class="block" id="outcomes">
+      <div class="wrap">
+        <div class="cols">
+          <div class="head">
+            <p class="ey"><span>06</span><b>Outcomes &amp; what I'd do differently</b></p>
+            <h2 class="h">Where it landed — and what I'd measure next.</h2>
+          </div>
+          <div class="body">
+            <p>The redesign shipped end to end across both sides of the marketplace. A lead partner ran 40+ job postings on the new flow, and roughly a third converted to hires — figures the SkillGigs team reported after launch, so I read them as directional reach, not as impact the redesign independently caused. Stakeholder feedback then drove a second wave of enhancements.</p>
+            <div class="sg3-enh">
+              <h4>Shipped after launch</h4>
+              <ul>
+                <li>Admin-to-talent messaging.</li>
+                <li>Session scheduling.</li>
+                <li>Minimum-character validation on bid declines.</li>
+                <li>Automated nudges for profile completion and pending activity.</li>
+              </ul>
+            </div>
+
+            <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin:clamp(2rem,4vw,2.6rem) 0 .3rem">What I'd take into the next one</h3>
+            <ul class="sg3-reflect">
+              <li><p>Rebuilding the status model mattered more than restyling the chat. Once New through On Billing lived cleanly inside the thread, most of the confusion disappeared — even before the secondary features landed.</p></li>
+              <li><p>Walking through edge cases with dev and QA early saved rework. Catching the status-sync constraints in the first reviews stopped us designing flows the platform couldn't reliably support.</p></li>
+              <li><p>What I'd track next, with proper instrumentation: time to first response on a received bid, decline completion rate after the minimum-character prompt, and how often people filter by bid status versus keyword search.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE & PRESS -->
+    <section class="block" id="explore">
+      <div class="wrap wrap--narrow is-center">
+        <p class="ey"><span>—</span><b>Explore &amp; press</b></p>
+        <h2 class="h">See it live.</h2>
+        <p style="margin-top:1.1rem">SkillGigs' re-engineered platform launched publicly in 2023 — the messaging module shipped as part of that release, and it's live today.</p>
+        <ul class="sg3-links">
+          <li><a href="https://skillgigs.com/" target="_blank" rel="noopener">Explore the live platform<span class="meta">skillgigs.com ↗</span></a></li>
+          <li><a href="https://app.skillgigs.com/talent/joinus?utm_source=website&amp;utm_medium=join-us-header-btn&amp;utm_campaign=skillgigs-website-header" target="_blank" rel="noopener">Try the talent app<span class="meta">app.skillgigs.com ↗</span></a></li>
+          <li><a href="https://www.prnewswire.com/news-releases/skillgigs-inc-debuts-new-platform-experience-for-talent-marketplace-users-301769284.html" target="_blank" rel="noopener">“SkillGigs Debuts New Platform Experience”<span class="meta">PR Newswire · Mar 2023 ↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="sg3-pager">
+        <a href="../index.html#work">← All projects</a>
+        <a href="kwalee-2-2.html">Next: Kwalee — Creative Manager →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span class="copy">© <span data-year>2026</span> Vishnupriya Dhamotharan</span>
+      <ul class="footer-links">
+        <li><a href="../index.html#work">Works</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="mailto:dsvishnu9198@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    (function(){
+      var links = Array.prototype.slice.call(document.querySelectorAll('.sg3-subnav a'));
+      var map = {};
+      links.forEach(function(a){ var id=a.getAttribute('href').slice(1); var s=document.getElementById(id); if(s) map[id]=a; });
+      if(!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ links.forEach(function(l){ l.classList.remove('is-active'); }); var a=map[e.target.id]; if(a) a.classList.add('is-active'); }
+        });
+      }, { rootMargin:'-45% 0px -50% 0px' });
+      Object.keys(map).forEach(function(id){ io.observe(document.getElementById(id)); });
+    })();
+  </script>
+</body>
+</html>
