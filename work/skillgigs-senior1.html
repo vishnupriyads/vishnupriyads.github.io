@@ -90,6 +90,10 @@
     .sg3-shots figure{ margin:0; }
     .sg3-shots .sg3-ph{ aspect-ratio:9/16; min-height:0; }
     .sg3-shots figcaption{ margin-top:.55rem; text-align:center; font:500 .76rem/1.4 'Inter'; color:var(--soft); }
+    /* role + device tags on every image slot */
+    .sg3-role{ display:inline-block; font:600 .6rem/1 'Inter'; letter-spacing:.11em; text-transform:uppercase; color:var(--mut); background:#f1ece3; border-radius:999px; padding:.45em .78em; margin-bottom:.7rem; }
+    .sg3-role.emp{ color:#fff; background:var(--accent); }
+    .sg3-rolerow{ text-align:center; margin-top:clamp(1.9rem,4vw,2.5rem); margin-bottom:-.5rem; }
 
     /* split problem */
     .sg3-split{ display:grid; grid-template-columns:1fr; gap:1.25rem; margin-top:2.2rem; }
@@ -240,6 +244,7 @@
         <div class="sg3-note">The partner and hiring figures were reported by the SkillGigs team after launch. They are directional indicators of reach, not a controlled measurement of the redesign.</div>
 
         <!-- Before / After as the hero visual -->
+        <div class="sg3-rolerow"><span class="sg3-role">Candidate · mobile</span></div>
         <div class="sg3-pair">
           <figure class="a">
             <span class="lab">Before</span>
@@ -343,6 +348,7 @@
             </ul>
             <p>Each one pointed at the same root cause: messaging had no real sense of where a bid <em>stood</em>. Each became something the redesign had to fix. Make status visible, lead the card with the offer, and give the thread a proper status model.</p>
             <figure class="sg3-phfig">
+              <span class="sg3-role">Candidate · mobile</span>
               <div class="sg3-ph"><span class="in"><span class="ic">▦</span>Image placeholder: Inspectlet heatmap / session-recording still showing where bids stalled or were abandoned</span></div>
               <figcaption>To add: a heatmap or recording still that backs the behaviours above.</figcaption>
             </figure>
@@ -380,6 +386,7 @@
               </li>
             </ul>
             <figure class="sg3-phfig">
+              <span class="sg3-role">Candidate · mobile</span>
               <div class="sg3-ph"><span class="in"><span class="ic">▤</span>Image placeholder: option variations from a pushback, or the reworked bid-status model (the Stages panel)</span></div>
               <figcaption>To add: a wireframe or the Stages panel that shows the status model I reworked.</figcaption>
             </figure>
@@ -398,6 +405,7 @@
         <div style="margin-top:clamp(2.2rem,5vw,3rem)">
           <p style="max-width:66ch">In V1, a received-bid thread opened with the full job description (pay package, city, facility) and asked the candidate a vague question: <em>“are you interested in this job?”</em> with Interested / Not Interested buttons. People had to read an ad before they knew what was actually on the table.</p>
           <p style="max-width:66ch">In V2, I flipped the hierarchy. The card leads with the bid terms (rate, ideal start date, contract length and cover letter) paired with direct Decline / Accept actions. The job details aren't gone; they stay one tap away via a pinned job-title link under the header.</p>
+          <div class="sg3-rolerow"><span class="sg3-role">Candidate · mobile</span></div>
           <div class="sg3-pair">
             <figure class="a">
               <span class="lab">V1</span>
@@ -411,10 +419,16 @@
             </figure>
           </div>
           <div class="sg3-note"><strong>How I decided:</strong> I A/B tested V1 against V2 with candidates and let the results choose the direction. V2 won and shipped, because candidates responded directly to the actual offer instead of scrolling through job copy.</div>
+          <figure class="sg3-phfig">
+            <span class="sg3-role emp">Employer · desktop</span>
+            <div class="sg3-ph"><span class="in"><span class="ic">▤</span>Image placeholder: the other side of the same bid. Employer placing or sending a bid, and tracking the candidate's response, on desktop</span></div>
+            <figcaption>The employer view of the same transaction, so the case study shows both sides of the marketplace.</figcaption>
+          </figure>
         </div>
 
         <div style="margin-top:clamp(2.6rem,6vw,4rem)">
           <p style="max-width:66ch">The second change was filtering. V1 let you filter only by All or Unread, which was fine at low volume but useless for finding where a bid stood. V2 rebuilt the filter around the full bid lifecycle: by bid type (placed / received) and by every status from New through Interview, Offer, Hired and On Billing.</p>
+          <div class="sg3-rolerow"><span class="sg3-role">Candidate · mobile</span></div>
           <div class="sg3-pair">
             <figure class="a">
               <span class="lab">V1</span>
@@ -442,14 +456,17 @@
           </div>
           <div class="sg3-shots">
             <figure>
+              <span class="sg3-role">Candidate · mobile</span>
               <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: push / in-app / email notifications</span></div>
               <figcaption>Notifications across channels.</figcaption>
             </figure>
             <figure>
+              <span class="sg3-role">Candidate · mobile</span>
               <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: bid actions taken from the email itself</span></div>
               <figcaption>Respond to a bid from the email.</figcaption>
             </figure>
             <figure>
+              <span class="sg3-role">Candidate · mobile</span>
               <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: rate-the-employer card in the thread</span></div>
               <figcaption>Rating closes the loop in-thread.</figcaption>
             </figure>
@@ -484,8 +501,14 @@
           <p class="exits"><strong>Branches &amp; exits:</strong> a bid can be Declined or Rejected at any stage, an interview can be Rescheduled, and placed bids can be Edited or Retracted while still New. When a contract ends at Off Billing, the thread closes the loop with an employer rating.</p>
         </div>
         <figure class="sg3-phfig">
+          <span class="sg3-role">Candidate · mobile</span>
           <div class="sg3-ph"><span class="in"><span class="ic">▥</span>Image placeholder: the in-product Stages panel (New Bid → In Review → Hired → Off Billing)</span></div>
           <figcaption>To add: the real Stages panel that the V2 filter slices by.</figcaption>
+        </figure>
+        <figure class="sg3-phfig">
+          <span class="sg3-role emp">Employer · desktop</span>
+          <div class="sg3-ph"><span class="in"><span class="ic">▤</span>Image placeholder: the employer tracking bids across the lifecycle on desktop (their inbox filtered by status)</span></div>
+          <figcaption>The same lifecycle from the employer's side, on desktop.</figcaption>
         </figure>
 
         <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin:clamp(2.4rem,5vw,3.2rem) 0 .5rem">Designing for the unhappy path</h3>
@@ -499,14 +522,17 @@
         </ul>
         <div class="sg3-shots">
           <figure>
+            <span class="sg3-role">Candidate · mobile</span>
             <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: bid-decline validation (required reason)</span></div>
             <figcaption>Decline validation.</figcaption>
           </figure>
           <figure>
+            <span class="sg3-role">Candidate · mobile</span>
             <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: file-upload inline error (unsupported / oversized)</span></div>
             <figcaption>Upload error state.</figcaption>
           </figure>
           <figure>
+            <span class="sg3-role">Candidate · mobile</span>
             <div class="sg3-ph"><span class="in"><span class="ic">▣</span>Image placeholder: empty / filtered state with reset</span></div>
             <figcaption>Empty &amp; filtered state.</figcaption>
           </figure>
